@@ -1,4 +1,4 @@
-// What still has to be typed by hand into the company's Orvane OS. The list makes itself from what changes here.
+// What still has to be typed by hand into the company's Crib HQ. The list makes itself from what changes here.
 import { useMemo, useState } from 'react';
 import { Building, ClipboardCopy, Plus, Settings2 } from 'lucide-react';
 import { shortDay, today } from '../data.js';
@@ -20,7 +20,7 @@ const VIEWS = [
 /** Asks whether she really did it there, then notes it. Resolves to whether it was saved. */
 export async function confirmUpdated(update, crm, notify) {
   const answer = await ask({
-    title: 'Did you update it in the company’s Orvane OS?',
+    title: 'Did you update it in the company’s Crib HQ?',
     body: <p>{`“${update.action}” for ${update.name}. This app isn’t connected to it, so only you can confirm it.`}</p>,
     actions: [{ value: 'yes', label: 'Yes, it’s updated', tone: 'primary' }],
   });
@@ -113,12 +113,12 @@ function Reminders({ crm, notify, onClose }) {
         <input type="checkbox" checked={on[id]} onChange={(e) => setOn({ ...on, [id]: e.target.checked })} />
         <span>
           {label}
-          {source && <small>{source.replace('Orvane Academy · ', '')}</small>}
+          {source && <small>{source.replace('Crib Academy · ', '')}</small>}
         </span>
       </label>
     ));
   return (
-    <Window eyebrow="CORPORATE ORVANE OS" title="What to remind me of" className="recordWindow" onClose={onClose}>
+    <Window eyebrow="CORPORATE CRIB HQ" title="What to remind me of" className="recordWindow" onClose={onClose}>
       <form
         className="stackForm"
         onSubmit={async (e) => {
@@ -133,7 +133,7 @@ function Reminders({ crm, notify, onClose }) {
         }}
       >
         <fieldset className="checkList">
-          <legend>The handbook says these go in Orvane OS</legend>
+          <legend>The handbook says these go in Crib HQ</legend>
           {group(true)}
         </fieldset>
         <fieldset className="checkList">

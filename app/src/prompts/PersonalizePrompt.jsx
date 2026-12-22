@@ -56,7 +56,7 @@ export default function PersonalizePrompt({ prompt, start = {}, creators, brands
   const result = [fillTemplate(prompt.body, values), !asksGuidance && !prompt.email && context.values.relevantKnowledge && `## Company guidance\nLines marked as company instruction are rules; the rest is advice. If something needs confirmation, say so.\n\n${context.values.relevantKnowledge}`].filter(Boolean).join('\n\n');
   const subject = fillTemplate(prompt.subject || '', values);
 
-  // Recruiting someone waits until they're checked in the company's Orvane OS, also when their name was only typed.
+  // Recruiting someone waits until they're checked in the company's Crib HQ, also when their name was only typed.
   const who = creator || creators.find((c) => fullName(c) && same(fullName(c), valueOf('creatorName')));
   const held = !!who && isRecruitment(prompt) && !gateFor(who, crm.settings).open;
 
@@ -301,7 +301,7 @@ export default function PersonalizePrompt({ prompt, start = {}, creators, brands
             </p>
           )}
           {held ? (
-            <p className="help">Off until this creator is cleared in Orvane OS. Nothing to copy yet.</p>
+            <p className="help">Off until this creator is cleared in Crib HQ. Nothing to copy yet.</p>
           ) : (
           <pre className="promptPreview" tabIndex={0} aria-label={prompt.email ? 'Completed email' : 'Completed prompt'}>
             {prompt.email ? <EmailPreview text={prompt.body} values={values} info={info} /> : splitTemplate(prompt.body, values).map((piece, i) =>

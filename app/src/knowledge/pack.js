@@ -7,7 +7,7 @@ import { EMPTY_TEMPLATE } from '../templates/model.js';
 import { newWorkflow } from '../workflows/model.js';
 import { BASIS, EMPTY_DOCUMENT, EMPTY_ENTRY, ENTRY_KINDS, KNOWLEDGE_CATEGORIES } from './model.js';
 
-export const PACK = 'orvane-knowledge-pack';
+export const PACK = 'crib-knowledge-pack';
 const LISTS = [
   ['entries', 'knowledge', (x) => ({ ...EMPTY_ENTRY, ...x })],
   ['documents', 'documents', (x) => ({ ...EMPTY_DOCUMENT, type: 'Company link', ...x })],

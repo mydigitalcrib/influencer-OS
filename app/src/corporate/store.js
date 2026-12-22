@@ -1,4 +1,4 @@
-// Saves what Isabelle checked in, or typed into, the company's Orvane OS. Used inside updateWorkspace (see ../records.js).
+// Saves what Isabelle checked in, or typed into, the company's Crib HQ. Used inside updateWorkspace (see ../records.js).
 // Everything here stays in this workspace: nothing is sent to the company's system.
 import { find, note, put } from '../crm/saving.js';
 import { isDate } from '../calendar.js';
@@ -15,10 +15,10 @@ export const corporateChanges = {
     const creator = find(data, 'creators', creatorId);
     const before = corporateOf(creator);
     if (opened && JSON.stringify(corporateOf({ corporate: opened })) !== JSON.stringify(before)) throw new Error('This was changed in another window since you opened it. Close it and open it again.');
-    const { profileUrl = creator.orvaneProfileUrl || '', ...rest } = value;
+    const { profileUrl = creator.cribProfileUrl || '', ...rest } = value;
     const next = { ...EMPTY_CORPORATE, ...rest, log: before.log, stageBefore: before.stageBefore };
     if (!LOCAL_STATES.includes(next.state)) throw new Error('Choose what you found.');
-    if (next.status && !OFFICIAL_STATUS.includes(next.status)) throw new Error('Choose one of the statuses Orvane OS uses.');
+    if (next.status && !OFFICIAL_STATUS.includes(next.status)) throw new Error('Choose one of the statuses Crib HQ uses.');
     if (!OWNERSHIP.includes(next.ownership)) throw new Error('Choose who has them.');
     if (profileUrl && !/^https:\/\/\S+$/.test(profileUrl.trim())) throw new Error('The link to their record needs to start with https://');
     for (const [key, label] of [['verifiedOn', 'day you checked'], ['inTalksSince', 'day In Talks was registered']]) {
@@ -31,14 +31,14 @@ export const corporateChanges = {
       const left = CHECKS.filter(([key]) => !next.checks[key]).map(([, label]) => label.replace(/\.$/, '').toLowerCase());
       if (left.length) throw new Error(`“No conflict found” needs every check. Still to do: ${left.join('; ')}. Choose “Verification pending” to finish later.`);
     }
-    if (next.state === OTHER && !next.inTalksManager.trim() && !next.manager.trim()) throw new Error('Write who they’re in talks with, or “unknown” if Orvane OS doesn’t say.');
+    if (next.state === OTHER && !next.inTalksManager.trim() && !next.manager.trim()) throw new Error('Write who they’re in talks with, or “unknown” if Crib HQ doesn’t say.');
     if (next.state === MINE && !next.ownership) next.ownership = 'Isabelle';
     if (checked) next.verifiedBy ||= 'Isabelle';
     next.verifiedAt = checked ? new Date().toISOString() : before.verifiedAt;
     const entry = { at: new Date().toISOString(), on: next.verifiedOn, state: next.state, status: next.status, manager: next.inTalksManager || next.manager, source: next.source, notes: next.notes };
     next.log = [entry, ...before.log].slice(0, 50);
-    const summary = [before.state === next.state ? `Checked again in corporate Orvane OS: ${next.state}` : `Corporate Orvane OS: ${before.state} → ${next.state}`, entry.manager && `manager ${entry.manager}`].filter(Boolean).join(' · ');
-    return put(data, 'creators', line({ ...creator, orvaneProfileUrl: profileUrl.trim(), corporate: next }, summary));
+    const summary = [before.state === next.state ? `Checked again in corporate Crib HQ: ${next.state}` : `Corporate Crib HQ: ${before.state} → ${next.state}`, entry.manager && `manager ${entry.manager}`].filter(Boolean).join(' · ');
+    return put(data, 'creators', line({ ...creator, cribProfileUrl: profileUrl.trim(), corporate: next }, summary));
   },
   /** Her own notes about it, without counting as a check. */
   noteCheck(data, creatorId, notes) {
@@ -68,10 +68,10 @@ export const corporateChanges = {
     if (!before && value.rule === 'manual' && data.companyUpdates.some((u) => u.rule === 'manual' && u.recordId === value.recordId && u.action.trim().toLowerCase() === value.action.trim().toLowerCase() && u.status !== DONE)) throw new Error('That update is already on your list.');
     const next = { ...value, id: value.id || crypto.randomUUID(), createdOn: value.createdOn || today() };
     if (next.status !== DONE) next.doneOn = '';
-    const told = next.status !== (before?.status || '') ? (next.status === DONE ? `Updated by hand in Orvane OS on ${shortDay(next.doneOn)}` : next.status || 'Open again') : '';
+    const told = next.status !== (before?.status || '') ? (next.status === DONE ? `Updated by hand in Crib HQ on ${shortDay(next.doneOn)}` : next.status || 'Open again') : '';
     const saved = put(data, 'companyUpdates', told ? note(next, told) : next);
     const record = recordOf(next, data);
-    if (told && next.kind === 'creator' && record && next.status === DONE) put(data, 'creators', line(record, `Corporate Orvane OS, updated by hand: ${next.action}`));
+    if (told && next.kind === 'creator' && record && next.status === DONE) put(data, 'creators', line(record, `Corporate Crib HQ, updated by hand: ${next.action}`));
     return saved;
   },
   deleteUpdate(data, id) {
@@ -87,11 +87,11 @@ export const corporateChanges = {
         if (!Number.isInteger(n) || n < 0 || n > 365) throw new Error('Use a whole number of days, from 0 (off) to 365.');
         next[key] = n;
       }
-    if (patch.osUrl !== undefined && !/^https:\/\/\S+$/.test(patch.osUrl.trim())) throw new Error('The address of Orvane OS needs to start with https://');
+    if (patch.osUrl !== undefined && !/^https:\/\/\S+$/.test(patch.osUrl.trim())) throw new Error('The address of Crib HQ needs to start with https://');
     if (patch.triggers && Object.keys(patch.triggers).some((id) => !TRIGGERS.some(([t]) => t === id))) throw new Error('Unknown reminder.');
     for (const [kind, fields] of Object.entries(patch.fields || {})) {
       if (!SOURCES[kind]) throw new Error('Unknown form.');
-      if (fields?.some((f) => !f.field?.trim())) throw new Error('Every field needs the name it has in Orvane OS.');
+      if (fields?.some((f) => !f.field?.trim())) throw new Error('Every field needs the name it has in Crib HQ.');
       if (fields?.some((f) => f.from && !SOURCES[kind][f.from])) throw new Error('Unknown detail.');
     }
     data.settings = { ...data.settings, corporate: next };

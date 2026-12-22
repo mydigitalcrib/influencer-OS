@@ -169,7 +169,7 @@ check('on your plate: today and what has no day', [plate.late, plate.today, plat
 check('on your plate adds up, with the company’s late updates', plate.total, plate.late + plate.today + plate.undated + plate.company);
 check('a clear day is really clear', d.onPlate(world(), d.dayPlan(world(), D), D).total, 0);
 const lines = d.briefing(M, plan, D);
-check('the briefing', lines, ['1 meeting today, the first at 10:00 AM.', '2 things to do today and 4 overdue.', 'That includes 1 creator follow-up, 1 brand or deal follow-up and 1 payment to ask about.', 'You’re waiting for 1 thing. The oldest: Brixo, 45 days.', '1 open deal has no follow-up date.', '2 things to update in the company’s Orvane OS.']);
+check('the briefing', lines, ['1 meeting today, the first at 10:00 AM.', '2 things to do today and 4 overdue.', 'That includes 1 creator follow-up, 1 brand or deal follow-up and 1 payment to ask about.', 'You’re waiting for 1 thing. The oldest: Brixo, 45 days.', '1 open deal has no follow-up date.', '2 things to update in the company’s Crib HQ.']);
 check('no amounts in it', /100|\$|USD/.test(d.briefingText(lines, D)), false);
 check('an empty day', d.briefing(world(), d.dayPlan(world(), D), D), ['No meetings today.', 'Nothing is due and nothing is overdue.']);
 check('targets only when they’re set', [d.dailyTargets({ settings: { discovery: { criteria: { dailyTarget: 0 } } } }, D), d.dailyTargets({ outreach: [{ sentOn: D }], settings: { outreach: { day: 5 }, discovery: { criteria: { dailyTarget: 0 } } } }, D).map((x) => [x.id, x.done, x.goal])], [[], [['outreach', 1, 5]]]);
@@ -178,14 +178,14 @@ check('targets only when they’re set', [d.dailyTargets({ settings: { discovery
 const dates = d.dailyItems({ tasks: [task({ due: D }), task({ id: 't2', done: true, due: D }), task({ id: 't3' })], threads: [mail({ followUp: D }), mail({ id: 'm2', followUp: D, archived: true })], approvals: [yes({ deadline: D, nextFollowUp: D }), yes({ id: 'a2', deadline: D, status: 'Approved' })] });
 check('dates for the calendar', dates.map((x) => [x.id, !!x.locked]), [['task:t1', false], ['thread:m1', false], ['approval:a1:follow-up', false], ['approval:a1:deadline', true]]);
 
-// ---- the company's Orvane OS ----
+// ---- the company's Crib HQ ----
 data = world({ deals: [deal({ stage: 'Confirmed' })], creators: [{ ...ana, relationship: 'Signed Creator' }] });
 check('suggests the roster and signed deals', d.companyMissing(data).map(([kind, r]) => [kind, r.id]), [['creator', 'c1'], ['deal', 'd1']]);
 const note = { ...d.EMPTY_COMPANY, id: 'o1', kind: 'deal', recordId: 'd1' };
 const first = c.saveCompany(data, { ...note, pending: 'New amount' }, null);
 check('pending until she confirms', [first.name, d.companyPending(data).length, d.companyMissing(data).length], ['Brixo · Ana Ruiz', 1, 1]);
-check('“updated” needs a date and nothing pending', [fails(() => c.saveCompany(data, { ...first, status: 'Updated in Orvane OS' }, first)), fails(() => c.saveCompany(data, { ...first, status: 'Updated in Orvane OS', confirmedOn: T }, first))], ['Add the day you updated it there.', 'There are still changes written as pending. Clear them, or leave it as pending.']);
-c.saveCompany(data, { ...first, status: 'Updated in Orvane OS', confirmedOn: T, pending: '' }, first);
+check('“updated” needs a date and nothing pending', [fails(() => c.saveCompany(data, { ...first, status: 'Updated in Crib HQ' }, first)), fails(() => c.saveCompany(data, { ...first, status: 'Updated in Crib HQ', confirmedOn: T }, first))], ['Add the day you updated it there.', 'There are still changes written as pending. Clear them, or leave it as pending.']);
+c.saveCompany(data, { ...first, status: 'Updated in Crib HQ', confirmedOn: T, pending: '' }, first);
 check('then it’s off the list', d.companyPending(data).length, 0);
 check('one note per record', fails(() => c.saveCompany(data, { ...note, id: 'o2' }, null)), 'This was added in another window. Close it and open it again.');
 

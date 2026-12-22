@@ -1,4 +1,4 @@
-// The check in the company's Orvane OS, the updates to make there, and the company guidance for prompts. Everyone here is made up.
+// The check in the company's Crib HQ, the updates to make there, and the company guidance for prompts. Everyone here is made up.
 import { check, fakeStorage, finish } from './helpers.mjs';
 fakeStorage();
 const m = await import('../src/corporate/model.js');
@@ -27,7 +27,7 @@ const all = Object.fromEntries(m.CHECKS.map(([key]) => [key, true]));
 const world = (...creators) => ({ ...emptyWorkspace(), creators });
 
 // ---- nobody is cleared by default ----
-check('a new creator starts unchecked and held', [m.stateOf(person()), m.gateFor(person()).open, m.gateFor(person()).title], ['Not checked', false, 'Not verified in corporate Orvane OS']);
+check('a new creator starts unchecked and held', [m.stateOf(person()), m.gateFor(person()).open, m.gateFor(person()).title], ['Not checked', false, 'Not verified in corporate Crib HQ']);
 check('an imported one can’t say it was already contacted', (({ records, held }) => [held, records[0].outreach, /The file said “Contacted”/.test(records[0].history[0])])(m.holdStages([person({ outreach: 'Contacted' })], [])), [1, 'Discovered', true]);
 check('an update from a file can’t skip it either', (({ records, held }) => [held, records[0].outreach])(m.holdStages([person({ outreach: 'Contacted' })], [person({ outreach: 'Qualified' })])), [1, 'Qualified']);
 check('research stages are free, outreach isn’t', [m.stageProblem(person(), 'Qualified'), m.stageProblem(person(), 'Approved for outreach') !== '', m.stageProblem(person(), 'Closed')], ['', true, '']);
@@ -79,7 +79,7 @@ check('contradictions always stop outreach until reviewed', contradictions.map((
 check('and say what doesn’t agree', [gateOf(contradictions[0]).text.includes('Who has them: Another manager'), gateOf(contradictions[2]).text.includes('In talks with: Sam')], [true, true]);
 check('details that agree stay open', [checkedOk, { ...checkedOk, ownership: 'Nobody has them', manager: 'None' }, { ...checkedOk, status: 'Closed' }, { ...checkedOk, manager: 'Isabelle' }, { state: m.MINE, status: 'In conversation', ownership: 'Isabelle', manager: 'Isabelle S.', inTalksManager: 'Isabelle' }].map((x) => gateOf(x).open), Array(5).fill(true));
 check('no outreach stage, not from the form and not from a file', [m.stageProblem(person({ corporate: contradictions[0] }), 'Contacted') !== '', m.holdStages([person({ corporate: contradictions[0], outreach: 'Contacted' })], [person({ corporate: contradictions[0] })]).held, m.stageProblem(person({ corporate: contradictions[0] }), 'Declined')], [true, 1, '']);
-check('creators who already work with Orvane are never held', [gateOf(contradictions[4], { relationship: 'Signed Creator' }), gateOf(contradictions[4], { outreach: 'Signed' })].map((g) => [g.open, g.exempt]).concat([[m.needsReview(person({ corporate: contradictions[4], outreach: 'Signed' })), m.stateOf(person({ corporate: contradictions[4], outreach: 'Signed' }))]]), [[true, true], [true, true], [false, m.CLEAR]]);
+check('creators who already work with My Digital Crib are never held', [gateOf(contradictions[4], { relationship: 'Signed Creator' }), gateOf(contradictions[4], { outreach: 'Signed' })].map((g) => [g.open, g.exempt]).concat([[m.needsReview(person({ corporate: contradictions[4], outreach: 'Signed' })), m.stateOf(person({ corporate: contradictions[4], outreach: 'Signed' }))]]), [[true, true], [true, true], [false, m.CLEAR]]);
 check('brand work isn’t recruiting, so it isn’t held', m.isRecruitment({ email: true, category: 'Brand outreach', recipient: 'Brand' }), false);
 const mixed = m.queue([person({ corporate: contradictions[0] }), person({ id: 'c2', corporate: contradictions[12] }), person({ id: 'c3', corporate: checkedOk })], {}, D);
 check('they wait in “Requires clarification”, not in “Available” or “Pending”', [mixed.unclear.map((x) => x.id), mixed.available.map((x) => x.id), mixed.pending], [['c1', 'c2'], ['c3'], []]);
@@ -143,7 +143,7 @@ check('it says what’s missing', answer.missing.includes('Usage rights'), true)
 check('her minimum goes in only when ticked, marked as private', /777/.test(responsePrompt({ scenario: 'negotiate', deal, context: built, rates: true }).text), true);
 
 // ---- a knowledge file ----
-const file = { format: 'orvane-knowledge-pack', id: 'p1', entries: [entry('k1', { related: [{ kind: 'document', id: 'doc1' }] })], documents: [{ id: 'doc1', title: 'Deck', link: 'https://example.com' }], templates: [{ id: 't1', title: 'Hello', body: 'Hi {{firstName}}' }], prompts: [{ id: 'pr1', title: 'New', body: 'x' }], workflows: [{ id: 'w1', title: 'Flow', steps: [] }], promptVersions: [{ id: 'mine', add: 'More', note: 'n' }, { id: 'starter-x', add: 'More', note: 'n' }] };
+const file = { format: 'crib-knowledge-pack', id: 'p1', entries: [entry('k1', { related: [{ kind: 'document', id: 'doc1' }] })], documents: [{ id: 'doc1', title: 'Deck', link: 'https://example.com' }], templates: [{ id: 't1', title: 'Hello', body: 'Hi {{firstName}}' }], prompts: [{ id: 'pr1', title: 'New', body: 'x' }], workflows: [{ id: 'w1', title: 'Flow', steps: [] }], promptVersions: [{ id: 'mine', add: 'More', note: 'n' }, { id: 'starter-x', add: 'More', note: 'n' }] };
 const store = { ...emptyWorkspace(), prompts: [newPrompt({ id: 'mine', title: 'Mine', body: 'My words', source: undefined }), newPrompt({ id: 'starter-x', title: 'Starter', body: 'Base', source: 'starter' })] };
 const counts = pack(store, file);
 check('adds each list', counts, { entries: 1, documents: 1, templates: 1, prompts: 1, workflows: 1, versions: 2 });

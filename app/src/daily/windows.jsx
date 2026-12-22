@@ -393,12 +393,12 @@ export function ApprovalWindow({ record, isNew, crm, creators, notify, isOpenBel
   );
 }
 
-// ---- the company's Orvane OS ----
+// ---- the company's Crib HQ ----
 
 export function CompanyWindow({ record, isNew, crm, creators, notify, onClose }) {
   const about = companyRecord(record, { ...crm, creators });
   async function save(value) {
-    if (value.status === 'Updated in Orvane OS' && value.status !== (isNew ? '' : record.status)) {
+    if (value.status === 'Updated in Crib HQ' && value.status !== (isNew ? '' : record.status)) {
       const answer = await ask({
         title: 'Did you update it in the company’s system?',
         body: <p>This app isn’t connected to it, so only you can confirm it.</p>,
@@ -412,7 +412,7 @@ export function CompanyWindow({ record, isNew, crm, creators, notify, onClose })
   }
   return (
     <RecordWindow
-      eyebrow={`COMPANY’S ORVANE OS · ${(COMPANY_KINDS[record.kind] || '').toUpperCase()}`}
+      eyebrow={`COMPANY’S CRIB HQ · ${(COMPANY_KINDS[record.kind] || '').toUpperCase()}`}
       title={about ? companyName(record.kind, about) : record.name}
       className="crmWindow"
       noValidate

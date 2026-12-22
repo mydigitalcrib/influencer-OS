@@ -14,7 +14,7 @@ export const CONFIRM_REPORT = {
   Delivered: 'Did you send it to the creator?',
 };
 export const EVIDENCE = ['Not checked', 'Partly verified', 'Verified', 'Couldn’t verify'];
-export const DEPARTMENTS = ['Orvane Talent', 'Orvane Campaigns', 'Orvane Academy', 'Orvane Events', 'Other'];
+export const DEPARTMENTS = ['My Digital Crib', 'Crib Campaigns', 'Crib Academy', 'Crib Events', 'Other'];
 
 /** What every issue needs, from the master prompt. */
 export const REQUIREMENTS = [
@@ -32,7 +32,7 @@ export const EMPTY_REPORT = {
   title: '',
   creatorId: '',
   creatorName: '',
-  department: 'Orvane Talent',
+  department: 'My Digital Crib',
   niche: '',
   audience: '',
   issueNumber: '',

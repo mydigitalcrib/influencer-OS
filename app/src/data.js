@@ -1,7 +1,7 @@
 // Business rules, defaults and helpers shared across the workspace.
 import { DECK_LANGUAGES, ENGLISH_DECKS, chooseDeck } from './decks.js';
 
-/** Minimum follower count for Orvane Talent. Change it here and every label, filter and check follows. */
+/** Minimum follower count for My Digital Crib. Change it here and every label, filter and check follows. */
 export const MIN_FOLLOWERS = 10000;
 export const MIN_FOLLOWERS_LABEL = MIN_FOLLOWERS.toLocaleString('en-US'); // "10,000"
 export const UNDER_MIN_FILTER = `Under ${MIN_FOLLOWERS_LABEL}`;
@@ -12,13 +12,13 @@ export const TEAM_TIMEZONE = 'America/Sao_Paulo';
 export const DEFAULT_OWNER = 'Isabelle';
 
 /** Sent to creators who don't sign, or are under the minimum: joins the partnered creator network. */
-export const PARTNERED_LINK = 'https://partners.orvane.example/creator';
-/** Sent to creators who signed: the Orvane Talent onboarding form. */
-export const ONBOARDING_LINK = 'https://partners.orvane.example/signed-creator';
+export const PARTNERED_LINK = 'https://partners.mydigitalcrib.example/creator';
+/** Sent to creators who signed: the My Digital Crib onboarding form. */
+export const ONBOARDING_LINK = 'https://partners.mydigitalcrib.example/signed-creator';
 
 export const FIT_OPTIONS = ['Pending assessment', 'Good fit', 'Not a fit', 'Review later'];
 export const BOOKING_OPTIONS = ['Pending scheduling', 'Time agreed — pending Calendar', 'Call booked', 'Cancelled'];
-export const APPROVAL_OPTIONS = ['Needs review', 'Approved', 'Declined', 'Orvane Partners referral'];
+export const APPROVAL_OPTIONS = ['Needs review', 'Approved', 'Declined', 'Crib Partners referral'];
 /** The recruitment pipeline, in order. */
 export const STAGES = [
   'Discovered',
@@ -130,7 +130,7 @@ const INTERNAL_DEFAULTS = {
   relationshipStart: '',
   contractInfo: '',
   contractRenewal: '',
-  orvaneProfileUrl: '',
+  cribProfileUrl: '',
   priorities: '',
   nextAction: '',
   preferences: {},
@@ -138,7 +138,7 @@ const INTERNAL_DEFAULTS = {
   privateNotes: {},
   score: {},
   differentFrom: [], // ids of people who look like them and, checked by hand, are someone else
-  corporate: {}, // what was checked in the company's Orvane OS (see corporate/model.js)
+  corporate: {}, // what was checked in the company's Crib HQ (see corporate/model.js)
 };
 export const INTERNAL_FIELDS = Object.keys(INTERNAL_DEFAULTS);
 
@@ -177,7 +177,7 @@ export const FILTERS = [
   'Follow-up needed',
   'Approved',
   'Declined',
-  'Orvane Partners referral',
+  'Crib Partners referral',
   'Call booked',
   'Call completed',
   'Agreement sent',
@@ -186,7 +186,7 @@ export const FILTERS = [
   'Good fit',
   'Not a fit',
   'Review later',
-  'Orvane Partner referral',
+  'Crib Partner referral',
 ];
 
 export const CALL_GUIDE_URL = 'guides/running-a-creator-call.pdf';
@@ -295,7 +295,7 @@ export function validateWorkflow(c) {
       c.calendarEmail?.trim().toLowerCase() !== c.email.trim().toLowerCase())
   )
     return 'Confirm a non-cancelled Google Calendar event with a matching creator email, date/time and check date before marking the call booked.';
-  for (const key of ['calendarUrl', 'gmailUrl', 'handoffUrl', 'partnerUrl', 'youtube', 'website', 'portfolio', 'mediaKitUrl', 'orvaneProfileUrl']) {
+  for (const key of ['calendarUrl', 'gmailUrl', 'handoffUrl', 'partnerUrl', 'youtube', 'website', 'portfolio', 'mediaKitUrl', 'cribProfileUrl']) {
     if (!c[key]) continue;
     let url;
     try {
@@ -323,7 +323,7 @@ export function sampleCreators() {
     ['Amelia', 'Reed', 'Motherhood & Family', '48200', 'Approved', 'Contacted', 'Little Sprout', '4.8', 'Good fit', true, ['12000', '', '']],
     ['Sofia', 'Chen', 'Lifestyle', '126000', 'Needs review', 'Not yet contacted', 'Linden & Loom', '', 'Pending assessment', false, ['', '', '']],
     ['Oliver', 'James', 'Food & Recipes', '18700', 'Approved', 'Follow-up needed', 'Pantry Fox', '6.1', 'Good fit', true, ['', '25000', '']],
-    ['Maya', 'Brooks', 'Beauty & Skincare', '1750', 'Orvane Partners referral', 'Not yet contacted', '', '', 'Pending assessment', true, ['', '', '']],
+    ['Maya', 'Brooks', 'Beauty & Skincare', '1750', 'Crib Partners referral', 'Not yet contacted', '', '', 'Pending assessment', true, ['', '', '']],
     ['Isabella', 'Rose', 'Fashion', '92000', 'Approved', 'Replied', 'Norrin', '3.2', 'Good fit', true, ['30000', '18000', '']],
     ['Ethan', 'Park', 'Movies & Pop Culture', '', 'Needs review', 'Not yet contacted', '', '', 'Pending assessment', false, ['', '', '']],
     ['Luna', 'Rivera', 'Travel', '34600', 'Declined', 'Closed', 'Rove', '1.1', 'Not a fit', true, ['', '', '9000']],
@@ -334,7 +334,7 @@ export function sampleCreators() {
       ? 'Strong content and brand alignment'
       : approval === 'Declined'
         ? 'Current roster fit'
-        : approval === 'Orvane Partners referral'
+        : approval === 'Crib Partners referral'
           ? `Below ${MIN_FOLLOWERS_LABEL}-follower minimum`
           : '';
   return rows.map(([firstName, lastName, niche, followers, approval, outreach, brand, engagementRate, fit, social, views], i) => ({

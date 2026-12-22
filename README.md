@@ -1,8 +1,8 @@
-# Influencer OS
+# My Digital Crib OS
 
 An operating system for a talent manager who looks after content creators: who to recruit, which brands to write to, where every deal stands, what was paid and what needs doing today. It runs entirely on one computer.
 
-> **This is a demonstration.** The agency (“Orvane Talent”), its manager, and every creator, brand, contact, deal, figure, email and guide in it are fictional. Social handles end in `.demo` and web addresses use `.example`, a domain nobody can register. Any resemblance to real people or companies is a coincidence.
+> **This is a demonstration.** The agency (“My Digital Crib”), its manager, and every creator, brand, contact, deal, figure, email and guide in it are fictional. Social handles end in `.demo` and web addresses use `.example`, a domain nobody can register. Any resemblance to real people or companies is a coincidence.
 
 ## Try it
 
@@ -45,7 +45,7 @@ The workspace never sends, signs or approves anything by itself. In this demonst
 | In real use | Here |
 | --- | --- |
 | Links to Gmail, Google Calendar, social profiles, AI tools and documents | They open a local page that says what would have opened |
-| The company’s own system (“Orvane OS”) | Fictional. The app lists what a person would type there; it never connects to it |
+| The company’s own system (“Crib HQ”) | Fictional. The app lists what a person would type there; it never connects to it |
 | Emails in the Inbox | Made-up examples. Email drafts are only text to copy |
 | Automations and their runs | Made-up history. The app never starts them |
 | Imports from Apollo, ChatGPT, Claude or Codex | The importer is real and works with your own CSV, JSON, Markdown, TXT or YAML files. Nothing is connected |

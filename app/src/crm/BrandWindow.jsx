@@ -33,7 +33,7 @@ const RESEARCH = [
   { key: 'influencerActivity', label: 'How they work with creators', type: 'textarea', rows: 2 },
   { key: 'campaigns', label: 'Recent campaigns', type: 'textarea', rows: 2 },
   { key: 'previousCreators', label: 'Creators they’ve worked with', type: 'textarea', rows: 2 },
-  { key: 'partnerships', label: 'Existing partnerships with Orvane', type: 'textarea', rows: 2 },
+  { key: 'partnerships', label: 'Existing partnerships with My Digital Crib', type: 'textarea', rows: 2 },
   { key: 'sources', label: 'Research links', type: 'textarea', rows: 2 },
   { key: 'notes', label: 'Notes', type: 'textarea', rows: 3 },
 ];

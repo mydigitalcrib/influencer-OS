@@ -56,7 +56,7 @@ export const PAGES = [
   { id: CAMPAIGNS, group: 'business', icon: Megaphone, hidden: true, under: DEALS }, // off the menu, like Deliverables: a deal opens its campaign. Still at #/campaigns
   { id: DELIVERABLES, group: 'business', icon: Clapperboard, hidden: true, under: DEALS },
   { id: FINANCE, group: 'finance', icon: Wallet },
-  { id: REVENUE, group: 'finance', icon: ChartNoAxesCombined, hidden: true }, // the next three are off the menu: Orvane OS keeps that. Financial Overview links to them
+  { id: REVENUE, group: 'finance', icon: ChartNoAxesCombined, hidden: true }, // the next three are off the menu: Crib HQ keeps that. Financial Overview links to them
   { id: COMMISSIONS, group: 'finance', icon: BadgePercent, hidden: true },
   { id: PAYMENTS, group: 'finance', icon: ReceiptText, hidden: true },
   { id: TREND_REPORT, group: 'intelligence', icon: TrendingUp, label: 'Trend Report Center' },

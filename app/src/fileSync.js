@@ -8,14 +8,14 @@
 // If the file can't be reached (e.g. the page was opened some other way), the workspace still
 // works, saving in the browser only, and the Backup window says so.
 
-const PREFIX = 'influencer-os:';
-const WORKSPACE_KEY = 'influencer-os:v1';
-const LOCK_KEY = 'influencer-os:lock:v1';
+const PREFIX = 'my-digital-crib-os:';
+const WORKSPACE_KEY = 'my-digital-crib-os:v1';
+const LOCK_KEY = 'my-digital-crib-os:lock:v1';
 /** Changes not in the file yet, with the version they were based on: { key: etag }. Stays in this browser. */
-const UNSAVED_KEY = 'influencer-os:unsaved:v1';
-const SKIP = new Set(['influencer-os:reminders-shown:v1', UNSAVED_KEY]); // short-lived, not worth saving
+const UNSAVED_KEY = 'my-digital-crib-os:unsaved:v1';
+const SKIP = new Set(['my-digital-crib-os:reminders-shown:v1', UNSAVED_KEY]); // short-lived, not worth saving
 const ENDPOINT = '__workspace/';
-const HEADERS = { 'Content-Type': 'application/json', 'X-Orvane-Workspace': '1' };
+const HEADERS = { 'Content-Type': 'application/json', 'X-Crib-Workspace': '1' };
 const tracked = (key) => typeof key === 'string' && key.startsWith(PREFIX) && !SKIP.has(key);
 
 /** One per window. The app uses the shared one below; tests make their own with a stand-in browser. */

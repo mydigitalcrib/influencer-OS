@@ -5,14 +5,14 @@ import { ask } from '../ui.jsx';
 import { fullName } from './model.js';
 
 /**
- * Asks before recording a stage that stands for a real decision. Someone who hasn't been looked up in the company's Orvane OS
+ * Asks before recording a stage that stands for a real decision. Someone who hasn't been looked up in the company's Crib HQ
  * can't move towards outreach: onCheck opens that check. Resolves to whether to go ahead.
  */
 export async function confirmStage(creator, stage, { settings, onCheck } = {}) {
   const problem = stageProblem(creator, stage, settings);
   if (problem) {
     const go = await ask({
-      title: `Check ${fullName(creator) || 'them'} in Orvane OS first`,
+      title: `Check ${fullName(creator) || 'them'} in Crib HQ first`,
       body: <p>{problem}</p>,
       actions: onCheck ? [{ value: 'check', label: 'Record the check', tone: 'primary' }] : [],
     });

@@ -65,7 +65,7 @@ export function EntryWindow({ record, isNew, crm, creators, notify, copy, onClos
                   <Badge value={needsReview(value) ? 'To review' : value.status} />
                   <small>{[value.category, about, value.checkedOn && value.status === 'Verified' && `checked ${shortDay(value.checkedOn)}`, value.updatedAt && `updated ${shortDate(value.updatedAt)}`].filter(Boolean).join(' · ')}</small>
                 </div>
-                {value.kind !== OFFICIAL && <p className="help">{value.kind === CONFLICT ? 'Two sources don’t say the same. Nothing changes until you decide.' : `This is ${value.kind === 'Recommendation' ? 'a recommendation' : 'your own note'}, not an official Orvane policy.`}</p>}
+                {value.kind !== OFFICIAL && <p className="help">{value.kind === CONFLICT ? 'Two sources don’t say the same. Nothing changes until you decide.' : `This is ${value.kind === 'Recommendation' ? 'a recommendation' : 'your own note'}, not an official My Digital Crib policy.`}</p>}
                 {value.internal && <p className="help">Internal: it stays out of anything others may read.</p>}
                 <Markdown text={value.content} />
                 {(value.source || value.sourceUrl) && (
@@ -112,7 +112,7 @@ export function EntryWindow({ record, isNew, crm, creators, notify, copy, onClos
                   {box({ key: 'reviewOn', label: 'Check it again on', type: 'date' })}
                   {box({ key: 'references', label: 'Files and links that go with it, one per line', type: 'textarea', rows: 2 })}
                 </div>
-                {box({ key: 'internal', label: 'Internal: only for inside Orvane', type: 'checkbox' })}
+                {box({ key: 'internal', label: 'Internal: only for inside My Digital Crib', type: 'checkbox' })}
                 {box({ key: 'quick', label: 'Quick reference: the answer in under a minute', type: 'checkbox' })}
                 <p className="help">Choose “Official policy” only for what the company says itself.</p>
                 <h3>What it’s about (optional)</h3>
@@ -158,7 +158,7 @@ export function DocumentWindow({ record, isNew, crm, creators, notify, copy, onC
               {box({ key: 'purpose', label: 'What it’s for', full: true })}
               {box({ key: 'howTo', label: 'When and how to use it', type: 'textarea', rows: 2 })}
               {box({ key: 'area', label: 'Category', type: 'select', options: [['', 'None'], ...KNOWLEDGE_CATEGORIES.map((c) => [c, c])] })}
-              {box({ key: 'access', label: 'What you need to open it', placeholder: 'Orvane login, Google account…' })}
+              {box({ key: 'access', label: 'What you need to open it', placeholder: 'My Digital Crib login, Google account…' })}
               {box({ key: 'linkStatus', label: 'Does it work?', type: 'select', options: LINK_STATUS.map((s) => [s, s || 'Not said']) })}
               {box({ key: 'verifiedOn', label: 'Last checked', type: 'date' })}
               {box({ key: 'notes', label: 'Notes', type: 'textarea', rows: 2 })}

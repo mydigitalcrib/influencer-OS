@@ -10,7 +10,7 @@ import { UI_PREFS_KEY } from './uiPrefs.js';
 export const BACKUP_APP = 'influencer-os';
 /** 2 added prompts, workflows and menu settings. Version 1 files still restore. */
 export const BACKUP_VERSION = 2;
-const LAST_BACKUP_KEY = 'influencer-os:last-backup:v1';
+const LAST_BACKUP_KEY = 'my-digital-crib-os:last-backup:v1';
 /** Suggest a backup when there's data and the last one is older than this. */
 export const BACKUP_EVERY_DAYS = 7;
 
@@ -67,7 +67,7 @@ export function describeCounts(counts) {
   return parts.join(' · ');
 }
 
-const NOT_A_BACKUP = 'This file isn’t a Orvane workspace backup. Choose a file named like “orvane-workspace-backup-….json”.';
+const NOT_A_BACKUP = 'This file isn’t a My Digital Crib workspace backup. Choose a file named like “crib-workspace-backup-….json”.';
 
 /** Reads a backup file's text and checks it. Returns { backup } or { error }. */
 export function parseBackup(text) {

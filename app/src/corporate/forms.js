@@ -1,4 +1,4 @@
-// "Prepare for Orvane OS": which field of the company's forms each of Isabelle's details goes in, in the order of
+// "Prepare for Crib HQ": which field of the company's forms each of Isabelle's details goes in, in the order of
 // the form. Nothing is sent: she copies and types. Private notes, minimum rates and commissions can't be chosen here.
 import { contactName, dealTitle } from '../crm/model.js';
 import { handlesOf } from '../csv.js';
@@ -44,7 +44,7 @@ export const SOURCES = {
     website: ['Website', (d, data) => payer(d, data)?.website],
     country: ['Country', (d, data) => payer(d, data)?.headquarters],
     vertical: ['Industry', (d, data) => find(data.brands, d.brandId)?.industry],
-    entity: ['Orvane office', (d, data) => { const place = payer(d, data)?.headquarters || ''; return place.trim() ? (UK.test(place) ? 'UK office' : 'International office') : ''; }],
+    entity: ['My Digital Crib office', (d, data) => { const place = payer(d, data)?.headquarters || ''; return place.trim() ? (UK.test(place) ? 'UK office' : 'International office') : ''; }],
     summary: ['Summary', (d) => [items(d), d.postingFrom && `Posting from ${d.postingFrom}${d.postingTo ? ` to ${d.postingTo}` : ''}`].filter(Boolean).join('. ')],
     currency: ['Currency', (d) => d.currency],
     revenue: ['Agreed rate', (d) => amount(d.agreed, d.currency)],
@@ -59,8 +59,8 @@ export const SOURCES = {
 };
 export const NEEDS = { yes: 'Required', no: 'Optional', unknown: 'Not confirmed' };
 
-const CREATOR_SOURCE = 'Orvane Academy · Handbook, “Adding a creator”';
-const DEAL_SOURCE = 'Orvane Academy · Handbook, “Opening a deal”';
+const CREATOR_SOURCE = 'Crib Academy · Handbook, “Adding a creator”';
+const DEAL_SOURCE = 'Crib Academy · Handbook, “Opening a deal”';
 const row = (field, from, needs, section, source, help = '') => ({ key: field.toLowerCase().replace(/[^a-z]+/g, '-'), field, from, needs, section, source, help, options: '', verifiedOn: '2026-12-19' });
 const c = (...x) => row(x[0], x[1], x[2], 'Talent → New profile', CREATOR_SOURCE, x[3]);
 const d = (section, ...x) => row(x[0], x[1], x[2], section, DEAL_SOURCE, x[3]);
@@ -97,7 +97,7 @@ export const DEFAULT_FIELDS = {
     d('Deal basics', 'Sector', 'vertical', 'unknown'),
     d('Deal basics', 'How you talk', '', 'unknown'),
     d('Deal basics', 'Kind of work', '', 'unknown', 'For example, sponsored content.'),
-    d('Deal basics', 'Orvane office', 'entity', 'yes', 'UK clients: UK office. Everywhere else: international office.'),
+    d('Deal basics', 'My Digital Crib office', 'entity', 'yes', 'UK clients: UK office. Everywhere else: international office.'),
     d('Deal basics', 'Short description', 'summary', 'unknown'),
     d('Money', 'Currency', 'currency', 'yes'),
     d('Money', 'Payment terms', 'terms', 'yes'),

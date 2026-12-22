@@ -422,7 +422,7 @@ export function dayPlan(data, day = today(), span = 7) {
   return groups;
 }
 
-/** What's on her plate: { late, today, undated, company, total }. company: overdue updates in the company's Orvane OS. */
+/** What's on her plate: { late, today, undated, company, total }. company: overdue updates in the company's Crib HQ. */
 export function onPlate(data, plan, day = today()) {
   const company = updatesList(data, day).filter((u) => u.late).length;
   const [late, now, undated] = [plan.overdue.length, plan.today.length, plan.undated.length];
@@ -467,7 +467,7 @@ export function dailyTargets(data, day = today()) {
   const criteria = criteriaFrom(settings);
   return [
     { id: 'outreach', label: 'Pitches sent', done: sentCounts(outreach, day).day, goal: Number(outreachSettings(settings).day) || 0 },
-    { id: 'checked', label: 'Checked in Orvane OS', done: checkedToday(creators, day), goal: weekday(day) < 5 && queue(creators, settings, day).pending.length ? corporateSettings(settings).dailyGoal : 0 },
+    { id: 'checked', label: 'Checked in Crib HQ', done: checkedToday(creators, day), goal: weekday(day) < 5 && queue(creators, settings, day).pending.length ? corporateSettings(settings).dailyGoal : 0 },
     { id: 'discovery', label: 'Creators found', done: creators.filter((c) => c.discoveryDate === day && checkCriteria(c, criteria, day).result === 'yes').length, goal: weekday(day) < 5 ? Number(criteria.dailyTarget) || 0 : 0 },
   ].filter((t) => t.goal > 0);
 }
@@ -506,16 +506,16 @@ export function briefing(data, plan, day = today()) {
     if (undated) lines.push(`${plural(undated, one, many)} ${undated === 1 ? 'has' : 'have'} no follow-up date.`);
   }
   const company = companyPending(data).length + updatesList(data, day).filter((u) => u.open).length;
-  if (company) lines.push(`${plural(company, 'thing')} to update in the company’s Orvane OS.`);
+  if (company) lines.push(`${plural(company, 'thing')} to update in the company’s Crib HQ.`);
   if (outreachSettings(settings).outreachDay === weekday(day)) lines.push('It’s your Brand Outreach day.');
   return lines;
 }
 export const briefingText = (lines, day = today()) => `${formatDate(day, { weekday: 'long', month: 'long', day: 'numeric' })}\n${lines.map((line) => `- ${line}`).join('\n')}`;
 
-// ---- the company's own Orvane OS ----
+// ---- the company's own Crib HQ ----
 
 /** Kept by hand: this app never connects to the company's system, so "Updated" is only what Isabelle confirms. */
-export const COMPANY_STATUS = ['Not applicable', 'Pending corporate update', 'Updated in Orvane OS', 'Needs verification'];
+export const COMPANY_STATUS = ['Not applicable', 'Pending corporate update', 'Updated in Crib HQ', 'Needs verification'];
 export const COMPANY_KINDS = { creator: 'Creator', brand: 'Brand', deal: 'Deal', campaign: 'Campaign' };
 export const EMPTY_COMPANY = { id: '', kind: '', recordId: '', name: '', status: 'Pending corporate update', url: '', companyId: '', confirmedOn: '', pending: '', notes: '', history: [] };
 export const companyFor = (list, kind, recordId) => list.find((x) => x.kind === kind && x.recordId === recordId);

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orvane Talent | Creator Workspace</title>
+    <title>My Digital Crib OS | Creator Workspace</title>
     <!-- The demonstration only talks to itself: no other server, no form can be sent anywhere. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws://localhost:*; form-action 'none'; object-src 'none'; base-uri 'none'" />
     <meta name="description" content="Your creator relationships, moving forward." />
@@ -11,7 +11,7 @@
       // Apply dark mode and the Glass look before the page paints, so it doesn't flash white on load.
       // Defaults match DEFAULT_APPEARANCE in src/appearance.js (Glass, dark).
       try {
-        var saved = JSON.parse(localStorage.getItem('influencer-os:appearance:v1') || '{}');
+        var saved = JSON.parse(localStorage.getItem('my-digital-crib-os:appearance:v1') || '{}');
         var mode = saved.mode || 'dark';
         var dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         var root = document.documentElement;

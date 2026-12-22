@@ -143,7 +143,7 @@ function NoticeSettings({ crm, desktop, onDesktop, notify, onClose }) {
   );
 }
 
-const SHOWN_KEY = 'influencer-os:notices-shown:v1';
+const SHOWN_KEY = 'my-digital-crib-os:notices-shown:v1';
 /** One computer notification for what's new since last time. Each notice is announced once, until it changes. */
 export function useDesktopNotices(list, on, onClick) {
   const ids = list.map((n) => n.id).join('\n');
@@ -166,7 +166,7 @@ export function useDesktopNotices(list, on, onClick) {
     try {
       const box = new Notification(one ? ruleTitle(fresh[0].rule) : `${fresh.length} new things to look at`, {
         body: one ? 'Open your workspace to see it.' : byRule(fresh).map((g) => g.title).slice(0, 4).join(' · '),
-        tag: 'orvane-notices',
+        tag: 'crib-notices',
       });
       box.onclick = () => {
         window.focus();

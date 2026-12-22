@@ -187,7 +187,7 @@ export const dailyChanges = {
     return true;
   },
 
-  // ---- the company's Orvane OS ----
+  // ---- the company's Crib HQ ----
   /** One per record. "Updated" needs the day Isabelle did it; nothing sets it by itself. */
   saveCompany(data, record, opened) {
     checkFresh(data, 'company', record, opened);
@@ -197,7 +197,7 @@ export const dailyChanges = {
     let next = links({ ...record, name: about ? companyName(record.kind, about) : record.name }, [['url', 'link']]);
     dates(next, [['confirmedOn', 'date']]);
     if (next.confirmedOn > today()) throw new Error('That date is in the future.');
-    if (next.status === 'Updated in Orvane OS') {
+    if (next.status === 'Updated in Crib HQ') {
       if (!next.confirmedOn) throw new Error('Add the day you updated it there.');
       if (next.pending.trim()) throw new Error('There are still changes written as pending. Clear them, or leave it as pending.');
     }

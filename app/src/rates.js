@@ -1,6 +1,6 @@
 // Influencer pricing rules. The agency and its rates are made up: round example figures, not a real rate card.
 
-export const PRICING_CALCULATOR_PAGE = 'https://academy.orvane.example/influencer-pricing-calculator';
+export const PRICING_CALCULATOR_PAGE = 'https://academy.mydigitalcrib.example/influencer-pricing-calculator';
 
 /** Recommended rate = average views ÷ 1,000 × the platform's rate (in pounds). */
 export const PLATFORMS = [

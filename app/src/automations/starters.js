@@ -6,7 +6,7 @@ const FROM_FILE = 'Save the result as a CSV file and open it in the Import Cente
 
 export const starterAutomations = () => [
   auto('macro-creators', 'Macro Creator Discovery', 'ChatGPT', 'Reported active', {
-    description: 'Looks for macro creators who could join Orvane, checked against your search criteria.',
+    description: 'Looks for macro creators who could join My Digital Crib, checked against your search criteria.',
     days: WEEKDAYS,
     time: '08:00',
     promptId: 'starter-daily-creator-discovery',

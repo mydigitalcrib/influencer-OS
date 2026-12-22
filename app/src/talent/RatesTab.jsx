@@ -85,7 +85,7 @@ export default function RatesTab({ creator, talent, notify, copy }) {
       {estimate && (
         <p className="estimate">
           <b>Estimate only: {estimate}</b>
-          <small>From average views with Orvane’s calculator. It isn’t an agreed rate.</small>
+          <small>From average views with My Digital Crib’s calculator. It isn’t an agreed rate.</small>
         </p>
       )}
       {!groups.length && (

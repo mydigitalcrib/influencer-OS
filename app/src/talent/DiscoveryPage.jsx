@@ -87,7 +87,7 @@ function SearchSettings({ talent, notify, onClose }) {
             Needs a public link in Sources
           </label>
         </div>
-        <p className="help">Only people who meet all of this count towards your day. The days are counted back from when they were checked; 0 turns it off. This is only your discovery search. Orvane’s general follower minimum doesn’t change.</p>
+        <p className="help">Only people who meet all of this count towards your day. The days are counted back from when they were checked; 0 turns it off. This is only your discovery search. My Digital Crib’s general follower minimum doesn’t change.</p>
         <div>
           <span className="fieldLabel">Points for each part of the score ({total} of 100)</span>
           <div className="formgrid weights">
@@ -107,7 +107,7 @@ function SearchSettings({ talent, notify, onClose }) {
   );
 }
 
-/** Two ways to see the same people: the research list, and the check in the company's Orvane OS. */
+/** Two ways to see the same people: the research list, and the check in the company's Crib HQ. */
 export default function DiscoveryPage({ start = '', copy, onCreatorSaved, ...props }) {
   const { creators, talent, notify, onOpenCreator } = props;
   const [tab, setTab] = useState(start ? 'queue' : 'list');
@@ -120,7 +120,7 @@ export default function DiscoveryPage({ start = '', copy, onCreatorSaved, ...pro
           value={tab}
           options={[
             ['list', 'Research', ScanSearch],
-            ['queue', waiting ? `Check in Orvane OS (${waiting})` : 'Check in Orvane OS', ShieldCheck],
+            ['queue', waiting ? `Check in Crib HQ (${waiting})` : 'Check in Crib HQ', ShieldCheck],
           ]}
           onChange={setTab}
         />
@@ -266,7 +266,7 @@ function Research({ creators, hiddenMonths, onHiddenMonths, talent, workflow, bu
                   <th>COUNTRY</th>
                   <th>YOUR SEARCH</th>
                   <th>REPRESENTATION</th>
-                  <th>ORVANE OS</th>
+                  <th>CRIB HQ</th>
                   <th>SCORE</th>
                   <th>STAGE</th>
                   <th>FOUND</th>

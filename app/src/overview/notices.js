@@ -28,7 +28,7 @@ export const RULES = [
   ['update', 'Creator without an update', 14, 'days without contact'],
   ['analytics', 'Analytics out of date', 30, 'days old'],
   ['profile', 'Creator details missing', null],
-  ['company', 'Orvane OS update pending', null],
+  ['company', 'Crib HQ update pending', null],
   ['imports', 'File waiting to be imported', null],
 ];
 const DEFAULT_DAYS = Object.fromEntries(RULES.map(([id, , days]) => [id, days]));

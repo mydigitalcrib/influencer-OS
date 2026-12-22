@@ -222,7 +222,7 @@ export function ReportWindow({ record, isNew, crm, creators, lib, notify, onClos
             {tab === 'links' && (
               <>
                 <div className="formgrid">
-                  {box({ key: 'yaml', label: 'Issue file (YAML)', placeholder: 'orvane-…/src/content/issues/004-….yaml', full: true })}
+                  {box({ key: 'yaml', label: 'Issue file (YAML)', placeholder: 'crib-…/src/content/issues/004-….yaml', full: true })}
                   {box({ key: 'previewUrl', label: 'Preview link', type: 'url', full: true, placeholder: 'http://localhost:…' })}
                   {box({ key: 'publishedUrl', label: 'Published link', type: 'url', full: true })}
                   {box({ key: 'pdf', label: 'PDF: link or where it’s saved', full: true })}

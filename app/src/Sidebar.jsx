@@ -144,7 +144,7 @@ export default function Sidebar({ view, goTo, badges, prefs, onPrefs, lock, onBa
         <p>
           Under {MIN_FOLLOWERS_LABEL} followers?
           <br />
-          There’s a place in Orvane Partners.
+          There’s a place in Crib Partners.
         </p>
         <button onClick={onReferrals}>
           View referrals <ArrowUpRight size={15} />

@@ -5,7 +5,7 @@ import { EARLY_STAGES, stageOf, today } from '../data.js';
 import { addDays, isDate } from '../calendar.js';
 import { known, onRoster } from './model.js';
 
-/** Her current search. Separate from Orvane's general minimum, which it never changes. */
+/** Her current search. Separate from My Digital Crib's general minimum, which it never changes. */
 export const DEFAULT_CRITERIA = {
   dailyTarget: 10,
   minFollowers: 250000,
@@ -133,7 +133,7 @@ export function scoreOf(c, weights) {
 
 /**
  * Found through research, or still before first contact. Roster creators aren't prospects any more. Someone with a saved Gmail
- * conversation was already written to, even if their stage waits for the check in corporate Orvane OS, so they aren't a new find.
+ * conversation was already written to, even if their stage waits for the check in corporate Crib HQ, so they aren't a new find.
  */
 export const isProspect = (c) => !onRoster(c) && (!!c.discoveryDate || (EARLY_STAGES.includes(stageOf(c)) && !gmailUrl(c.gmailUrl)));
 

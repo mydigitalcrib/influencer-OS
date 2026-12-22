@@ -2,7 +2,7 @@
   "name": "influencer-os",
   "private": true,
   "version": "1.0.0",
-  "description": "Orvane Talent creator workspace: outreach, calls and follow-ups in one place.",
+  "description": "My Digital Crib creator workspace: outreach, calls and follow-ups in one place.",
   "type": "module",
   "scripts": {
     "dev": "vite",

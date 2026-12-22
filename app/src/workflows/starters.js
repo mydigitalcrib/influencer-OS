@@ -75,7 +75,7 @@ export const starterWorkflows = () => [
     ['Update negotiations', 'Local OS', '', 'Update statuses and notes in My calendar’s brand outreach tracker.', 'Today’s replies', 'Current statuses'],
     ['Review pending approvals', 'Isabelle', '', 'List who still has to answer, and nudge the oldest ones.', 'Open approvals', 'Reminders sent'],
     ['Review upcoming deadlines', 'Local OS', '', 'Look at the next seven days in My calendar.', 'My calendar', 'Deadlines confirmed'],
-    ['Review corporate OS updates', 'Isabelle', '', 'Update the official Orvane OS yourself, then note what you changed.', 'Today’s changes', 'Official records up to date'],
+    ['Review corporate OS updates', 'Isabelle', '', 'Update the official Crib HQ yourself, then note what you changed.', 'Today’s changes', 'Official records up to date'],
     ['Generate daily summary', 'ChatGPT', 'daily-briefing', 'Use it to prepare tomorrow.', 'Open items and meetings', 'Plan for tomorrow'],
     ['Verify the workspace backup', 'Local OS', '', 'Open Backup & restore: check the last save, and download a backup if a week has passed.', 'Backup window', 'Recent backup'],
   ]),

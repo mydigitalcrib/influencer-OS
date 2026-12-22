@@ -60,7 +60,7 @@ export default function BackupPanel({ lastBackup, onBackedUp, onRestored, onClos
       return;
     const now = new Date();
     await loadWorkspace(); // include anything another tab just saved
-    downloadCsv(JSON.stringify(collectBackup(now), null, 2), `orvane-workspace-backup-${today()}.json`, 'application/json');
+    downloadCsv(JSON.stringify(collectBackup(now), null, 2), `crib-workspace-backup-${today()}.json`, 'application/json');
     markBackedUp(now);
     onBackedUp(now.toISOString());
     notify('Backup downloaded. Keep it somewhere safe, like OneDrive or Google Drive.');

@@ -1,4 +1,4 @@
-// What's waiting about the company's Orvane OS, in one line of buttons. Each one opens the people or updates it counts.
+// What's waiting about the company's Crib HQ, in one line of buttons. Each one opens the people or updates it counts.
 import { Building } from 'lucide-react';
 import { useMemo } from 'react';
 import { isWaiting } from '../daily/model.js';
@@ -30,9 +30,9 @@ export default function CorporateSummary({ data, day, onOpen }) {
   const list = useMemo(() => corporateSummary(data, day), [data, day]);
   if (!list.length) return null;
   return (
-    <section className="panel corporateStrip" aria-label="Corporate Orvane OS">
+    <section className="panel corporateStrip" aria-label="Corporate Crib HQ">
       <h2>
-        <Building size={16} aria-hidden="true" /> Corporate Orvane OS
+        <Building size={16} aria-hidden="true" /> Corporate Crib HQ
       </h2>
       <div>
         {list.map((x) => (

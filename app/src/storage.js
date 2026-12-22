@@ -17,9 +17,9 @@ import { LOCK_KEY, createLock, decryptText, encryptText, isEncrypted, keyFor, lo
 import { mergeWorkspaces } from './merge.js';
 import { COLLECTIONS, SCHEMA_VERSION, collectionFor, openWorkspace } from './schema.js';
 
-export const WORKSPACE_KEY = 'influencer-os:v1';
+export const WORKSPACE_KEY = 'my-digital-crib-os:v1';
 /** What was here before the last restore, so the restore can be undone. */
-export const SAFETY_COPY_KEY = 'influencer-os:before-restore:v1';
+export const SAFETY_COPY_KEY = 'my-digital-crib-os:before-restore:v1';
 /** Keys that hold creator and calendar data, and get encrypted when a password is set. */
 const PRIVATE_KEYS = [WORKSPACE_KEY, SAFETY_COPY_KEY];
 

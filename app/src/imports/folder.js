@@ -3,7 +3,7 @@ async function call(path, body) {
   const response = await fetch(`__workspace/${path}`, {
     method: body ? 'POST' : 'GET',
     cache: 'no-store',
-    headers: { 'Content-Type': 'application/json', 'X-Orvane-Workspace': '1' },
+    headers: { 'Content-Type': 'application/json', 'X-Crib-Workspace': '1' },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const answer = await response.json();

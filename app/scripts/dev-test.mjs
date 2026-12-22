@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const args = new Set(process.argv.slice(2));
 const folder = join(tmpdir(), 'influencer-os-test-data');
-process.env.ORVANE_DATA_DIR = folder; // read by server/workspaceFile.js
+process.env.CRIB_DATA_DIR = folder; // read by server/workspaceFile.js
 
 if (!args.has('--keep')) {
   rmSync(folder, { recursive: true, force: true });
@@ -20,7 +20,7 @@ if (!args.has('--keep')) {
     const { sampleEvents } = await import('../src/calendar.js');
     const workspace = { creators: sampleCreators(), templates: [], events: sampleEvents() };
     const savedAt = new Date().toISOString();
-    writeFileSync(join(folder, 'workspace.json'), JSON.stringify({ app: 'influencer-os', format: 'browser-storage', version: 1, savedAt, data: { 'influencer-os:v1': JSON.stringify(workspace) } }, null, 2));
+    writeFileSync(join(folder, 'workspace.json'), JSON.stringify({ app: 'influencer-os', format: 'browser-storage', version: 1, savedAt, data: { 'my-digital-crib-os:v1': JSON.stringify(workspace) } }, null, 2));
   }
 }
 

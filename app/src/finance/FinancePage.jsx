@@ -9,7 +9,7 @@ import { Badge, Empty } from '../talent/parts.jsx';
 import FinanceSettings from './FinanceSettings.jsx';
 import { EARN_WHEN, financeReport, financeSettings, financeWarnings, hasTerms, periodRange, proposals, rangeText } from './model.js';
 import IfClosed from './IfClosed.jsx';
-import InOrvaneOs from './InOrvaneOs.jsx';
+import InCribHq from './InCribHq.jsx';
 import MoneyPath from './MoneyPath.jsx';
 import { Card, PeriodPicker } from './parts.jsx';
 
@@ -58,7 +58,7 @@ export default function FinancePage({ crm, creators, prefs, onPrefs, notify, onO
         {open.length > 0 && <IfClosed list={open} noRule={!rule} />}
       </div>
 
-      <InOrvaneOs data={everything} crm={crm} day={day} notify={notify} onOpen={onOpen} onAll={() => onCorporate('tasks', 'open')} />
+      <InCribHq data={everything} crm={crm} day={day} notify={notify} onOpen={onOpen} onAll={() => onCorporate('tasks', 'open')} />
 
       {open.length > 0 && (
         <section className="panel requests proposals">

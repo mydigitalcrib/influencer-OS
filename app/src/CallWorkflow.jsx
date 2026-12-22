@@ -71,7 +71,7 @@ const newCall = () => ({
   dealSource: '',
   challenge: '',
   goal: '',
-  orvaneHelp: '',
+  cribHelp: '',
   nextStep: '',
   followUp: '',
 });
@@ -203,7 +203,7 @@ export default function CallWorkflow({ value, onChange, readOnly = false, notify
             <PricingNotes />
           </details>
           <a className="guideLink" href={PRICING_CALCULATOR_PAGE} target="_blank" rel="noreferrer">
-            Open Orvane’s pricing calculator ↗
+            Open My Digital Crib’s pricing calculator ↗
           </a>
         </div>
       </details>
@@ -370,7 +370,7 @@ export default function CallWorkflow({ value, onChange, readOnly = false, notify
                 <li>What they’d like to change · 5 min</li>
                 <li>Goals for the year · 5 min</li>
                 <li>
-                  How Orvane works · 5 min · walk through the{' '}
+                  How My Digital Crib works · 5 min · walk through the{' '}
                   <a href={deck.url} target="_blank" rel="noreferrer">
                     {deck.name}
                   </a>
@@ -419,7 +419,7 @@ export default function CallWorkflow({ value, onChange, readOnly = false, notify
             {note('goal', 'What would you like to achieve over the next year?', 'Goals, dream brands, or support they want')}
 
             <h4>Agree on the next step</h4>
-            {note('orvaneHelp', 'How could Orvane help?', 'Up to three points tied to what they said')}
+            {note('cribHelp', 'How could My Digital Crib help?', 'Up to three points tied to what they said')}
             {note('nextStep', 'Next step', 'What happens next, and who owns it?')}
             <label>
               Follow-up date
@@ -455,15 +455,15 @@ export default function CallWorkflow({ value, onChange, readOnly = false, notify
         </summary>
         <div className="sectionInner">
           <p className="help">
-            When someone signs, add them to My Roster from their Profile tab. Orvane OS stays the official record. Creators who do
-            not sign can receive the Orvane Partner link for future campaigns.
+            When someone signs, add them to My Roster from their Profile tab. Crib HQ stays the official record. Creators who do
+            not sign can receive the Crib Partner link for future campaigns.
           </p>
           <LinkCard
             icon={UserCheck}
             tone="green"
             label="SIGNED"
             title="Onboarding Talent"
-            text="Send to creators who signed, so they’re onboarded into Orvane OS."
+            text="Send to creators who signed, so they’re onboarded into Crib HQ."
             url={ONBOARDING_LINK}
             notify={notify}
           />
@@ -478,16 +478,16 @@ export default function CallWorkflow({ value, onChange, readOnly = false, notify
           />
           <div className="formgrid">
             <label>
-              Orvane OS handoff
+              Crib HQ handoff
               <select value={w.handoffStatus} onChange={(e) => onChange({ handoffStatus: e.target.value })}>
                 <option>Not handed off</option>
                 <option>Ready for handoff</option>
-                <option>Handed off to Orvane OS</option>
+                <option>Handed off to Crib HQ</option>
               </select>
             </label>
-            {field('handoffUrl', 'Orvane OS creator link', 'url')}
+            {field('handoffUrl', 'Crib HQ creator link', 'url')}
             <label>
-              Orvane Partner referral
+              Crib Partner referral
               <select value={w.partnerStatus} onChange={(e) => onChange({ partnerStatus: e.target.value })}>
                 <option>Not sent</option>
                 <option>Ready to send</option>
@@ -497,17 +497,17 @@ export default function CallWorkflow({ value, onChange, readOnly = false, notify
             </label>
           </div>
           <small className="help">
-            Track the handoff or referral here after you complete it. No transfer or message is sent automatically. Orvane Partners
+            Track the handoff or referral here after you complete it. No transfer or message is sent automatically. Crib Partners
             eligibility referrals stay separate.
           </small>
           {w.partnerUrl.startsWith('https://') && (
             <a className="guideLink" href={w.partnerUrl} target="_blank" rel="noreferrer">
-              Open Orvane Partner ↗
+              Open Crib Partner ↗
             </a>
           )}
           {w.handoffUrl.startsWith('https://') && (
             <a className="guideLink" href={w.handoffUrl} target="_blank" rel="noreferrer">
-              Open Orvane OS ↗
+              Open Crib HQ ↗
             </a>
           )}
         </div>

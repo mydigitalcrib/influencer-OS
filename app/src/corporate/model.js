@@ -1,4 +1,4 @@
-// What Isabelle has checked in the company's own Orvane OS about a creator, and what that lets her do here.
+// What Isabelle has checked in the company's own Crib HQ about a creator, and what that lets her do here.
 // This app isn't connected to that system: everything below is what she saw there and wrote down. These are LOCAL states;
 // the company's own statuses are in OFFICIAL_STATUS. Nothing here is a company rule unless the handbook says so.
 import { EARLY_STAGES, STAGES, shortDay, stageOf, today } from '../data.js';
@@ -27,7 +27,7 @@ export const PIPELINE_STEPS = ['First reply', 'Chat opened', 'Thinking it over',
 export const USUAL_STATUS = { [MINE]: 'In conversation', [OTHER]: 'In conversation', [SIGNED]: 'Represented', [PARTNERED]: 'Partnered' };
 
 export const CHECKS = [
-  ['searched', 'Creator searched in corporate Orvane OS.'],
+  ['searched', 'Creator searched in corporate Crib HQ.'],
   ['handles', 'Relevant social handles checked.'],
   ['representation', 'Existing representation checked.'],
   ['inTalks', 'Existing In Talks status checked.'],
@@ -59,11 +59,11 @@ export const EMPTY_CORPORATE = {
 };
 export const corporateOf = (c) => ({ ...EMPTY_CORPORATE, ...c?.corporate });
 
-export const CORPORATE_URL = 'https://os.orvane.example/';
+export const CORPORATE_URL = 'https://os.mydigitalcrib.example/';
 /** freshDays is Isabelle's own reminder, not a company rule: the handbook doesn't give an expiry. 0 turns it off. */
 export const corporateSettings = (settings) => ({ freshDays: 30, remindAfter: 2, osUrl: CORPORATE_URL, triggers: {}, fields: {}, dailyGoal: 20, ...settings?.corporate });
 /** The creator's own page there when it's saved, or the company's home page. Addresses are never made up. */
-export const recordUrl = (c, settings) => c?.orvaneProfileUrl || c?.handoffUrl || corporateSettings(settings).osUrl;
+export const recordUrl = (c, settings) => c?.cribProfileUrl || c?.handoffUrl || corporateSettings(settings).osUrl;
 
 export function isStale(c, settings, day = today()) {
   const x = corporateOf(c);
@@ -96,11 +96,11 @@ export function conflictsOf(c) {
     manager && `Assigned Talent Manager: ${manager}`,
     ['Another manager', 'Unclear'].includes(x.ownership) && `Who has them: ${x.ownership}`,
     x.state === MINE && x.ownership === 'Nobody has them' && 'Who has them: Nobody has them',
-    ['Represented', 'Partnered'].includes(x.status) && `Status in Orvane OS: ${x.status}`,
-    x.status === 'In conversation' && (x.state === CLEAR || !hers) && 'Status in Orvane OS: In conversation',
+    ['Represented', 'Partnered'].includes(x.status) && `Status in Crib HQ: ${x.status}`,
+    x.status === 'In conversation' && (x.state === CLEAR || !hers) && 'Status in Crib HQ: In conversation',
   ].filter(Boolean);
 }
-/** Someone to look at by hand before any recruitment message. Creators who already work with Orvane are never held by this. */
+/** Someone to look at by hand before any recruitment message. Creators who already work with My Digital Crib are never held by this. */
 export const needsReview = (c) => !isExempt(c) && conflictsOf(c).length > 0;
 
 /** The state to show: what she recorded, unless its details contradict it or it's older than her own limit. */
@@ -108,8 +108,8 @@ export const stateOf = (c, settings, day) => (needsReview(c) ? REVIEW : isStale(
 
 const STOP = {
   [OTHER]: ['In talks with another Talent Manager', 'This creator is currently recorded as being in talks with another Talent Manager. Do not initiate recruitment outreach until eligibility has been confirmed.'],
-  [SIGNED]: ['Already signed at Orvane', 'They’re recorded as signed. For a brand campaign, message their Talent Manager on Slack first.'],
-  [PARTNERED]: ['Already a partnered creator', 'They already have a relationship with Orvane, so there’s nobody to recruit. You can still offer them campaigns.'],
+  [SIGNED]: ['Already signed at My Digital Crib', 'They’re recorded as signed. For a brand campaign, message their Talent Manager on Slack first.'],
+  [PARTNERED]: ['Already a partnered creator', 'They already have a relationship with My Digital Crib, so there’s nobody to recruit. You can still offer them campaigns.'],
   [UNCLEAR]: ['Ownership unclear', 'It isn’t clear who has this creator. Ask management before writing to them.'],
   [APPROVAL]: ['Waiting for management approval', 'Management has to say yes before any recruitment message.'],
   [NO_CONTACT]: ['Do not contact', 'Recruitment messages are off for this creator.'],
@@ -139,7 +139,7 @@ export function gateFor(c, settings, day = today()) {
     if (isStale(c, settings, day)) return { open: false, level: 'check', title: 'Check them again', text: `Last checked ${shortDay(x.verifiedOn)}. Someone else may have started talking to them since.`, missing: [] };
     return { open: true, level: 'ok', title: 'No conflict found', text: `Checked ${shortDay(x.verifiedOn)}.`, missing: [] };
   }
-  return { open: false, level: 'check', title: 'Not verified in corporate Orvane OS', text: 'Look them up in the company’s Orvane OS and record what you see before writing to them.', missing };
+  return { open: false, level: 'check', title: 'Not verified in corporate Crib HQ', text: 'Look them up in the company’s Crib HQ and record what you see before writing to them.', missing };
 }
 
 // ---- moving along the pipeline ----
@@ -166,7 +166,7 @@ export function holdStages(records, existing, settings) {
     const before = existing.find((c) => c.id === r.id) || { ...r, outreach: STAGES[0] };
     if (!stageProblem(before, stageOf(r), settings)) return r;
     held++;
-    return { ...r, outreach: before.outreach, history: [`${new Date().toISOString()} | The file said “${r.outreach}”. Kept as “${before.outreach}” until they’re checked in corporate Orvane OS`, ...(r.history || [])].slice(0, 100) };
+    return { ...r, outreach: before.outreach, history: [`${new Date().toISOString()} | The file said “${r.outreach}”. Kept as “${before.outreach}” until they’re checked in corporate Crib HQ`, ...(r.history || [])].slice(0, 100) };
   });
   return { records: next, held };
 }
@@ -181,7 +181,7 @@ export const QUEUE_VIEWS = [
   ['available', 'Available for recruitment', (s, c, day, settings) => s === CLEAR && gateFor(c, settings, day).open],
   ['mine', 'In Talks with Isabelle', (s) => s === MINE],
   ['other', 'In Talks with another manager', (s) => s === OTHER],
-  ['orvane', 'Existing Orvane relationship', (s) => [SIGNED, PARTNERED].includes(s)],
+  ['crib', 'Existing My Digital Crib relationship', (s) => [SIGNED, PARTNERED].includes(s)],
   ['unclear', 'Requires clarification', (s, c) => [REVIEW, UNCLEAR, NO_CONTACT].includes(s) || corporateOf(c).clarification || !!corporateOf(c).restriction.trim()],
   ['outdated', 'Verification outdated', (s) => s === OUTDATED],
   ['archived', 'Archived prospects', () => true],
@@ -205,14 +205,14 @@ export function clarificationText(c) {
   const who = review ? otherManager(c) : x.inTalksManager || x.manager;
   const ask =
     x.state === OTHER || (review && someoneElse(x.inTalksManager))
-      ? `I saw in Orvane OS that ${name} is in talks with ${who || 'another Talent Manager'}. Before I do anything, could you confirm whether the conversation is still active?`
+      ? `I saw in Crib HQ that ${name} is in talks with ${who || 'another Talent Manager'}. Before I do anything, could you confirm whether the conversation is still active?`
       : x.state === SIGNED
         ? `I saw that ${name} is signed${who ? ` with ${who}` : ''}. Could you confirm who I should speak to about them?`
         : review && who
-          ? `I saw in Orvane OS that ${name} has ${who} as their Talent Manager. Could you confirm whether I can reach out?`
+          ? `I saw in Crib HQ that ${name} has ${who} as their Talent Manager. Could you confirm whether I can reach out?`
           : x.state === APPROVAL
-            ? `I’d like to reach out to ${name} about joining Orvane Talent. Could you let me know if I can go ahead?`
-            : `I’m looking at ${name} for Orvane Talent and it isn’t clear to me who is handling them. Could you confirm whether I can reach out?`;
+            ? `I’d like to reach out to ${name} about joining My Digital Crib. Could you let me know if I can go ahead?`
+            : `I’m looking at ${name} for My Digital Crib and it isn’t clear to me who is handling them. Could you confirm whether I can reach out?`;
   return ['Hi,', '', ask, ...(links.length ? ['', ...links] : []), '', 'I haven’t contacted them and will wait for your reply.', '', 'Thank you,', 'Isabelle'].join('\n');
 }
 
@@ -225,7 +225,7 @@ export function corporateValues(c, settings) {
   const state = stateOf(c, settings);
   const unchecked = !gate.exempt && !gate.open;
   return {
-    corporateVerificationStatus: unchecked && gate.level === 'check' ? `${state}. Do not write any recruitment message yet: this creator has to be checked in the company’s Orvane OS first.` : state === NOT_CHECKED ? 'Already works with us' : state,
+    corporateVerificationStatus: unchecked && gate.level === 'check' ? `${state}. Do not write any recruitment message yet: this creator has to be checked in the company’s Crib HQ first.` : state === NOT_CHECKED ? 'Already works with us' : state,
     corporateCreatorStatus: x.status,
     assignedTalentManager: x.manager,
     inTalksStatus: gate.review ? 'Contradictory information. Prepare an internal clarification message instead of a pitch.' : x.state === MINE ? 'In talks with Isabelle' : x.state === OTHER ? `In talks with ${x.inTalksManager || 'another Talent Manager'}. Prepare an internal clarification message instead of a pitch.` : x.checks.inTalks ? 'No In Talks found' : 'Not checked',

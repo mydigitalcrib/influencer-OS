@@ -1,4 +1,4 @@
-// One update for the company's Orvane OS: what, why, where, by when, and the day Isabelle did it.
+// One update for the company's Crib HQ: what, why, where, by when, and the day Isabelle did it.
 import { ClipboardCopy } from 'lucide-react';
 import { today } from '../data.js';
 import { HistoryList } from '../crm/parts.jsx';
@@ -27,7 +27,7 @@ export default function UpdateWindow({ record, isNew, crm, creators, notify, onO
   const own = record.rule === 'manual';
   return (
     <RecordWindow
-      eyebrow="UPDATE FOR CORPORATE ORVANE OS"
+      eyebrow="UPDATE FOR CORPORATE CRIB HQ"
       title={isNew ? 'Something to update there' : record.name}
       className="crmWindow"
       noValidate
@@ -53,7 +53,7 @@ export default function UpdateWindow({ record, isNew, crm, creators, notify, onO
               {own && field({ key: 'recordId', label: 'Which one', type: 'select', options: [['', 'Choose…'], ...[...lists[value.kind]].map((r) => [r.id, NAME[value.kind](r)]).sort((a, b) => a[1].localeCompare(b[1]))] })}
               {field({ key: 'action', label: 'What has to change there', type: 'textarea', rows: 2 })}
               {own && field({ key: 'reason', label: 'Why', full: true })}
-              {field({ key: 'destination', label: 'Where in Orvane OS', full: true })}
+              {field({ key: 'destination', label: 'Where in Crib HQ', full: true })}
               {field({ key: 'status', label: 'Status', type: 'select', options: [['', 'Work it out for me'], ...UPDATE_STATUS] })}
               {field({ key: 'doneOn', label: 'Day you updated it', type: 'date', max: today() })}
               {field({ key: 'deadline', label: 'Do it by', type: 'date' })}

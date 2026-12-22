@@ -1,4 +1,4 @@
-// The review queue: people waiting to be looked up in the company's Orvane OS, one after another, with as few clicks as possible.
+// The review queue: people waiting to be looked up in the company's Crib HQ, one after another, with as few clicks as possible.
 import { useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Search, Settings2, ShieldCheck } from 'lucide-react';
 import { formatFollowers, plural, searchText, shortDay, today } from '../data.js';
@@ -90,7 +90,7 @@ export default function Queue({ creators, crm, start = 'pending', notify, copy, 
 function Card({ creator, view, crm, notify, copy, left, onCreatorSaved, onOpenCreator, onNext }) {
   const { settings } = crm;
   const [opened] = useState(() => corporateOf(creator));
-  const [value, setValue] = useState({ ...opened, state: opened.state === NOT_CHECKED ? PENDING : opened.state, verifiedOn: '', profileUrl: creator.orvaneProfileUrl || '' });
+  const [value, setValue] = useState({ ...opened, state: opened.state === NOT_CHECKED ? PENDING : opened.state, verifiedOn: '', profileUrl: creator.cribProfileUrl || '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const top = useRef(null);
@@ -153,7 +153,7 @@ function Card({ creator, view, crm, notify, copy, left, onCreatorSaved, onOpenCr
       <CopyDetails creator={creator} copy={copy} />
       <div className="deskActions">
         <a className="buttonLink" href={recordUrl(creator, settings)} target="_blank" rel="noreferrer">
-          {creator.orvaneProfileUrl ? 'Open their Orvane OS record ↗' : 'Open corporate Orvane OS ↗'}
+          {creator.cribProfileUrl ? 'Open their Crib HQ record ↗' : 'Open corporate Crib HQ ↗'}
         </a>
         <button type="button" onClick={() => onOpenCreator(creator)}>
           Open saved profile
@@ -197,7 +197,7 @@ function QueueSettings({ crm, notify, onClose }) {
   const [error, setError] = useState('');
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
   return (
-    <Window eyebrow="CORPORATE ORVANE OS" title="How you check people" className="recordWindow" onClose={onClose}>
+    <Window eyebrow="CORPORATE CRIB HQ" title="How you check people" className="recordWindow" onClose={onClose}>
       <form
         className="stackForm"
         onSubmit={async (e) => {
@@ -221,7 +221,7 @@ function QueueSettings({ crm, notify, onClose }) {
           <input type="number" min={0} max={365} value={form.dailyGoal} onChange={set('dailyGoal')} />
         </label>
         <label>
-          Address of the company’s Orvane OS
+          Address of the company’s Crib HQ
           <input type="url" value={form.osUrl} onChange={set('osUrl')} />
         </label>
         {error && (

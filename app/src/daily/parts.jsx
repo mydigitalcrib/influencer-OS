@@ -207,7 +207,7 @@ export function AboutFields({ value, change, crm, creators, brandField }) {
 
 // ---- the tasks of one record ----
 
-/** Open tasks, emails and approvals of a creator, brand, deal or campaign, and its place in the company's Orvane OS. */
+/** Open tasks, emails and approvals of a creator, brand, deal or campaign, and its place in the company's Crib HQ. */
 export function RecordDesk({ kind, record, crm, creators, notify, onOpen }) {
   const start = linksOf(kind, record);
   const data = { ...crm, creators };
@@ -287,12 +287,12 @@ export function RecordDesk({ kind, record, crm, creators, notify, onOpen }) {
         )}
         <button type="button" title="Your notes on the company’s own system. This app isn’t connected to it." onClick={() => onOpen('company', company || null, { kind, recordId: record.id })}>
           <Building size={14} />
-          Company’s Orvane OS
+          Company’s Crib HQ
         </button>
         {['creator', 'deal'].includes(kind) && (
           <button type="button" title="Your details in the order of the company’s form, to copy" onClick={() => onOpen('prepare', { id: `prepare-${record.id}`, kind, recordId: record.id, name: kind === 'creator' ? fullName(record) : dealTitle(record) })}>
             <ClipboardCopy size={14} />
-            Prepare for Orvane OS
+            Prepare for Crib HQ
           </button>
         )}
         {company && <Badge value={company.status} />}

@@ -289,7 +289,7 @@ function RunView({ run, lib, creators, brands, act, settings, onCheck, onUseProm
   const { done, total, percent } = progressOf(run);
   const creator = creators.find((c) => c.id === run.links.creatorId);
 
-  // In a recruitment workflow, writing to someone (and what comes after) waits for their check in the company's Orvane OS.
+  // In a recruitment workflow, writing to someone (and what comes after) waits for their check in the company's Crib HQ.
   const promptOf = (step) => lib.prompts.find((p) => p.id === step.promptId);
   const firstWriting = run.steps.findIndex((step) => step.tool === 'Gmail' || (promptOf(step) && isRecruitment(promptOf(step))));
   const recruiting = isRecruitment({ title: run.workflowTitle }) || run.steps.some((step) => promptOf(step) && isRecruitment(promptOf(step)));
@@ -346,7 +346,7 @@ function RunView({ run, lib, creators, brands, act, settings, onCheck, onUseProm
           return (
             <li key={step.id} className={`panel stepCard runStep${step.done ? ' done' : ''}`}>
               <div className="stepHead">
-                <button type="button" className="stepTick" role="checkbox" aria-checked={step.done} aria-label={`Step ${i + 1}: ${step.title}`} disabled={isHeld(step, i)} title={isHeld(step, i) ? 'Check them in Orvane OS first' : undefined} onClick={() => tick(step)}>
+                <button type="button" className="stepTick" role="checkbox" aria-checked={step.done} aria-label={`Step ${i + 1}: ${step.title}`} disabled={isHeld(step, i)} title={isHeld(step, i) ? 'Check them in Crib HQ first' : undefined} onClick={() => tick(step)}>
                   {step.done ? <Check size={15} /> : i + 1}
                 </button>
                 <button type="button" className="stepTitle" aria-expanded={isOpen} onClick={() => setOpenId(isOpen ? '' : step.id)}>

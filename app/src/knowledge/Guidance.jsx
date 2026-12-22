@@ -8,7 +8,7 @@ import { Badge, Empty } from '../talent/parts.jsx';
 import { Segmented, Window } from '../ui.jsx';
 import { SIZES, TOPICS, buildContext, needsConfirmation, sectionsOf, suggest, usable } from './context.js';
 
-/** value: { ids, size, internal }. internalOnly: the result stays inside Orvane, so internal entries can go in. */
+/** value: { ids, size, internal }. internalOnly: the result stays inside My Digital Crib, so internal entries can go in. */
 export function GuidancePicker({ entries, value, onChange, note }) {
   const [query, setQuery] = useState('');
   const chosen = value.ids.map((id) => entries.find((e) => e.id === id)).filter(Boolean);
@@ -46,7 +46,7 @@ export function GuidancePicker({ entries, value, onChange, note }) {
         <input type="checkbox" checked={value.internal} onChange={(e) => set({ internal: e.target.checked })} />
         <span>
           Include internal company details
-          <small>Only for something nobody outside Orvane will read</small>
+          <small>Only for something nobody outside My Digital Crib will read</small>
         </span>
       </label>
       {held > 0 && (

@@ -202,8 +202,8 @@ export const CHECKLISTS = {
   onboarding: [
     'Agreement signed',
     'Corporate approval confirmed',
-    'Orvane welcome form completed',
-    'Creator added to official Orvane OS',
+    'My Digital Crib welcome form completed',
+    'Creator added to official Crib HQ',
     'Contact information confirmed',
     'Social profiles collected',
     'Analytics collected',

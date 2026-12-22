@@ -135,7 +135,7 @@ export default function MyDayPage({ onCorporate, data, crm, notify, copy, goTo, 
       ['week', 'Next 7 days', plan.upcoming.length],
       ['undated', 'Needs a date', plan.undated.length],
       ['waiting', 'Waiting for someone', waiting.length],
-      ['company', 'Late in the company’s Orvane OS', company],
+      ['company', 'Late in the company’s Crib HQ', company],
       ['completed', 'Done today', plan.completed.length],
       ['snoozed', 'Hidden for now', plan.snoozed.length],
     ].filter(([id, , n]) => n || id === more);
@@ -276,7 +276,7 @@ export default function MyDayPage({ onCorporate, data, crm, notify, copy, goTo, 
           )}
           {!picked && !kind && company > 0 && (
             <DayGroup
-              label="Late in the company’s Orvane OS"
+              label="Late in the company’s Crib HQ"
               count={company}
               action={
                 <button type="button" onClick={() => onCorporate('tasks', 'late')}>

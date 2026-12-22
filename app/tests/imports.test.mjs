@@ -238,7 +238,7 @@ for (let i = 0; i < KEEP_UNDO + 2; i++) importChanges.importFile(data, { type: '
 check('only the newest imports keep their undo', [data.imports.filter((i) => i.undo).length, data.imports[0].file], [KEEP_UNDO, `n${KEEP_UNDO + 1}`]);
 
 // ---- the folders ----
-const base = fs.mkdtempSync(path.join(os.tmpdir(), 'orvane-imports-'));
+const base = fs.mkdtempSync(path.join(os.tmpdir(), 'crib-imports-'));
 const folder = importFolder(base);
 check('nothing is created by looking', [folder.list().ready, fs.readdirSync(base)], [false, []]);
 folder.create();

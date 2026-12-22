@@ -1,4 +1,4 @@
-// What still has to be typed into the company's Orvane OS, worked out from what changed here. Suggestions aren't saved: each
+// What still has to be typed into the company's Crib HQ, worked out from what changed here. Suggestions aren't saved: each
 // has a permanent id made of the rule, the record and the step, so it can't appear twice, and it's only written down when
 // Isabelle does something with it. Nothing is ever marked as updated by itself.
 import { addDays, isDate } from '../calendar.js';
@@ -16,7 +16,7 @@ export const SKIPPED = 'Not applicable';
 export const UPDATE_KINDS = { creator: 'Creator', deal: 'Deal', campaign: 'Campaign' };
 export const EMPTY_UPDATE = { id: '', rule: 'manual', kind: 'creator', recordId: '', name: '', action: '', reason: '', destination: '', source: '', status: '', createdOn: '', deadline: '', priority: '', lastReminder: '', doneOn: '', notes: '', history: [] };
 
-const L = (text) => `Orvane Academy · ${text}`;
+const L = (text) => `Crib Academy · ${text}`;
 /** [id, when, confirmed by the handbook, source]. Only verified ones are on until she decides otherwise. */
 export const TRIGGERS = [
   ['talks', 'A creator replies: add them as In conversation', true, L('Handbook, “Keeping records up to date”')],
@@ -58,7 +58,7 @@ function forCreator(c, data, on) {
   else if (checklist && ['Signed Creator', 'Pending Onboarding', 'Trial Period'].includes(c.relationship)) add('onboarding', checklist.completedAt ? 'onboarded' : 'onboarding', checklist.completedAt ? 'Move them to Fully set up' : 'Move them to Getting started', `${CHECKLIST_KINDS.onboarding} ${checklist.completedAt ? 'finished' : 'started'} here`, CREATOR_PIPELINE, String(checklist.completedAt || checklist.startedAt).slice(0, 10));
   else if (['Signed', 'Agreement signed'].includes(stage) || c.relationship === 'Signed Creator') add('signed', 'signed', 'Move them to Agreement back', 'They signed', CREATOR_PIPELINE);
   else if (stage === 'Agreement sent') add('agreement', 'agreement', 'Move them to Agreement out', 'You sent the agreement', CREATOR_PIPELINE);
-  else if (['Replied', 'Call booked', 'Call completed', 'Pending final approval'].includes(stage) && known.state !== MINE) add('talks', 'talks', 'Add them, with the status In conversation', 'They replied, and everyone you’re talking to goes in Orvane OS', `${CREATORS} → New profile`);
+  else if (['Replied', 'Call booked', 'Call completed', 'Pending final approval'].includes(stage) && known.state !== MINE) add('talks', 'talks', 'Add them, with the status In conversation', 'They replied, and everyone you’re talking to goes in Crib HQ', `${CREATORS} → New profile`);
   if (['Signed', 'Agreement signed', 'Partnered'].includes(stage) || ['Signed Creator', 'Partnered Creator'].includes(c.relationship)) add('roster', 'roster', 'Add them to the roster sheet', 'Signed and partnered creators go there too', 'The shared roster sheet');
   if (stage === 'Qualified') add('qualified', 'qualified', 'Check whether they have to be added', 'You qualified them', CREATORS);
   if (stage === 'Contacted') add('contacted', 'contacted', 'Check whether it has to be noted', 'You wrote to them', CREATORS);

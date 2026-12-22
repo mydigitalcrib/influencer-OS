@@ -1,4 +1,4 @@
-// "Prepare for Orvane OS": her saved details in the order of the company's form, to copy one by one. Nothing is sent.
+// "Prepare for Crib HQ": her saved details in the order of the company's form, to copy one by one. Nothing is sent.
 import { useState } from 'react';
 import { Check, ClipboardCopy, Copy, Settings2 } from 'lucide-react';
 import { plural, today } from '../data.js';
@@ -28,7 +28,7 @@ export default function PrepareWindow({ record, crm, creators, notify, copy, onC
   }
   return (
     <Window
-      eyebrow="PREPARE FOR ORVANE OS"
+      eyebrow="PREPARE FOR CRIB HQ"
       title={update.name}
       className="recordWindow crmWindow"
       onClose={onClose}
@@ -65,7 +65,7 @@ export default function PrepareWindow({ record, crm, creators, notify, copy, onC
             <button type="button" onClick={() => copy(asNotes(rows), 'All the details copied')}>
               <ClipboardCopy size={14} /> Copy everything as notes
             </button>
-            <OutLink href={url}>Open Orvane OS</OutLink>
+            <OutLink href={url}>Open Crib HQ</OutLink>
           </div>
           {sections.map((section) => (
             <section key={section} className="prepSection">
@@ -122,7 +122,7 @@ function Mapping({ kind, crm, notify, onDone }) {
           </summary>
           <div className="formgrid">
             <label>
-              Name in Orvane OS
+              Name in Crib HQ
               <input value={r.field} onChange={(e) => set(i, { field: e.target.value })} />
             </label>
             <label>

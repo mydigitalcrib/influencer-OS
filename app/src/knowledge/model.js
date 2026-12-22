@@ -11,7 +11,7 @@ import { DOCUMENT_TYPES, REPORT_TYPES, fullName } from '../talent/model.js';
 // ---- Knowledge Base ----
 
 export const KNOWLEDGE_CATEGORIES = ['Company procedures', 'Recruitment rules', 'Minimum requirements', 'Manager instructions', 'Approval processes', 'Pricing guidelines', 'Commission rules', 'Negotiation strategies', 'Contract terminology', 'Usage rights', 'Creator onboarding', 'Creator offboarding', 'Brand outreach', 'Frequently asked questions', 'My workflows', 'Important links', 'Meeting notes', 'Lessons learned',
-  'Company knowledge', 'Talent management fundamentals', 'Creator discovery', 'Creator recruitment', 'Creator calls', 'Brand discovery', 'Finding brand contacts', 'Negotiations and pricing', 'Campaign management', 'Finance and commissions', 'Tools and platforms', 'Safety and scam prevention', 'Internal approvals', 'Best practices', 'Corporate Orvane OS'];
+  'Company knowledge', 'Talent management fundamentals', 'Creator discovery', 'Creator recruitment', 'Creator calls', 'Brand discovery', 'Finding brand contacts', 'Negotiations and pricing', 'Campaign management', 'Finance and commissions', 'Tools and platforms', 'Safety and scam prevention', 'Internal approvals', 'Best practices', 'Corporate Crib HQ'];
 /** Whose word it is. Only something the company says itself is official. */
 export const OFFICIAL = 'Official policy';
 /** Two sources that don't say the same: nothing changes until she decides. */
@@ -37,7 +37,7 @@ export const EMPTY_ENTRY = {
   basis: '', // one of BASIS
   episode: '', // "Episode 2"; `source` says the module and lesson
   timestamp: '', // where in the video
-  internal: false, // only for inside Orvane: left out of anything others may read
+  internal: false, // only for inside My Digital Crib: left out of anything others may read
   quick: false, // a Quick Reference: the answer in under a minute
   related: [], // [{ kind: 'entry' | 'document' | 'template' | 'prompt' | 'workflow', id }]
   references: '', // files and links that go with it, one per line
@@ -56,7 +56,7 @@ export const snippet = (text, size = 190) => {
 /** Rules this workspace already works with. Added only if she asks, as her notes, to be checked. */
 export const starterEntries = () =>
   [
-    ['minimum', 'Minimum followers', 'Minimum requirements', `Talent starts at ${MIN_FOLLOWERS_LABEL} followers.\n\nBelow that, keep the connection through Orvane Partners: ${PARTNERED_LINK}`],
+    ['minimum', 'Minimum followers', 'Minimum requirements', `Talent starts at ${MIN_FOLLOWERS_LABEL} followers.\n\nBelow that, keep the connection through Crib Partners: ${PARTNERED_LINK}`],
     ['decks', 'Which signing deck to send', 'Important links', `All the signing decks: ${SIGNING_DECKS_PAGE}\n\nEach creator’s profile suggests one from their niche and language.`],
     ['proposals', 'An open proposal isn’t income', 'My workflows', 'Open proposals show the commission they could bring, and stay out of every total until the deal is signed.\n\nNo answer is never a yes: write down who approved, and when.'],
   ].map(([slug, title, category, content]) => ({ ...EMPTY_ENTRY, id: `starter-entry-${slug}`, title, category, content, source: 'The rules already in this workspace' }));

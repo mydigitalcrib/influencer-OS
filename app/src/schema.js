@@ -50,8 +50,8 @@ export const COLLECTIONS = {
   reports: { kind: 'report', since: 9, label: ['trend report', 'trend reports'] },
   research: { kind: 'research', since: 9, label: ['research finding', 'research findings'] },
   knowledge: { kind: 'entry', since: 9, label: ['knowledge entry', 'knowledge entries'] },
-  // What Isabelle has to type, or has typed, into the company's own Orvane OS (see corporate/updates.js).
-  companyUpdates: { kind: 'companyUpdate', since: 10, label: ['Orvane OS update', 'Orvane OS updates'] },
+  // What Isabelle has to type, or has typed, into the company's own Crib HQ (see corporate/updates.js).
+  companyUpdates: { kind: 'companyUpdate', since: 10, label: ['Crib HQ update', 'Crib HQ updates'] },
 };
 export const COLLECTION_NAMES = Object.keys(COLLECTIONS);
 export const collectionFor = (kind) => COLLECTION_NAMES.find((name) => COLLECTIONS[name].kind === kind);
@@ -109,7 +109,7 @@ export const MIGRATIONS = [
   {
     // What was checked in the company's system is an optional detail of each creator, so they aren't rewritten.
     to: 10,
-    name: 'Corporate Orvane OS updates',
+    name: 'Corporate Crib HQ updates',
     up: (data) => ({ ...data, ...addLists(data, 10) }),
   },
 ];

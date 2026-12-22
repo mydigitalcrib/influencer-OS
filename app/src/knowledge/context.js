@@ -17,7 +17,7 @@ export const TOPICS = {
   scam: ['An email that looks odd', ['scam', 'safety'], ['Safety and scam prevention']],
   campaign: ['Running a campaign', ['campaign', 'deliverables', 'payment'], ['Campaign management', 'Finance and commissions']],
   approvals: ['Asking for approval', ['approval'], ['Internal approvals', 'Approval processes']],
-  corporate: ['Corporate Orvane OS', ['orvane os'], ['Corporate Orvane OS']],
+  corporate: ['Corporate Crib HQ', ['crib hq'], ['Corporate Crib HQ']],
 };
 export const SIZES = [
   ['compact', 'Compact', 'Only rules, limits and approvals'],
@@ -73,7 +73,7 @@ export function entryContext(e, size) {
 }
 
 /**
- * The text for each knowledge variable. external: the result is meant to be read outside Orvane, so entries marked as
+ * The text for each knowledge variable. external: the result is meant to be read outside My Digital Crib, so entries marked as
  * internal are left out. { values, used, left: entries left out because they're internal }
  */
 export function buildContext(entries, { size = 'standard', internal = false, documents = [] } = {}) {
@@ -128,6 +128,6 @@ export function topicsOf(item) {
   const byCategory = { 'cat-recruitment': 'recruitment', 'cat-creator-discovery': 'discovery', 'cat-creator-research': 'discovery', 'cat-brand-discovery': 'brands', 'cat-apollo': 'brands', 'cat-brand-outreach': 'outreach', 'cat-pitch': 'outreach', 'cat-negotiations': 'negotiation', 'cat-usage-rights': 'negotiation', 'cat-campaigns': 'campaign', 'cat-gmail': 'inbound' }[item.categoryId];
   return [...new Set([...found, ...(byCategory ? [byCategory] : [])])];
 }
-/** Something a person outside Orvane will read, or a prompt that writes it. Internal details stay out unless she says so. */
+/** Something a person outside My Digital Crib will read, or a prompt that writes it. Internal details stay out unless she says so. */
 export const isExternal = (item) => !!item.email || !(item.tags || []).some((t) => /^internal$/i.test(t));
 export const needsConfirmation = (entries) => entries.filter((e) => e.basis === MANAGEMENT || e.basis === 'Potentially outdated');

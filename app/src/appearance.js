@@ -1,7 +1,7 @@
 // Personalisation: colour themes, accent colour and dashboard background.
 // Saved in this browser only (separately from creator data).
 
-export const APPEARANCE_KEY = 'influencer-os:appearance:v1';
+export const APPEARANCE_KEY = 'my-digital-crib-os:appearance:v1';
 
 /** Ready-made themes. Glass is the main look; Sage is the original one. */
 export const THEMES = [

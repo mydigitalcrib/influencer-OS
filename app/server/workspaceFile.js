@@ -16,13 +16,13 @@ import { fileURLToPath } from 'node:url';
 import { importFolder } from './importFolder.js';
 
 const APP_ROOT = fileURLToPath(new URL('..', import.meta.url));
-export const DATA_DIR = process.env.ORVANE_DATA_DIR || path.resolve(APP_ROOT, '..', 'workspace-data');
+export const DATA_DIR = process.env.CRIB_DATA_DIR || path.resolve(APP_ROOT, '..', 'workspace-data');
 /** The import folders sit next to workspace-data (inside the data folder when testing). */
-const imports = importFolder(process.env.ORVANE_DATA_DIR || path.resolve(APP_ROOT, '..'));
+const imports = importFolder(process.env.CRIB_DATA_DIR || path.resolve(APP_ROOT, '..'));
 const FILE = path.join(DATA_DIR, 'workspace.json');
 const HISTORY_DIR = path.join(DATA_DIR, 'history');
 const KEEP_DAYS = 30;
-const PREFIX = 'influencer-os:';
+const PREFIX = 'my-digital-crib-os:';
 const MAX_BODY = 25 * 1024 * 1024;
 
 const HISTORY_NAME = /^(workspace|browser-copy)-[\w-]+\.json$/;
@@ -134,7 +134,7 @@ function readBody(req) {
 
 /** Only this app, on this computer. */
 function allowed(req) {
-  if (req.headers['x-orvane-workspace'] !== '1') return false; // other websites can't add this header
+  if (req.headers['x-crib-workspace'] !== '1') return false; // other websites can't add this header
   const host = String(req.headers.host || '');
   if (!/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host)) return false;
   const origin = req.headers.origin;
@@ -224,7 +224,7 @@ async function handle(req, res, next) {
 /** Vite plugin: adds the save-to-file endpoints to `npm run dev` and `npm run preview`. */
 export function workspaceFileStorage() {
   return {
-    name: 'orvane-workspace-file',
+    name: 'crib-workspace-file',
     configureServer(server) {
       server.middlewares.use(handle);
     },

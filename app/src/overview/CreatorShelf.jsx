@@ -6,7 +6,7 @@ import { parseFollowers } from '../csv.js';
 import { fullName } from '../talent/model.js';
 import { shelfBooks } from './model.js';
 
-const STATE = { together: 'You work together', clear: 'Ready to contact', stop: 'On hold', check: 'To check in Orvane OS' };
+const STATE = { together: 'You work together', clear: 'Ready to contact', stop: 'On hold', check: 'To check in Crib HQ' };
 const COLORS = 6;
 
 export default function CreatorShelf({ data, day, onOpen, onQueue }) {
@@ -45,7 +45,7 @@ export default function CreatorShelf({ data, day, onOpen, onQueue }) {
           Check the next one <ArrowRight size={14} />
         </button>
       </div>
-      <p className="help">Each book is a creator. Once you check them in the company’s Orvane OS, theirs lights up, or gets a red band if it’s on hold.</p>
+      <p className="help">Each book is a creator. Once you check them in the company’s Crib HQ, theirs lights up, or gets a red band if it’s on hold.</p>
       <div className="shelfBooks" ref={row} role="group" aria-label="Creators. Move with the arrow keys" onKeyDown={move} data-looking={lit ? '' : undefined}>
         {books.map((b, i) => (
           <button

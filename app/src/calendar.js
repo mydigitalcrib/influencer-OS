@@ -49,7 +49,7 @@ export const EMPTY_EVENT = {
 };
 
 /** Where the calendar's view settings (weekend, creator items) are saved. */
-export const CALENDAR_PREFS_KEY = 'influencer-os:calendar-prefs:v1';
+export const CALENDAR_PREFS_KEY = 'my-digital-crib-os:calendar-prefs:v1';
 
 /** Friday is Brand Outreach day unless Isabelle chose another one (or none: -1). Days are numbered from Monday = 0. */
 export const BRAND_OUTREACH_DAY = 4;
@@ -247,10 +247,10 @@ export function toIcs(events, now = new Date()) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Orvane Talent//Creator Workspace//EN',
+    'PRODID:-//My Digital Crib//Creator Workspace//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:Orvane Talent · My calendar',
+    'X-WR-CALNAME:My Digital Crib · My calendar',
   ];
   for (const e of events) {
     const end = eventEnd(e);

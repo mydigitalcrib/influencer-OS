@@ -5,20 +5,20 @@ import os from 'node:os';
 import path from 'node:path';
 import { check, finish, makeStorage } from './helpers.mjs';
 
-const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'orvane-sync-test-'));
-process.env.ORVANE_DATA_DIR = DIR;
+const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'crib-sync-test-'));
+process.env.CRIB_DATA_DIR = DIR;
 const { workspaceFileStorage } = await import('../server/workspaceFile.js');
 let handler;
 workspaceFileStorage().configureServer({ middlewares: { use: (fn) => (handler = fn) } });
 const server = http.createServer((req, res) => handler(req, res, () => res.writeHead(404).end()));
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const url = `http://127.0.0.1:${server.address().port}/`;
-const HEADERS = { 'X-Orvane-Workspace': '1' };
+const HEADERS = { 'X-Crib-Workspace': '1' };
 
 const { createFileSync } = await import('../src/fileSync.js');
 const { mergeWorkspaces } = await import('../src/merge.js');
-const WS = 'influencer-os:v1';
-const LOOK = 'influencer-os:appearance:v1';
+const WS = 'my-digital-crib-os:v1';
+const LOOK = 'my-digital-crib-os:appearance:v1';
 const onDisk = () => JSON.parse(fs.readFileSync(path.join(DIR, 'workspace.json'), 'utf8')).data;
 const diskWorkspace = () => JSON.parse(onDisk()[WS]);
 const historyFiles = () => (fs.existsSync(path.join(DIR, 'history')) ? fs.readdirSync(path.join(DIR, 'history')) : []);
@@ -67,7 +67,7 @@ try {
   a.add('two');
   await settle(a);
   check('a change reaches the file', diskWorkspace().creators.map((c) => c.id), ['two', 'first']);
-  check('nothing is left marked as unsaved', a.store.has('influencer-os:unsaved:v1'), false);
+  check('nothing is left marked as unsaved', a.store.has('my-digital-crib-os:unsaved:v1'), false);
   const savedAt = a.sync.getStatus().lastSavedAt;
   a.storage.setItem(WS, a.storage.getItem(WS));
   await settle(a);
@@ -131,7 +131,7 @@ try {
 
   // Many windows saving at the same moment: the file is always whole
   const put = (id) =>
-    fetch(`${url}__workspace/storage`, { method: 'PUT', headers: HEADERS, body: JSON.stringify({ changes: { [`influencer-os:t${id}`]: 'x'.repeat(50_000) }, base: {} }) });
+    fetch(`${url}__workspace/storage`, { method: 'PUT', headers: HEADERS, body: JSON.stringify({ changes: { [`my-digital-crib-os:t${id}`]: 'x'.repeat(50_000) }, base: {} }) });
   const results = await Promise.all(Array.from({ length: 12 }, (_, i) => put(i)));
   check('12 saves at once all land', [results.every((r) => r.ok), Object.keys(onDisk()).filter((k) => /:t\d+$/.test(k)).length], [true, 12]);
   check('no half-written files left behind', fs.readdirSync(DIR).filter((name) => name.endsWith('.tmp')), []);

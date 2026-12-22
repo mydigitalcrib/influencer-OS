@@ -133,7 +133,7 @@ export default function RespondWindow({ record, crm, creators, copy, onOpen, onC
             <b>Exactly what will be copied</b>
             <small>{result.text.length.toLocaleString('en-US')} characters</small>
           </div>
-          {held ? <p className="help">Off until this creator is cleared in Orvane OS.</p> : <pre className="promptPreview" tabIndex={0} aria-label="Prompt">{result.text}</pre>}
+          {held ? <p className="help">Off until this creator is cleared in Crib HQ.</p> : <pre className="promptPreview" tabIndex={0} aria-label="Prompt">{result.text}</pre>}
         </div>
       </div>
     </Window>

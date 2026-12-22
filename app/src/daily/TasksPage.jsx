@@ -1,4 +1,4 @@
-// Tasks, and what still has to be updated by hand in the company's own Orvane OS.
+// Tasks, and what still has to be updated by hand in the company's own Crib HQ.
 import { useMemo, useState } from 'react';
 import { Building, ListTodo, Search } from 'lucide-react';
 import { plain } from '../crm/model.js';
@@ -31,7 +31,7 @@ export default function TasksPage({ data, crm, notify, onOpen, start = '', taskV
           value={tab}
           options={[
             ['tasks', 'My tasks', ListTodo],
-            ['company', pending ? `Company’s Orvane OS (${pending})` : 'Company’s Orvane OS', Building],
+            ['company', pending ? `Company’s Crib HQ (${pending})` : 'Company’s Crib HQ', Building],
           ]}
           onChange={setTab}
         />
@@ -179,7 +179,7 @@ function CompanyList({ data, onOpen }) {
       ) : (
         <section className="panel">
           <Empty icon={Building} title={list.length ? 'Nothing left to update' : 'Nothing here yet'}>
-            <p>{list.length ? 'Choose “All” to see the rest.' : 'Open a creator, deal, brand or campaign and press “Company’s Orvane OS” to note what has to change there.'}</p>
+            <p>{list.length ? 'Choose “All” to see the rest.' : 'Open a creator, deal, brand or campaign and press “Company’s Crib HQ” to note what has to change there.'}</p>
           </Empty>
         </section>
       )}

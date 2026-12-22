@@ -4,7 +4,7 @@
 // into a 256-bit AES-GCM key. The password and key are never saved; only a random "salt" and a
 // small encrypted check value are, so a wrong password can be told apart from a right one.
 
-export const LOCK_KEY = 'influencer-os:lock:v1';
+export const LOCK_KEY = 'my-digital-crib-os:lock:v1';
 export const MIN_PASSWORD_LENGTH = 8;
 export const AUTO_LOCK_OPTIONS = [
   [5, 'After 5 minutes away'],

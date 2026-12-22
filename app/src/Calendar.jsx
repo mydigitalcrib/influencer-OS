@@ -149,7 +149,7 @@ export default function CalendarPage({ events, creators, businessItems = [], tra
   function exportIcs() {
     const upcoming = everything.filter((e) => e.date >= days[0]).map((e) => ({ ...e, status: statusOf(e) }));
     if (!upcoming.length) return notify('Nothing to export yet. Add something to your calendar first.');
-    downloadCsv(toIcs(sortEvents(upcoming).sort((a, b) => a.date.localeCompare(b.date))), `orvane-calendar-${days[0]}.ics`, 'text/calendar');
+    downloadCsv(toIcs(sortEvents(upcoming).sort((a, b) => a.date.localeCompare(b.date))), `crib-calendar-${days[0]}.ics`, 'text/calendar');
     notify(`Exported ${upcoming.length} item${upcoming.length === 1 ? '' : 's'}. Open the file to add them to your calendar.`);
     return undefined;
   }

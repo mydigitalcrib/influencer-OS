@@ -8,7 +8,7 @@ import { KIND_LABEL, laterDates } from './model.js';
 import { PickDate, mover } from './parts.jsx';
 import { PlanMain, PlanSide } from './PlanLink.jsx';
 
-/** items: lines of dayPlan(). tools: what mover() needs. company: late updates in the company's Orvane OS. */
+/** items: lines of dayPlan(). tools: what mover() needs. company: late updates in the company's Crib HQ. */
 export default function PlateDeck({ items, company, day, tools, onOpen, onCompany, onList, onClose }) {
   const [queue] = useState(items); // the pile doesn't reshuffle while she goes through it
   const [at, setAt] = useState(0);
@@ -99,7 +99,7 @@ export default function PlateDeck({ items, company, day, tools, onOpen, onCompan
           {queue.length > 0 && <p>{`${plural(planned, 'thing')} planned${queue.length > planned ? `, ${queue.length - planned} left as they were` : ''}.`}</p>}
           {company > 0 && (
             <button type="button" onClick={onCompany}>
-              {plural(company, 'late update')} in the company’s Orvane OS <ArrowRight size={14} />
+              {plural(company, 'late update')} in the company’s Crib HQ <ArrowRight size={14} />
             </button>
           )}
         </div>

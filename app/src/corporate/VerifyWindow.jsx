@@ -1,4 +1,4 @@
-// One creator's check in the company's Orvane OS: what she found, what it was before, and what to do next.
+// One creator's check in the company's Crib HQ: what she found, what it was before, and what to do next.
 import { useState } from 'react';
 import { Archive, CalendarClock, MessageSquareText } from 'lucide-react';
 import { shortDay } from '../data.js';
@@ -28,11 +28,11 @@ export default function VerifyWindow({ record, crm, creators, notify, copy, onOp
   }
   return (
     <RecordWindow
-      eyebrow="CHECK IN CORPORATE ORVANE OS"
+      eyebrow="CHECK IN CORPORATE CRIB HQ"
       title={fullName(creator)}
       className="crmWindow"
       noValidate
-      value={{ ...opened, id: creator.id, profileUrl: creator.orvaneProfileUrl || '' }}
+      value={{ ...opened, id: creator.id, profileUrl: creator.cribProfileUrl || '' }}
       onSave={async ({ id, ...value }) => {
         const saved = await crm.saveCheck(id, value, opened);
         onCreatorSaved(saved);
@@ -46,7 +46,7 @@ export default function VerifyWindow({ record, crm, creators, notify, copy, onOp
           <div className="noteFoot">
             <Badge value={stateOf(creator, settings)} />
             <small>{[opened.verifiedOn && `last checked ${shortDay(opened.verifiedOn)}`, updated && `last updated there ${updated}`].filter(Boolean).join(' · ') || 'Never checked'}</small>
-            <OutLink href={recordUrl(creator, settings)}>{creator.orvaneProfileUrl ? 'Open their record' : 'Open Orvane OS'}</OutLink>
+            <OutLink href={recordUrl(creator, settings)}>{creator.cribProfileUrl ? 'Open their record' : 'Open Crib HQ'}</OutLink>
           </div>
           <CopyDetails creator={creator} copy={copy} />
           <CheckForm value={value} change={change} idPrefix={creator.id} />
@@ -54,7 +54,7 @@ export default function VerifyWindow({ record, crm, creators, notify, copy, onOp
             <button type="button" onClick={() => copy(clarificationText({ ...creator, corporate: value }), 'Message copied. Check it and send it yourself on Slack.')}>
               <MessageSquareText size={14} /> Copy a question for the team
             </button>
-            <button type="button" onClick={() => onOpen('task', null, { title: `Check ${fullName(creator)} again in Orvane OS`, creatorId: creator.id, creatorName: fullName(creator), due: addDays(today(), 7) })}>
+            <button type="button" onClick={() => onOpen('task', null, { title: `Check ${fullName(creator)} again in Crib HQ`, creatorId: creator.id, creatorName: fullName(creator), due: addDays(today(), 7) })}>
               <CalendarClock size={14} /> Remind me to check
             </button>
             <button type="button" onClick={archive}>

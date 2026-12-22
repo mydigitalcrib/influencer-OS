@@ -121,7 +121,7 @@ function LockScreen({ onUnlocked, onErased }) {
     <div className="lockScreen">
       <section className="lockCard" aria-labelledby="lock-title">
         <div className="brand">
-          orvane<span>talent</span>
+          my digital crib<span>os</span>
           <i>↗</i>
         </div>
         <span className="lockBadge">

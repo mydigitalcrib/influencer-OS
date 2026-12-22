@@ -25,7 +25,7 @@ check('abc', parseFollowers('abc'), null);
 // Spreadsheet-style headers, blank statuses, comma follower counts, quoted cells.
 const good = `First name,Last name,Email,Niche,Follower count,Approval status,Pipeline stage,Outreach notes
 Ana,Lopez,ana@x.com,Travel,"48,200",,,"Loves ""slow travel"", hiking"
-Ben,Ng,BEN@x.com,Food,1.750,Orvane Partners referral,Contacted,
+Ben,Ng,BEN@x.com,Food,1.750,Crib Partners referral,Contacted,
 Cara,,cara@x.com,Fashion,9.5K,,,`;
 const r1 = prepareImport(good, [{ email: 'ben@x.com' }], 'T');
 check('good: no errors', r1.errors, []);

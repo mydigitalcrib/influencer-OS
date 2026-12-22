@@ -6,7 +6,7 @@ const MINE = 'My notes';
 
 export const HANDBOOK = [
   ['Check first, write later', 'Recruitment rules', RULE, 'recruitment, first message', true, `## Summary
-Before writing to a creator, look them up in Orvane OS. If someone else is already talking to them, stop.
+Before writing to a creator, look them up in Crib HQ. If someone else is already talking to them, stop.
 
 ## Important rules
 - One creator, one manager.
@@ -23,7 +23,7 @@ At least 10,000 followers, posting in the last month, and content you would happ
 
 ## Important rules
 - Real conversation in the comments matters more than size.
-- Below the minimum, invite them to Orvane Partners.
+- Below the minimum, invite them to Crib Partners.
 - Never promise deals or income.`],
   ['The first message', 'Creator recruitment', TIP, 'outreach, message, first contact', false, `## Summary
 Short, personal and easy to answer.
@@ -152,8 +152,8 @@ Invoice when the last piece is live. Remind kindly on the first late day.
 3. One day late: a friendly note. Ten days late: a call.`],
   ['Example commission split', 'Commission rules', MINE, 'commission, split, example', false, `## Summary
 In this demo the agency keeps 15% of each deal, and the manager receives 30% of that. Both figures are made up.`],
-  ['Keeping records up to date', 'Corporate Orvane OS', RULE, 'corporate, records, update', false, `## Summary
-What changes here is typed into Orvane OS the same day.
+  ['Keeping records up to date', 'Corporate Crib HQ', RULE, 'corporate, records, update', false, `## Summary
+What changes here is typed into Crib HQ the same day.
 
 ## Step-by-step procedure
 1. Open Corporate Updates.

@@ -3,7 +3,7 @@
 //
 // Plain wording on purpose: no invented facts, approval before anything leaves the workspace, a defined output.
 
-const INTRO = 'You are assisting {{managerName}}, a Talent Manager at Orvane Talent.';
+const INTRO = 'You are assisting {{managerName}}, a Talent Manager at My Digital Crib.';
 const READY = 'Before you start, check the details above. If any of them still shows as a placeholder in double curly brackets, ask for it instead of assuming it.';
 const FACTS = `- Use only information you can verify or that is given above. For every fact, figure or brand claim, include a direct link and the date you checked it.
 - Write "Unknown" when something can't be confirmed. Never guess or estimate followers, views, rates, emails or representation.`;
@@ -982,7 +982,7 @@ ${DRAFTS}
 ${INTRO}
 
 ## Goal
-Research what is genuinely happening this week for this audience, as the basis of a Orvane weekly trend report.
+Research what is genuinely happening this week for this audience, as the basis of a My Digital Crib weekly trend report.
 
 - Creator: {{creatorName}}
 - Niche: {{niche}}
@@ -1021,7 +1021,7 @@ ${FACTS}
     outputFormat: 'Table',
     variables: { researchText: LONG('The research to check') },
   }, `
-You are the fact-checker for a Orvane weekly trend report covering {{reportStartDate}} to {{reportEndDate}}.
+You are the fact-checker for a My Digital Crib weekly trend report covering {{reportStartDate}} to {{reportEndDate}}.
 
 ## Research to check
 {{researchText}}
@@ -1254,7 +1254,7 @@ Explain how {{creatorName}} performed between {{reportStartDate}} and {{reportEn
 ${INTRO}
 
 ## Goal
-Prepare the onboarding of {{creatorName}}, who is joining Orvane Talent.
+Prepare the onboarding of {{creatorName}}, who is joining My Digital Crib.
 
 ${CREATOR}
 - Already collected: {{alreadyCollected}}
@@ -1262,7 +1262,7 @@ ${CREATOR}
 ${READY}
 
 ## Prepare
-1. A checklist with three columns: done, to ask the creator, to do internally. Cover the agreement, agency approval, onboarding form, entry in the official Orvane OS, contact details, social profiles, analytics, rate card, brand preferences, restrictions, media kit, website and communication preferences.
+1. A checklist with three columns: done, to ask the creator, to do internally. Cover the agreement, agency approval, onboarding form, entry in the official Crib HQ, contact details, social profiles, analytics, rate card, brand preferences, restrictions, media kit, website and communication preferences.
 2. A warm welcome email that asks only for what is missing, in one go.
 3. An agenda for a 45 minute first strategy meeting: goals, best and worst brand experiences, dream brands, limits, working rhythm, next 30 days.
 4. Ten first brands or categories to research, based on the niche, marked as ideas.
@@ -1298,7 +1298,7 @@ Prepare the offboarding of {{creatorName}}, or a move to a partnered relationshi
 ${READY}
 
 ## Prepare
-1. A checklist in order: request received, reason recorded, management informed, approval received, contract obligations reviewed, active campaigns reviewed, pending payments reviewed, official Orvane OS updated, final message approved, final message sent, relationship updated.
+1. A checklist in order: request received, reason recorded, management informed, approval received, contract obligations reviewed, active campaigns reviewed, pending payments reviewed, official Crib HQ updated, final message approved, final message sent, relationship updated.
 2. Decisions still needed, and from whom.
 3. A short internal summary for management: facts, open commitments, risks, recommendation.
 4. A kind, clear message to {{firstName}} that thanks them, explains what happens with open work, and offers the partnered option only if it applies.
@@ -1570,7 +1570,7 @@ const CLAUDE = [
     outputFormat: 'Change list',
     variables: { newInformation: LONG('What’s new today', 'Paste notes or name the files.') },
   }, `
-Update my Orvane workspace for {{currentDate}}.
+Update my My Digital Crib workspace for {{currentDate}}.
 
 ## What is new
 {{newInformation}}
@@ -1634,7 +1634,7 @@ After approval: live link, what was published and the time.
     outputFormat: 'YAML',
     variables: { verifiedResearch: LONG('Verified research'), issueTemplate: LONG('The site’s issue template', 'Paste templates/new-issue.yaml, or give its path in Claude Code.') },
   }, `
-Write the issue file for a Orvane weekly trend report.
+Write the issue file for a My Digital Crib weekly trend report.
 
 - Creator: {{creatorName}}
 - Audience niche: {{niche}}
@@ -1739,7 +1739,7 @@ ${WORKSPACE}
     outputs: 'A health report with proposed fixes.',
     outputFormat: 'Report',
   }, `
-Run a health check on my Orvane workspace.
+Run a health check on my My Digital Crib workspace.
 
 ## Check
 1. The app starts, the tests pass and the production build works.
@@ -1767,7 +1767,7 @@ ${WORKSPACE}
     outputFormat: 'Review report',
     variables: { importFile: { label: 'File to review' } },
   }, `
-Review {{importFile}} before I import it into my Orvane workspace.
+Review {{importFile}} before I import it into my My Digital Crib workspace.
 
 ## Steps
 1. Read docs/IMPORT_SCHEMAS.md and compare the columns. List the ones the app will use, ignore or misread.
@@ -1797,7 +1797,7 @@ ${WORKSPACE}
     outputFormat: 'Code + short report',
     variables: { featureRequest: LONG('The feature and why you need it') },
   }, `
-Add a feature to my Orvane workspace.
+Add a feature to my My Digital Crib workspace.
 
 ## Feature
 {{featureRequest}}
@@ -1828,7 +1828,7 @@ ${WORKSPACE}
     outputFormat: 'Code + short report',
     variables: { whatHappens: LONG('What happens'), whatShouldHappen: LONG('What should happen instead') },
   }, `
-Fix a problem in my Orvane workspace.
+Fix a problem in my My Digital Crib workspace.
 
 - What happens: {{whatHappens}}
 - What should happen: {{whatShouldHappen}}
@@ -1862,12 +1862,12 @@ ${WORKSPACE}
     outputFormat: 'Checklist',
     variables: { backupFile: { label: 'Backup file', help: 'Its location, or “the latest daily copy”' } },
   }, `
-Check that this backup of my Orvane workspace really works: {{backupFile}}
+Check that this backup of my My Digital Crib workspace really works: {{backupFile}}
 
 ## Steps
 1. Confirm the file exists, its date and size, and that it opens. Do not move or change it.
 2. Compare counts with the live workspace: creators, calendar items, templates, prompts, workflows and versions. Explain any difference.
-3. Start a separate copy of the app with an empty test data folder (ORVANE_DATA_DIR) on another port. Never use the live folder.
+3. Start a separate copy of the app with an empty test data folder (CRIB_DATA_DIR) on another port. Never use the live folder.
 4. Restore the backup there. Check that the counts match, that a record opens, and that the data is still there after a refresh.
 5. Close the test copy and delete only the test folder you created.
 6. Confirm that the live data file did not change during the check.
@@ -1887,7 +1887,7 @@ ${WORKSPACE}
 /** `trendReport` is the text of src/content/weekly-trend-report.txt: registered as it is, the file stays the original. */
 export const starterPrompts = ({ trendReport }) => [
   starter('weekly-trend-report-system', 'Weekly Trend Report System (master prompt)', 'cat-trend-reports', 'Claude', {
-    description: 'Orvane’s complete system for researching, writing and publishing a weekly trend report.',
+    description: 'My Digital Crib’s complete system for researching, writing and publishing a weekly trend report.',
     tags: ['weekly', 'trends', 'master'],
     altTools: ['ChatGPT', 'Claude Code'],
     instructions: 'Fill in the Report Configuration section (in square brackets) before you use it. The original text stays on the Weekly trend report page.',

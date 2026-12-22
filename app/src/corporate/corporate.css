@@ -1,4 +1,4 @@
-/* Everything about the company's Orvane OS: the check, the queue, the updates and the details to copy. */
+/* Everything about the company's Crib HQ: the check, the queue, the updates and the details to copy. */
 .gate { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px; margin: 0 0 14px; }
 .gate.ok { border-left-color: #2f9e63; }
 .gate.check { border-left-color: #d98324; }

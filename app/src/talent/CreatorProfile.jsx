@@ -69,7 +69,7 @@ const ABOUT = [
 const AGREEMENT = [
   { key: 'contractInfo', label: 'Contract details', full: true, placeholder: 'Length, notice period, what it covers' },
   { key: 'contractRenewal', label: 'Renewal date', type: 'date' },
-  { key: 'orvaneProfileUrl', label: 'Orvane OS profile', type: 'url' },
+  { key: 'cribProfileUrl', label: 'Crib HQ profile', type: 'url' },
 ];
 const LINKS = [
   ['instagram', 'Instagram'],
@@ -78,7 +78,7 @@ const LINKS = [
   ['website', 'Website'],
   ['mediaKitUrl', 'Media kit'],
   ['portfolio', 'Portfolio'],
-  ['orvaneProfileUrl', 'Orvane OS'],
+  ['cribProfileUrl', 'Crib HQ'],
 ];
 
 
@@ -299,7 +299,7 @@ export default function CreatorProfile({
             </div>
 
             <div role="tabpanel" id="panel-recruitment" aria-labelledby="tab-recruitment" data-tab="recruitment" hidden={tab !== 'recruitment'}>
-              {isSaved && !readOnly ? <GateNotice creator={draft} settings={talent.settings} onCheck={check} /> : <p className="help">Save this creator, then record what the company’s Orvane OS says before writing to them.</p>}
+              {isSaved && !readOnly ? <GateNotice creator={draft} settings={talent.settings} onCheck={check} /> : <p className="help">Save this creator, then record what the company’s Crib HQ says before writing to them.</p>}
               <CallWorkflow value={draft} readOnly={readOnly} notify={notify} onChange={onChange} />
 
               <h3>Recent collaboration</h3>
@@ -313,11 +313,11 @@ export default function CreatorProfile({
                 {!hasFollowerCount(draft)
                   ? 'Add a follower count to check eligibility.'
                   : isUnderMinimum(draft)
-                    ? `Below the ${MIN_FOLLOWERS_LABEL}-follower minimum. Consider Orvane Partners.`
+                    ? `Below the ${MIN_FOLLOWERS_LABEL}-follower minimum. Consider Crib Partners.`
                     : `Meets the ${MIN_FOLLOWERS_LABEL}-follower minimum. Ready for your review.`}
                 {isUnderMinimum(draft) && (
-                  <button type="button" onClick={() => onChange({ approval: 'Orvane Partners referral', reason: `Below the ${MIN_FOLLOWERS_LABEL}-follower minimum for Orvane Talent.` })}>
-                    Route to Orvane Partners <ArrowRight size={14} />
+                  <button type="button" onClick={() => onChange({ approval: 'Crib Partners referral', reason: `Below the ${MIN_FOLLOWERS_LABEL}-follower minimum for My Digital Crib.` })}>
+                    Route to Crib Partners <ArrowRight size={14} />
                   </button>
                 )}
               </div>

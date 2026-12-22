@@ -16,9 +16,9 @@ globalThis.localStorage = {
 };
 
 const b = await import(pathToFileURL(`${ROOT}/src/backup.js`));
-const WS = 'influencer-os:v1';
-const LOOK = 'influencer-os:appearance:v1';
-const PREFS = 'influencer-os:calendar-prefs:v1';
+const WS = 'my-digital-crib-os:v1';
+const LOOK = 'my-digital-crib-os:appearance:v1';
+const PREFS = 'my-digital-crib-os:calendar-prefs:v1';
 
 let failures = 0;
 const check = (name, actual, expected) => {

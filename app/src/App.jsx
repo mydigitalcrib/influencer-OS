@@ -247,7 +247,7 @@ export default function App() {
   const [relating, setRelating] = useState(null); // { creator, start }: the My Roster window
   const [choosing, setChoosing] = useState(false); // the "choose a creator" window of the page you're on
   const [discoveryStart, setDiscoveryStart] = useState(''); // a list of the review queue to open with
-  const [tasksStart, setTasksStart] = useState(''); // a list of the Orvane OS updates to open with
+  const [tasksStart, setTasksStart] = useState(''); // a list of the Crib HQ updates to open with
   const [checklistKind, setChecklistKind] = useState('onboarding');
   const [editingTemplate, setEditingTemplate] = useState(null); // { record, isNew }
   const [events, setEvents] = useState([]); // calendar items
@@ -432,7 +432,7 @@ export default function App() {
   // The browser tab says where you are, and after moving to another page the keyboard starts from its title.
   const heading = useRef(null);
   useEffect(() => {
-    document.title = `${pageLabel(view)} · Orvane Talent`;
+    document.title = `${pageLabel(view)} · My Digital Crib OS`;
     if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
   }, [view]);
 
@@ -516,7 +516,7 @@ export default function App() {
     setEventDraft({ value: { ...event }, isNew: false, base: event });
   };
   /** From My Day and the like: [kind, record, tab]. */
-  /** Opens the review queue or the Orvane OS updates with the list that a figure counts. */
+  /** Opens the review queue or the Crib HQ updates with the list that a figure counts. */
   const setFocus = (next) => {
     keepFocus(next);
     setFocusTime(next);
@@ -578,7 +578,7 @@ export default function App() {
 
   // Reminders: checked every 30 seconds while the workspace is open (any page).
   useEffect(() => {
-    const SHOWN_KEY = 'influencer-os:reminders-shown:v1';
+    const SHOWN_KEY = 'my-digital-crib-os:reminders-shown:v1';
     const check = () => {
       let shown = {};
       try {
@@ -668,7 +668,7 @@ export default function App() {
         c.approval === filter ||
         stageOf(c) === filter ||
         c.fit === filter ||
-        (filter === 'Orvane Partner referral' && ['Ready to send', 'Sent'].includes(c.partnerStatus))) &&
+        (filter === 'Crib Partner referral' && ['Ready to send', 'Sent'].includes(c.partnerStatus))) &&
       (!nicheFilter || c.niche === nicheFilter) &&
       (!ownerFilter || c.owner === ownerFilter) &&
       (!q || searchText(c).includes(q))
@@ -704,7 +704,7 @@ export default function App() {
     const problem = validateWorkflow(value);
     if (problem) throw new Error(problem);
     const existing = creators.find((c) => c.id === value.id);
-    // Nobody moves towards outreach before they're checked in the company's Orvane OS, however the change is made.
+    // Nobody moves towards outreach before they're checked in the company's Crib HQ, however the change is made.
     const held = stageProblem(existing || { ...value, outreach: 'Discovered' }, stageOf(value), talent.settings);
     if (held) throw new Error(existing ? held : `${held} Save them as “Discovered” first, then record the check.`);
     const changed = (key) => JSON.stringify(existing[key] ?? '') !== JSON.stringify(value[key] ?? '');
@@ -830,7 +830,7 @@ export default function App() {
       const [added, updated, waiting] = [first.records, second.records, first.held + second.held];
       await saveImport(added, updated);
       setImportPlan(null);
-      const parts = [added.length && `${plural(added.length, 'creator')} added`, updated.length && `${plural(updated.length, 'creator')} updated`, waiting && `${waiting} kept in an earlier stage until you check them in Orvane OS`].filter(Boolean);
+      const parts = [added.length && `${plural(added.length, 'creator')} added`, updated.length && `${plural(updated.length, 'creator')} updated`, waiting && `${waiting} kept in an earlier stage until you check them in Crib HQ`].filter(Boolean);
       showToast(parts.join(' · ') || 'Nothing changed');
     } catch (err) {
       showToast(err.message);
@@ -1013,8 +1013,8 @@ export default function App() {
     add('entry', 'Add to the Knowledge Base', 'note rule'),
     { id: 'respond', title: 'Prepare an AI response', say: 'ai reply email conversation answer', run: () => openBusiness('respond', { id: 'respond' }) },
     { id: 'guidance', title: 'See relevant guidance', say: 'handbook rules help knowledge', run: () => openBusiness('guidance', { id: 'guidance', topics: ['corporate'] }) },
-    { id: 'queue', title: 'Check creators in Orvane OS', say: 'verify queue review corporate', run: () => openCorporate('discovery', 'pending') },
-    { id: 'updates', title: 'Orvane OS updates', say: 'corporate pending company', run: () => openCorporate('tasks', 'open') },
+    { id: 'queue', title: 'Check creators in Crib HQ', say: 'verify queue review corporate', run: () => openCorporate('discovery', 'pending') },
+    { id: 'updates', title: 'Crib HQ updates', say: 'corporate pending company', run: () => openCorporate('tasks', 'open') },
     { id: 'event', title: 'Add to calendar', say: 'new create meeting event', run: () => addToCalendar(today(), 'task') },
     { id: 'prompt', title: 'Create prompt', say: 'new add ai', run: () => setEditingPrompt({ prompt: null }) },
     { id: 'personalize', title: 'Personalize a prompt', say: 'ai fill in copy', mode: 'prompt' },
@@ -1070,7 +1070,7 @@ export default function App() {
         onBackup={() => setBackupOpen(true)}
         onPersonalize={() => setPersonalizeOpen(true)}
         onSecurity={() => setSecurityOpen(true)}
-        onReferrals={() => goTo('Creators', 'Orvane Partners referral')}
+        onReferrals={() => goTo('Creators', 'Crib Partners referral')}
       />
 
       <main>
@@ -1120,7 +1120,7 @@ export default function App() {
           <Suspense fallback={<p className="pageLoading" role="status">Opening…</p>}>
           <div className="heading">
             <div>
-              <div className="eyebrow">ORVANE TALENT / {pageLabel(view).toUpperCase()}</div>
+              <div className="eyebrow">MY DIGITAL CRIB OS / {pageLabel(view).toUpperCase()}</div>
               <h1 ref={heading} tabIndex={-1}>
                 {title}
               </h1>
@@ -1232,7 +1232,7 @@ export default function App() {
               <CircleCheck size={18} />
             </span>
             <b>Talent starts at {MIN_FOLLOWERS_LABEL} followers.</b>
-            <span>Below the minimum? Keep the connection through Orvane Partners.</span>
+            <span>Below the minimum? Keep the connection through Crib Partners.</span>
             <button onClick={() => goTo('Creators', UNDER_MIN_FILTER)}>
               Review eligibility <ArrowRight size={15} />
             </button>
@@ -1302,7 +1302,7 @@ export default function App() {
                     <option key={owner}>{owner}</option>
                   ))}
                 </select>
-                <button onClick={() => downloadCsv(creatorsToCsv(filtered), 'orvane-creators.csv')}>
+                <button onClick={() => downloadCsv(creatorsToCsv(filtered), 'crib-creators.csv')}>
                   <Download size={16} />
                   Export CSV
                 </button>
@@ -1569,7 +1569,7 @@ export default function App() {
                   </ol>
                   <p className="help">The app can’t read follower or view counts from Instagram, TikTok or YouTube. “Open on…” takes you to the account to check them.</p>
                   <a className="guideLink" href={PRICING_CALCULATOR_PAGE} target="_blank" rel="noreferrer">
-                    Open Orvane’s pricing calculator ↗
+                    Open My Digital Crib’s pricing calculator ↗
                   </a>
                 </section>
               </div>
@@ -1593,11 +1593,11 @@ export default function App() {
             </p>
             <p>
               <b>Discuss:</b> log brand-deal experience, frequency, quoted rates, actual payment, best month, deal source, challenges and
-              goals. Agree how Orvane can help and set the next step.
+              goals. Agree how My Digital Crib can help and set the next step.
             </p>
             <p>
-              <b>Close:</b> signed creators join My Roster here, and Orvane OS through the Onboarding Talent link. Non-signing creators can receive the
-              Partnered link. Under-minimum Orvane Partners referrals remain a separate path. Both links are in each creator’s “After the
+              <b>Close:</b> signed creators join My Roster here, and Crib HQ through the Onboarding Talent link. Non-signing creators can receive the
+              Partnered link. Under-minimum Crib Partners referrals remain a separate path. Both links are in each creator’s “After the
               decision” section.
             </p>
             <p>
@@ -1623,7 +1623,7 @@ export default function App() {
           )}
           {!ownPage && (
           <p className="scopeNote">
-            Outreach → call → agreement → My Roster. Orvane OS stays the official record; creators who do not sign can be referred to Orvane
+            Outreach → call → agreement → My Roster. Crib HQ stays the official record; creators who do not sign can be referred to Crib
             Partner.
           </p>
           )}
@@ -1631,7 +1631,7 @@ export default function App() {
           </PageGuard>
           <footer className="foot">
             <span>Built for meaningful connections.</span>
-            <b>orvane talent ↗</b>
+            <b>my digital crib os ↗</b>
           </footer>
         </div>
       </main>

@@ -109,13 +109,13 @@ await s.updateWorkspace((data) => {
   s.putRecords(data, 'workflowRuns', [{ id: 'r1', title: 'Run', steps: [] }]);
   data.settings.starters = { prompts: ['p1'] };
 });
-store.set('influencer-os:ui-prefs:v1', JSON.stringify({ favorites: ['prompt-library'] }));
+store.set('my-digital-crib-os:ui-prefs:v1', JSON.stringify({ favorites: ['prompt-library'] }));
 const full = JSON.stringify(b.collectBackup());
 store.clear();
 await b.restoreBackup(b.parseBackup(full).backup);
 saved = JSON.parse(store.get(WS));
 check('prompts, versions, runs and settings survive a backup', [saved.prompts[0].body, saved.promptVersions.length, saved.workflowRuns.length, saved.settings.starters.prompts], ['Hi {{firstName}}', 1, 1, ['p1']]);
-check('favorites survive a backup', JSON.parse(store.get('influencer-os:ui-prefs:v1')).favorites, ['prompt-library']);
+check('favorites survive a backup', JSON.parse(store.get('my-digital-crib-os:ui-prefs:v1')).favorites, ['prompt-library']);
 const before = b.parseBackup(JSON.stringify({ app: b.BACKUP_APP, version: 1, workspace: { creators: [{ id: 'o', firstName: 'Olga' }] } })).backup;
 check('an old backup says what it doesn’t have', before.missing.includes('prompts'), true);
 await b.restoreBackup(before);

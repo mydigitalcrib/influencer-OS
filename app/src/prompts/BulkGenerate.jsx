@@ -13,7 +13,7 @@ const fullName = (c) => [c.firstName, c.lastName].filter(Boolean).join(' ') || '
 
 /** One personalized prompt per chosen creator, to copy or download. Nothing is sent anywhere. */
 export default function BulkGenerate({ prompt, crm, creators: everyone, brands, savedVariables, copy, onCopied, onClose }) {
-  // Recruiting: only people already cleared in the company's Orvane OS can be chosen.
+  // Recruiting: only people already cleared in the company's Crib HQ can be chosen.
   const recruiting = isRecruitment(prompt);
   const creators = useMemo(() => (recruiting ? everyone.filter((c) => gateFor(c, crm.settings).open) : everyone), [recruiting, everyone, crm.settings]);
   const heldBack = everyone.length - creators.length;
@@ -129,7 +129,7 @@ export default function BulkGenerate({ prompt, crm, creators: everyone, brands, 
             <Search size={16} />
             <input aria-label="Search creators" placeholder="Search by name or niche…" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
-          {heldBack > 0 && <p className="warnText">{plural(heldBack, 'creator')} not shown: check them in Orvane OS first, in Creator Discovery.</p>}
+          {heldBack > 0 && <p className="warnText">{plural(heldBack, 'creator')} not shown: check them in Crib HQ first, in Creator Discovery.</p>}
           <div className="pickList">
             {shown.map((c) => (
               <label key={c.id} className="checkRow">

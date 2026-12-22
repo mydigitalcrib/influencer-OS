@@ -119,7 +119,7 @@ export default function RelationshipWindow({ creator, start = '', talent, onDone
         {kind && openChecklist(talent.checklists, creator.id, kind) && <p className="help">Their {kind} checklist is already under way and stays as it is.</p>}
         <p className="help">
           {relationship
-            ? 'This records your decision here. Nothing is sent, and Orvane OS isn’t changed.'
+            ? 'This records your decision here. Nothing is sent, and Crib HQ isn’t changed.'
             : 'They stay in your creators with their whole history. Their rates, analytics and notes stay too.'}
         </p>
       </form>

@@ -1,4 +1,4 @@
-// Pieces shared by everything about the company's Orvane OS.
+// Pieces shared by everything about the company's Crib HQ.
 import { Copy, ShieldAlert, ShieldCheck, ShieldQuestion } from 'lucide-react';
 import { shortDay } from '../data.js';
 import { handlesOf } from '../csv.js';
@@ -28,7 +28,7 @@ export function GateNotice({ creator, settings, onCheck, children }) {
                 {x.state === NOT_CHECKED ? 'Record a check' : 'Change or check again'}
               </button>
             )}
-            <OutLink href={recordUrl(creator, settings)}>{creator.orvaneProfileUrl ? 'Open their record' : 'Open Orvane OS'}</OutLink>
+            <OutLink href={recordUrl(creator, settings)}>{creator.cribProfileUrl ? 'Open their record' : 'Open Crib HQ'}</OutLink>
             {children}
           </div>
         )}
@@ -42,7 +42,7 @@ export function CopyDetails({ creator, copy }) {
   const name = [creator.firstName, creator.lastName].filter(Boolean).join(' ');
   const all = [['Name', name], ...handlesOf(creator).map((h) => [h.platform, h.handle]), ['Email', creator.email]].filter(([, value]) => value);
   return (
-    <div className="copyChips" role="group" aria-label="Copy to search in Orvane OS">
+    <div className="copyChips" role="group" aria-label="Copy to search in Crib HQ">
       {all.map(([label, value]) => (
         <button type="button" key={label} title={`Copy ${value}`} onClick={() => copy(value, `${label} copied`)}>
           <Copy size={12} aria-hidden="true" />
@@ -108,7 +108,7 @@ export function CheckForm({ value, change, idPrefix = 'check' }) {
       <details className="moreDetails" open={conflicts.length > 0 || undefined}>
         <summary>More details from their record</summary>
         <div className="formgrid">
-          {field({ key: 'status', label: 'Status in Orvane OS', type: 'select', options: [['', 'Not in Orvane OS'], ...OFFICIAL_STATUS] })}
+          {field({ key: 'status', label: 'Status in Crib HQ', type: 'select', options: [['', 'Not in Crib HQ'], ...OFFICIAL_STATUS] })}
           {field({ key: 'manager', label: 'Assigned Talent Manager' })}
           {field({ key: 'ownership', label: 'Who has them', type: 'select', options: OWNERSHIP.map((o) => [o, o || 'Not confirmed']) })}
           {value.state !== OTHER && field({ key: 'inTalksManager', label: 'In talks with' })}

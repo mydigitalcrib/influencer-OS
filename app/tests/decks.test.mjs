@@ -73,7 +73,7 @@ check('blank → null', rateFor('', 50), null);
 check('summary', rateSummary({ viewsInstagram: '12345', viewsTiktok: '', viewsYoutube: '1000' }), 'IG £617 · YT £100');
 
 // Personalisation
-check('{{deckLink}}', personalise('See {{deckLink}}', { firstName: 'A', niche: 'Pets' }), 'See https://decks.orvane.example/pets');
+check('{{deckLink}}', personalise('See {{deckLink}}', { firstName: 'A', niche: 'Pets' }), 'See https://decks.mydigitalcrib.example/pets');
 
 // Validation
 check('negative views rejected', validateWorkflow({ ...EMPTY_CREATOR, viewsTiktok: '-5' }), 'Average views must be a number of 0 or more.');

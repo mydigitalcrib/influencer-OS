@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Coffee } from 'lucide-react';
 
 export const FOCUS_MINUTES = 25;
-const KEY = 'orvane-focus';
+const KEY = 'crib-focus';
 const FORGET = 30 * 60_000; // one that ended long ago isn't brought back
 
 /** id and title: the line of the day it's for, if any. */
@@ -40,7 +40,7 @@ export function FocusPill({ focus, page, onOpen, onOver }) {
     const timer = over ? 0 : setInterval(show, 1000);
     return () => {
       clearInterval(timer);
-      document.title = `${page} · Orvane Talent`;
+      document.title = `${page} · My Digital Crib OS`;
     };
   }, [until, over, title, page]); // eslint-disable-line react-hooks/exhaustive-deps
   return (

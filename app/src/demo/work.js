@@ -131,7 +131,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
         postingTo: d(posting),
         contentDue: d(posting - 10),
         paymentTerms: agreed ? 'Net 30' : '',
-        contractRef: isSigned ? `Agreement OT-${1040 + i}` : '',
+        contractRef: isSigned ? `Agreement MDC-${1040 + i}` : '',
         contractReview: isSigned ? 'Reviewed' : agreed ? 'Waiting for review' : 'No contract yet',
         creatorApproval: agreed ? 'Approved' : stage === 'Pending creator approval' ? 'Waiting' : 'Not asked',
         managementApproval: isSigned ? 'Approved' : agreed ? 'Waiting' : 'Not asked',
@@ -163,7 +163,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
             prohibited: 'No comparisons with other brands',
             hashtags: `#${campaign.replace(/[^a-z]/gi, '')} #ad`,
             disclosure: 'Paid partnership label and #ad at the start',
-            briefUrl: `https://decks.orvane.example/briefs/${key}`,
+            briefUrl: `https://decks.mydigitalcrib.example/briefs/${key}`,
             history: [...(done ? [`${at(-(started - 43), 13)} | Status: Active → Completed`] : []), `${at(-signedAgo, 13)} | Created from the signed deal`],
           },
           signedAgo,
@@ -194,7 +194,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
         }
         if (key === 'retinol') step('Sent to brand', 3 - p);
         if (key === 'earcups') step(p ? 'Not started' : 'In production', 3);
-        next.rounds = next.rounds.map((r) => ({ ...r, link: `https://decks.orvane.example/drafts/${key}-${p + 1}`, feedback: r.outcome ? 'Lovely. Approved as it is.' : '' }));
+        next.rounds = next.rounds.map((r) => ({ ...r, link: `https://decks.mydigitalcrib.example/drafts/${key}-${p + 1}`, feedback: r.outcome ? 'Lovely. Approved as it is.' : '' }));
         deliverables.push(saved({ ...next, history: [`${at(-Math.min(signedAgo, since || 2), 12)} | Stage: In production → ${next.stage}`] }, signedAgo, 1));
       });
     }
@@ -213,7 +213,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
               dealId: deal.id,
               currency,
               label: halves.length > 1 ? ['First half', 'Second half'][p] : 'Full payment',
-              invoiceNumber: `OT-${2210 + i * 2 + p}`,
+              invoiceNumber: `MDC-${2210 + i * 2 + p}`,
               invoiceDate: d(on),
               terms: 'Net 30',
               dueDate: d(on + 30),
@@ -334,15 +334,15 @@ export function demoWork(creators, brands, contacts, { d, at }) {
   const communications = TALKS.map(([key, type, ago, title, summary, decision, nextIn], i) =>
     saved({ id: `demo-talk-${i}`, ...withCreator(key), type, date: d(-ago), title, summary, link: type === 'Email' ? mail(`talk-${i}`) : '', decision, followUp: nextIn === null ? '' : d(nextIn), resolved: false }, ago, ago),
   );
-  const file = (id, type, title, more = {}) => saved({ ...EMPTY_DOCUMENT, id: `demo-doc-${id}`, type, title, date: d(-30), link: `https://decks.orvane.example/files/${id}`, linkStatus: 'Works', verifiedOn: d(-12), ...more }, 30, 12);
+  const file = (id, type, title, more = {}) => saved({ ...EMPTY_DOCUMENT, id: `demo-doc-${id}`, type, title, date: d(-30), link: `https://decks.mydigitalcrib.example/files/${id}`, linkStatus: 'Works', verifiedOn: d(-12), ...more }, 30, 12);
   const documents = [
     ...roster.map((c) => file(`kit-${c.id.slice(13)}`, 'Media kit', `${fullName(c)}: media kit`, { creatorId: c.id, creatorName: fullName(c), marks: ['External'] })),
     ...roster.slice(0, 7).map((c) => file(`agreement-${c.id.slice(13)}`, 'Agreement', `${fullName(c)}: management agreement`, { creatorId: c.id, creatorName: fullName(c), marks: ['Internal'] })),
     ...campaigns.slice(-4).map((c) => file(`brief-${c.id.slice(14)}`, 'Campaign brief', `${c.brandName}: ${c.name}`, { creatorId: c.creatorId, creatorName: c.creatorName, brandId: c.brandId, brandName: c.brandName, campaignId: c.id, dealId: c.dealId })),
-    file('orvane-os', 'Company link', 'Orvane OS', { link: 'https://os.orvane.example', area: 'Company systems', purpose: 'The company’s creator database, in this made-up example.', marks: ['Frequently used', 'Requires login'], favorite: true }),
-    file('academy', 'Company link', 'Orvane Academy', { link: 'https://academy.orvane.example', area: 'Learning', purpose: 'Short lessons for talent managers.', marks: ['Requires login'] }),
-    file('partners', 'Company link', 'Orvane Partners sign-up', { link: 'https://partners.orvane.example/creator', area: 'Creators', purpose: 'For creators who are still growing.', marks: ['External', 'Frequently used'] }),
-    file('decks', 'Company link', 'Signing decks', { link: 'https://academy.orvane.example/signing-decks', area: 'Creators', purpose: 'One presentation for each kind of creator.', marks: ['External'] }),
+    file('my-digital-crib-os', 'Company link', 'Crib HQ', { link: 'https://os.mydigitalcrib.example', area: 'Company systems', purpose: 'The company’s creator database, in this made-up example.', marks: ['Frequently used', 'Requires login'], favorite: true }),
+    file('academy', 'Company link', 'Crib Academy', { link: 'https://academy.mydigitalcrib.example', area: 'Learning', purpose: 'Short lessons for talent managers.', marks: ['Requires login'] }),
+    file('partners', 'Company link', 'Crib Partners sign-up', { link: 'https://partners.mydigitalcrib.example/creator', area: 'Creators', purpose: 'For creators who are still growing.', marks: ['External', 'Frequently used'] }),
+    file('decks', 'Company link', 'Signing decks', { link: 'https://academy.mydigitalcrib.example/signing-decks', area: 'Creators', purpose: 'One presentation for each kind of creator.', marks: ['External'] }),
   ];
   const ticked = (list, count, ago) => ({ ...list, items: list.items.map((item, n) => (n < count ? { ...item, done: true, doneAt: at(-Math.max(1, ago - n), 12) } : item)) });
   const checklist = (key, ago, count) => {
@@ -368,7 +368,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
     task(10, 'Read the new usage rights guide', null, { priority: 'Low' }),
     task(11, 'Update Wren’s media kit', 4, { ...about('wren') }),
     task(12, 'Final contract from Lumenfold', 1, { ...about('mara', 'lumenfold', 'lamps'), waitingFor: 'Contract', waitingWho: 'Asger Holmstrand', waitingSince: d(-4) }),
-    ...['Thank Paperwren for the first payment', 'Send Celeste’s drafts to Glasswing', 'Book the welcome call with Lucía', 'Check Kofi in Orvane OS'].map((title, i) => task(20 + i, title, -i, { done: true, doneAt: at(i ? -i : 0, 9) })),
+    ...['Thank Paperwren for the first payment', 'Send Celeste’s drafts to Glasswing', 'Book the welcome call with Lucía', 'Check Kofi in Crib HQ'].map((title, i) => task(20 + i, title, -i, { done: true, doneAt: at(i ? -i : 0, 9) })),
   ];
   const EMAILS = [
     ['copper', 'priya', 'copperpan', 'Priya × Copperpan: a smaller package?', 'Needs reply', 'Them', 0, 'They love the idea. The budget is below the first offer and they ask for a smaller version.', 'Send two videos without the Reel', true],
@@ -387,8 +387,8 @@ export function demoWork(creators, brands, contacts, { d, at }) {
         ...EMPTY_THREAD,
         id: `demo-thread-${i}`,
         subject,
-        sender: lastFrom === 'Them' ? `${fullName(contact)} <${contact.email}>` : 'Isabelle Marsh <isabelle@orvane.example>',
-        recipient: lastFrom === 'Them' ? 'Isabelle Marsh <isabelle@orvane.example>' : `${fullName(contact)} <${contact.email}>`,
+        sender: lastFrom === 'Them' ? `${fullName(contact)} <${contact.email}>` : 'Isabelle Marsh <isabelle@mydigitalcrib.example>',
+        recipient: lastFrom === 'Them' ? 'Isabelle Marsh <isabelle@mydigitalcrib.example>' : `${fullName(contact)} <${contact.email}>`,
         gmailUrl: mail(`thread-${i}`),
         gmailThreadId: `demo-thread-${i}`,
         lastEmail: d(-ago),
@@ -422,7 +422,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
     saved({ ...EMPTY_APPROVAL, id: `demo-approval-${i}`, title, type, from, requestedOn: d(-ago), deadline: nextIn === null ? '' : d(nextIn + 1), nextFollowUp: nextIn === null ? '' : d(nextIn), status, priority: i < 2 ? 'High' : '', info, ...about(creator, brandKey, dealKey), decision: status === 'Approved' ? 'Yes, go ahead.' : '', decidedOn: status === 'Approved' ? d(-ago + 3) : '', history: [`${at(-ago, 10)} | Asked`] }, ago, 1),
   );
   const company = [['creator', person('mara')], ['creator', person('theo')], ['deal', deals[0]], ['deal', deals[8]]].map(([kind, record], i) =>
-    saved({ ...EMPTY_COMPANY, id: `${kind}:${record.id}`, kind, recordId: record.id, name: kind === 'creator' ? fullName(record) : `${record.brandName} · ${record.campaign}`, status: i % 2 ? 'Pending corporate update' : 'Updated in Orvane OS', url: 'https://os.orvane.example', confirmedOn: i % 2 ? '' : d(-5), pending: i % 2 ? 'New dates' : '' }, 10, 2),
+    saved({ ...EMPTY_COMPANY, id: `${kind}:${record.id}`, kind, recordId: record.id, name: kind === 'creator' ? fullName(record) : `${record.brandName} · ${record.campaign}`, status: i % 2 ? 'Pending corporate update' : 'Updated in Crib HQ', url: 'https://os.mydigitalcrib.example', confirmedOn: i % 2 ? '' : d(-5), pending: i % 2 ? 'New dates' : '' }, 10, 2),
   );
 
   // ---- calendar: this week and next ----
@@ -454,7 +454,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
     ['Soft piano loops under recipes', 'Sound', 'Instagram', 'Food', 2, 'Not checked', ['priya'], 'Heard often this week. The licence isn’t checked.'],
   ];
   const research = FINDINGS.map(([title, kind, platform, niche, ago, evidence, who, summary], i) =>
-    saved({ ...EMPTY_RESEARCH, id: `demo-finding-${i}`, title, kind, summary, platform, niche, region: 'United States and United Kingdom', seenOn: d(-ago), evidence, checkedOn: evidence === 'Not checked' ? '' : d(-ago + 1), sources: `https://reports.orvane.example/sources/${i + 1}`, limits: 'Made up for this demonstration.', creatorIds: who.map((key) => person(key).id) }, ago, ago),
+    saved({ ...EMPTY_RESEARCH, id: `demo-finding-${i}`, title, kind, summary, platform, niche, region: 'United States and United Kingdom', seenOn: d(-ago), evidence, checkedOn: evidence === 'Not checked' ? '' : d(-ago + 1), sources: `https://reports.mydigitalcrib.example/sources/${i + 1}`, limits: 'Made up for this demonstration.', creatorIds: who.map((key) => person(key).id) }, ago, ago),
   );
   const checks = (n) => Object.fromEntries(REQUIREMENTS.slice(0, n).map(([id]) => [id, true]));
   const REPORTS = [
@@ -480,7 +480,7 @@ export function demoWork(creators, brands, contacts, { d, at }) {
         evidence: out ? 'Verified' : ticks > 2 ? 'Partly verified' : 'Not checked',
         checks: checks(ticks),
         researchIds: research.filter((r) => r.creatorIds.includes(person(key).id)).map((r) => r.id),
-        publishedUrl: out ? `https://reports.orvane.example/${key}/${issueNumber}` : '',
+        publishedUrl: out ? `https://reports.mydigitalcrib.example/${key}/${issueNumber}` : '',
         publishedOn: out ? d(Math.min(0, due - 1)) : '',
         deliveredOn: stage === 'Delivered' ? d(due) : '',
         feedback,
@@ -496,10 +496,10 @@ export function demoWork(creators, brands, contacts, { d, at }) {
   );
 
   const knowledge = HANDBOOK.map(([title, category, kind, tags, quick, content], i) =>
-    saved({ ...EMPTY_ENTRY, id: `demo-guide-${i}`, title, category, kind, tags, content, quick, source: kind === 'My notes' ? 'My notes' : 'Orvane Academy, handbook (made up)', status: kind === 'To decide' ? 'Not checked' : 'Verified', checkedOn: kind === 'To decide' ? '' : d(-(i % 20)), basis: { 'Official policy': 'Explicit company instruction', Recommendation: 'Training recommendation' }[kind] || (kind === 'To decide' ? 'Requires management confirmation' : ''), favorite: i < 3 }, 90 - i, i % 20),
+    saved({ ...EMPTY_ENTRY, id: `demo-guide-${i}`, title, category, kind, tags, content, quick, source: kind === 'My notes' ? 'My notes' : 'Crib Academy, handbook (made up)', status: kind === 'To decide' ? 'Not checked' : 'Verified', checkedOn: kind === 'To decide' ? '' : d(-(i % 20)), basis: { 'Official policy': 'Explicit company instruction', Recommendation: 'Training recommendation' }[kind] || (kind === 'To decide' ? 'Requires management confirmation' : ''), favorite: i < 3 }, 90 - i, i % 20),
   );
 
-  const settings = { finance: { general: TERMS, inbound: null, outbound: null, creators: {}, earnWhen: 'paid', odds: { 'Pitch sent': '10', Interested: '25', Negotiating: '50', 'Pending creator approval': '60', 'Pending management approval': '70', 'Contract pending': '85' }, currencies: [], base: 'USD', fx: [{ id: 'demo-fx', currency: 'GBP', base: 'USD', rate: '1.3', date: d(-20) }] }, corporate: { osUrl: 'https://os.orvane.example', dailyGoal: 5 } };
+  const settings = { finance: { general: TERMS, inbound: null, outbound: null, creators: {}, earnWhen: 'paid', odds: { 'Pitch sent': '10', Interested: '25', Negotiating: '50', 'Pending creator approval': '60', 'Pending management approval': '70', 'Contract pending': '85' }, currencies: [], base: 'USD', fx: [{ id: 'demo-fx', currency: 'GBP', base: 'USD', rate: '1.3', date: d(-20) }] }, corporate: { osUrl: 'https://os.mydigitalcrib.example', dailyGoal: 5 } };
 
   return { deals, campaigns, deliverables, payments, commissions, outreach, analytics, rates, communications, documents, checklists, tasks, threads, approvals, company, events, reports, research, automationRuns, imports, knowledge, settings };
 }

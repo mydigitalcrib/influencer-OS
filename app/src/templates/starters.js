@@ -11,25 +11,25 @@ const both = (slug, category, recipient, [title, subject, body], [tituloEs, asun
 
 export const STARTER_TEMPLATES = [
   // The first three keep their ids and text from before: she may have edited them.
-  mail('tpl-intro', 'Management introduction', 'Creator recruitment', 'Creator', 'English', 'Orvane Talent and you', `Hi {{firstName}},
+  mail('tpl-intro', 'Management introduction', 'Creator recruitment', 'Creator', 'English', 'My Digital Crib and you', `Hi {{firstName}},
 
-I’m {{owner}}, a manager at Orvane Talent. I came across your content and would love to connect about potential management opportunities. We help creators build meaningful brand partnerships and grow their careers.
+I’m {{owner}}, a manager at My Digital Crib. I came across your content and would love to connect about potential management opportunities. We help creators build meaningful brand partnerships and grow their careers.
 
-Would you be open to a quick chat? I’d love to learn more about your goals and tell you about Orvane.
+Would you be open to a quick chat? I’d love to learn more about your goals and tell you about My Digital Crib.
 
 Best,
 {{owner}}`),
   mail('tpl-follow', 'Friendly follow-up', 'Follow-ups', 'Creator', 'English', 'Following up', `Hi {{firstName}},
 
-I hope you’re having a lovely week! Just following up on my message about management opportunities with Orvane Talent. I’d still love to connect whenever you have a moment.
+I hope you’re having a lovely week! Just following up on my message about management opportunities with My Digital Crib. I’d still love to connect whenever you have a moment.
 
 Let me know if you’re interested, and we can find a time that works for you.
 
 Best,
 {{owner}}`),
-  mail('tpl-partners', 'Orvane Partners invitation', 'Creator recruitment', 'Creator', 'English', 'An invitation to Orvane Partners', `Hi {{firstName}},
+  mail('tpl-partners', 'Crib Partners invitation', 'Creator recruitment', 'Creator', 'English', 'An invitation to Crib Partners', `Hi {{firstName}},
 
-Thank you for your interest in Orvane! While Orvane Talent currently requires a minimum of ${MIN_FOLLOWERS_LABEL} followers, we’d love to stay connected through Orvane Partners, our separate creator partnership path.
+Thank you for your interest in My Digital Crib! While My Digital Crib currently requires a minimum of ${MIN_FOLLOWERS_LABEL} followers, we’d love to stay connected through Crib Partners, our separate creator partnership path.
 
 You can explore joining here: ${PARTNERED_LINK}
 
@@ -37,9 +37,9 @@ We look forward to seeing your content grow!
 
 Best,
 {{owner}}`),
-  mail('tpl-intro-es', 'Presentación de management', 'Creator recruitment', 'Creator', 'Spanish', 'Orvane Talent y tú', `Hola {{firstName}}:
+  mail('tpl-intro-es', 'Presentación de management', 'Creator recruitment', 'Creator', 'Spanish', 'My Digital Crib y tú', `Hola {{firstName}}:
 
-Soy {{owner}}, manager en Orvane Talent. Vi tu contenido y me encantaría hablar contigo sobre la posibilidad de representarte. Ayudamos a creadores a conseguir colaboraciones con marcas que tengan sentido para ellos.
+Soy {{owner}}, manager en My Digital Crib. Vi tu contenido y me encantaría hablar contigo sobre la posibilidad de representarte. Ayudamos a creadores a conseguir colaboraciones con marcas que tengan sentido para ellos.
 
 ¿Te gustaría que habláramos un rato? Quiero conocer tus metas y contarte cómo trabajamos.
 
@@ -47,7 +47,7 @@ Un abrazo,
 {{owner}}`),
   mail('tpl-follow-es', 'Seguimiento amable', 'Follow-ups', 'Creator', 'Spanish', 'Te escribo de nuevo', `Hola {{firstName}}:
 
-¡Espero que estés teniendo una linda semana! Te escribo de nuevo por mi mensaje sobre Orvane Talent. Sigo con muchas ganas de conversar cuando tengas un momento.
+¡Espero que estés teniendo una linda semana! Te escribo de nuevo por mi mensaje sobre My Digital Crib. Sigo con muchas ganas de conversar cuando tengas un momento.
 
 Si te interesa, dime qué día te queda bien.
 
@@ -57,7 +57,7 @@ Un abrazo,
   ...both('intro-brand', 'Introductory messages', 'Brand', [
     'Introducing yourself to a brand', 'Creators for {{brandName}}', `Hi {{contactName}},
 
-I’m {{managerName}}, a talent manager at Orvane Talent. I work with creators who could be a good match for {{brandName}}, and I’d love to know who looks after creator partnerships on your side.
+I’m {{managerName}}, a talent manager at My Digital Crib. I work with creators who could be a good match for {{brandName}}, and I’d love to know who looks after creator partnerships on your side.
 
 Is that you, or is there someone else I should write to?
 
@@ -66,7 +66,7 @@ Thank you,
   ], [
     'Presentarte a una marca', 'Creadores para {{brandName}}', `Hola {{contactName}}:
 
-Soy {{managerName}}, talent manager en Orvane Talent. Trabajo con creadores que podrían encajar muy bien con {{brandName}} y me gustaría saber quién lleva las colaboraciones con creadores en tu equipo.
+Soy {{managerName}}, talent manager en My Digital Crib. Trabajo con creadores que podrían encajar muy bien con {{brandName}} y me gustaría saber quién lleva las colaboraciones con creadores en tu equipo.
 
 ¿Eres tú, o hay otra persona a la que deba escribirle?
 
@@ -122,7 +122,7 @@ Gracias,
 {{managerName}}`,
   ], 'Professional'),
   ...both('agreement', 'Agreements', 'Creator', [
-    'Sending the agreement', 'Your Orvane Talent agreement', `Hi {{firstName}},
+    'Sending the agreement', 'Your My Digital Crib agreement', `Hi {{firstName}},
 
 I’m so happy we’re doing this! You’ll find the agreement here: {{agreementLink}}
 
@@ -131,7 +131,7 @@ Please read it calmly, and ask me anything that isn’t clear before you sign. T
 Best,
 {{managerName}}`,
   ], [
-    'Enviar el acuerdo', 'Tu acuerdo con Orvane Talent', `Hola {{firstName}}:
+    'Enviar el acuerdo', 'Tu acuerdo con My Digital Crib', `Hola {{firstName}}:
 
 ¡Qué alegría que vayamos a trabajar juntos! Aquí tienes el acuerdo: {{agreementLink}}
 
@@ -141,7 +141,7 @@ Un abrazo,
 {{managerName}}`,
   ]),
   ...both('onboarding', 'Onboarding', 'Creator', [
-    'Welcome to Orvane', 'Welcome to Orvane, {{firstName}}!', `Hi {{firstName}},
+    'Welcome to My Digital Crib', 'Welcome to My Digital Crib, {{firstName}}!', `Hi {{firstName}},
 
 Welcome! I’m really looking forward to working with you.
 
@@ -156,7 +156,7 @@ Once I have those, we’ll plan your first weeks together.
 Best,
 {{managerName}}`,
   ], [
-    'Bienvenida a Orvane', '¡Te damos la bienvenida, {{firstName}}!', `Hola {{firstName}}:
+    'Bienvenida a My Digital Crib', '¡Te damos la bienvenida, {{firstName}}!', `Hola {{firstName}}:
 
 ¡Qué ganas de empezar a trabajar contigo!
 
