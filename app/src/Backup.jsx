@@ -151,8 +151,8 @@ export default function BackupPanel({ lastBackup, onBackedUp, onRestored, onClos
               <div>
                 <b>Only saved in this browser right now</b>
                 <p>
-                  Open the workspace with “Start Orvane Eventsspace”, or ask Claude to open it, so your data is also saved to a file on
-                  this computer.
+                  Run the workspace on your own computer (the README says how), so your data is also saved to a file on this
+                  computer.
                 </p>
               </div>
             </div>

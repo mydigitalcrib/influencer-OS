@@ -6,6 +6,12 @@ An operating system for a talent manager who looks after content creators: who t
 
 ## Try it
 
+**Live demo:** https://mydigitalcrib.github.io/influencer-OS/
+
+Everything you change there stays in your own browser. Nobody else sees it.
+
+### On your computer
+
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
@@ -16,7 +22,7 @@ npm run dev
 
 Open http://localhost:5210. The first visit fills the workspace with made-up records, dated around today so it always looks in use. Change anything you like.
 
-**To start over:** stop the app, delete the `workspace-data` folder next to `app`, clear this site’s data in your browser, and open it again.
+**To start over:** in the live demo, clear this site’s data in your browser and reload. On your computer, stop the app, delete the `workspace-data` folder next to `app`, clear this site’s data in your browser, and open it again.
 
 ## What it does
 
