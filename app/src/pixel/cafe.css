@@ -145,14 +145,6 @@ html[data-skin='cafe'][data-moving] .pixelScene {
   background-image: url('./cafe/cafe.webp'), url('./cafe/wall.png');
 }
 
-/* ---- Menu: the kraft loyalty card (light) ---- */
-html[data-skin='cafe'][data-mode='light'] aside {
-  --ring: #cdb084;
-  --text-muted: #432f20;
-  --text-subtle: #4a3626;
-  --line: #a98a5c;
-  border-color: #b3946a;
-}
 /* ---- Locked: her table, and the door still says open ---- */
 html[data-skin='cafe'] .lockScreen {
   background: #3a2416 url('./cafe/cafe.png') center / cover no-repeat;

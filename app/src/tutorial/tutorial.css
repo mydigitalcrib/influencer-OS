@@ -51,10 +51,6 @@ html[data-tutorial] .toast {
   margin-top: 0;
   rotate: 180deg;
 }
-.tutArrow.right {
-  margin: -16px 0 0 2px;
-  rotate: 90deg;
-}
 @keyframes tutPoint {
   to {
     transform: translateY(-9px);
@@ -64,7 +60,7 @@ html[data-tutorial] .toast {
 /* ---- The box ---- */
 .tutBox {
   position: fixed;
-  bottom: 22px;
+  bottom: calc(var(--cabinet) + 24px); /* over the menu */
   left: 50%;
   display: grid;
   grid-template-columns: auto 1fr;
@@ -81,12 +77,6 @@ html[data-tutorial] .toast {
     8px 12px 0 rgb(20 8 2 / 0.5);
   transform: translateX(-50%);
   pointer-events: auto;
-}
-@media (min-width: 1001px) {
-  .tutBox {
-    left: calc(50% + 120px); /* the middle of the page, beside the menu */
-    width: min(720px, calc(100vw - 300px));
-  }
 }
 .tutBox.top {
   top: 92px;
@@ -478,7 +468,7 @@ html[data-tutorial] .toast {
 
 @media (max-width: 700px) {
   .tutBox {
-    bottom: 12px;
+    bottom: calc(var(--cabinet) + 14px);
     gap: 10px 12px;
     width: calc(100vw - 20px);
     padding: 14px 14px 12px;
@@ -497,6 +487,7 @@ html[data-tutorial] .toast {
   }
   .tutBox.top {
     top: 74px;
+    bottom: auto;
   }
   .tutSay {
     font-size: 15px;

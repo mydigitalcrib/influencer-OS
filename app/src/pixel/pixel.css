@@ -64,7 +64,7 @@ html[data-skin] :focus-visible {
   outline-offset: 2px;
 }
 html[data-skin][data-mode='light'] main :is(.panel, .templateModal, .drawer) :focus-visible,
-html[data-skin][data-mode='light'] :is(aside, .templateModal, .drawer, .panel) :focus-visible {
+html[data-skin][data-mode='light'] :is(.templateModal, .drawer, .panel) :focus-visible {
   outline-color: #6e1f22;
 }
 
@@ -86,9 +86,7 @@ html[data-skin] .pixelArt {
     animation-duration: 0.28s;
     animation-timing-function: steps(5);
   }
-  html[data-skin] .navIndicator.ready {
-    transition: none;
-  }
+
 }
 @keyframes pixelRise {
   from {
@@ -97,7 +95,7 @@ html[data-skin] .pixelArt {
 }
 
 /* ---- Panels: chalkboard in a wooden frame (dark), paper with its corners cut (light) ---- */
-html[data-skin] :is(.panel, .stats > button, .rule, .workspaceGuide, .templateHint, .templateModal, .drawer, .lockCard, aside, .menu, .toast) {
+html[data-skin] :is(.panel, .stats > button, .rule, .workspaceGuide, .templateHint, .templateModal, .drawer, .lockCard, .menu, .toast) {
   box-shadow:
     0 -4px 0 var(--ring),
     0 4px 0 var(--ring),
@@ -134,37 +132,18 @@ html[data-skin] .toast {
   --ring: #1a120d;
 }
 
-/* ---- Menu: wood (dark) or the kraft loyalty card (light) ---- */
-html[data-skin] aside {
-  color: var(--ink);
-  background: var(--glass-side);
-  border: 2px solid var(--brass);
-  --ring: var(--wood);
-}
 html[data-skin] .brand i {
   color: var(--accent-text);
   left: 80px;
 }
-html[data-skin] .navIndicator {
-  background: var(--nav-on);
-  border: 0;
-  box-shadow: 3px 3px 0 var(--drop);
-}
-html[data-skin] .navIndicator::before {
-  display: none;
-}
-html[data-skin] nav button.active {
-  color: var(--nav-on-ink);
-  font-weight: 600;
-}
-html[data-skin] nav button b,
+
 html[data-skin] .bellCount {
   color: var(--cream);
   font-weight: 600;
   background: var(--wine);
   box-shadow: 0 0 0 2px var(--brass);
 }
-html[data-skin] :is(.online, .private i, .liveDot:not(.sample)) {
+html[data-skin] :is(.private i, .liveDot:not(.sample)) {
   background: #8fb573;
   box-shadow: none;
 }

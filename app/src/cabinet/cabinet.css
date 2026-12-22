@@ -1,0 +1,707 @@
+/* The menu: a card cabinet along the bottom of the window (Cabinet.jsx). First its shape, in the colours of the chosen look;
+ * then, for the pixel looks, the wood, the brass and the paper. */
+:root {
+  --cabinet: 84px; /* its height. Cabinet.jsx keeps it exact */
+}
+html {
+  scroll-padding-bottom: calc(var(--cabinet) + 24px);
+}
+main {
+  padding-bottom: calc(var(--cabinet) + 88px); /* and the cat on top of it */
+}
+/* With no menu beside it the page is in the middle, never too wide to read. */
+@media (min-width: 801px) {
+  .content {
+    max-width: 1330px;
+  }
+  main > header {
+    padding-inline: max(38px, calc(50% - 627px));
+  }
+}
+.toast {
+  bottom: calc(var(--cabinet) + 18px);
+}
+
+/* Glass panels let the page through; cards and drawers don't, or their names couldn't be read. */
+html[data-look='glass']:not([data-skin]) .cabinet {
+  --front: #fbfbfc;
+  --card: #fbfbfc;
+  --card-on: color-mix(in srgb, var(--accent) 8%, #fff);
+}
+html[data-look='glass'][data-mode='dark']:not([data-skin]) .cabinet {
+  --front: #1c1c1f;
+  --card: #1c1c1f;
+  --card-on: color-mix(in srgb, var(--accent) 16%, #1c1c1f);
+}
+.cabinet {
+  --board: var(--line-strong, var(--line));
+  --wood: color-mix(in srgb, var(--sidebar-bg), var(--ink, #1c2b24) 5%);
+  --front: var(--surface, #fff);
+  --front-ink: var(--ink, #1c2b24);
+  --card: var(--surface, #fff);
+  --card-ink: var(--ink, #1c2b24);
+  --card-soft: var(--text-muted);
+  --card-edge: var(--line-strong, var(--line));
+  --card-on: var(--accent-soft);
+  --mark: var(--accent);
+  --mark-ink: var(--accent-ink, #fff);
+  --dark: rgb(0 0 0 / 0.28); /* inside a drawer */
+  --high: 52px;
+  --wide: 300px; /* a card, and the drawer once it's out */
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 9; /* over the page, under windows */
+  padding: 0 max(16px, calc(50% - 760px)) 12px;
+  background: var(--wood);
+}
+html[data-look='glass'] .cabinet {
+  --front: var(--glass-solid, var(--surface));
+  --card: var(--glass-solid, var(--surface));
+}
+.cabinet button {
+  margin: 0;
+  font-family: inherit;
+}
+.cabBoard {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--board);
+}
+.cabRow,
+.cabCards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cabRow {
+  display: grid;
+  grid-template-columns: repeat(var(--drawers), minmax(0, 1fr));
+  gap: 0 10px;
+  padding-top: 16px;
+}
+.cabSlot {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+}
+
+/* ---- A drawer ---- */
+/* What you see inside once it comes out */
+.cabSlot::before {
+  content: '';
+  position: absolute;
+  inset: 0 3px auto;
+  height: 16px;
+  background: var(--dark);
+  opacity: 0;
+}
+.cabSlot:has(.cabFront:hover)::before,
+.cabSlot.out::before {
+  opacity: 1;
+}
+.cabinet .cabFront {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  left: 0;
+  width: 100%;
+  height: var(--high);
+  padding: 7px 8px 8px;
+  color: var(--front-ink);
+  background: var(--front);
+  border: 1px solid var(--card-edge);
+  border-radius: 8px;
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, filter 0.18s, width 0.18s ease-out, left 0.18s ease-out;
+}
+.cabinet .cabFront:hover {
+  color: var(--front-ink);
+  background: var(--front);
+  transform: translateY(5px);
+}
+.cabinet .out > .cabFront {
+  transform: translateY(8px);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.25);
+}
+/* out: it's nearer, so it looks bigger */
+@media (min-width: 801px) {
+  .cabinet .out > .cabFront {
+    left: min(0px, calc((100% - var(--wide) - 12px) / 2));
+    width: max(100%, calc(var(--wide) + 12px));
+  }
+  .cabinet .cabSlot:first-child.out > .cabFront {
+    left: 0;
+  }
+  .cabinet .cabSlot:nth-last-child(1 of .cabSlot).out > .cabFront {
+    left: min(0px, calc(100% - var(--wide) - 12px));
+  }
+}
+.cabSlot.out {
+  z-index: 2; /* before its neighbours and the cat */
+}
+.cabLabel {
+  position: relative; /* before the ribbon */
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cabPull {
+  width: 34px;
+  height: 5px;
+  background: var(--card-edge);
+  border-radius: 99px;
+}
+.cabSlot.here .cabPull {
+  background: var(--mark);
+}
+.cabRibbon {
+  position: absolute;
+  top: -1px;
+  left: 12px;
+  width: 9px;
+  height: 22px;
+  background: var(--mark);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  transform-origin: top;
+}
+/* A paper tag tied to the pull: how many things to look at inside */
+.cabTag {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  min-width: 22px;
+  padding: 1px 6px;
+  color: var(--mark-ink);
+  background: var(--mark);
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  transform-origin: 0 50%;
+}
+
+/* ---- Its cards: one behind the other, and the one you point at comes up so you can read it ---- */
+.cabCards {
+  --slip: 46px;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: max(100% - 12px, var(--wide));
+  margin-bottom: -10px; /* they stay inside the drawer */
+  padding: 12px 0 0;
+  transform: translateX(-50%);
+  clip-path: inset(-30px -30px 0);
+}
+.cabCards[hidden] {
+  display: none;
+}
+/* a very full Favorites drawer */
+.cabCards.many {
+  max-height: calc(100vh - var(--cabinet) - 12px);
+  overflow: hidden auto;
+}
+.cabSlot:first-child .cabCards {
+  left: 6px;
+  transform: none;
+}
+.cabSlot:nth-last-child(1 of .cabSlot) .cabCards {
+  right: 6px;
+  left: auto;
+  transform: none;
+}
+.cabCard {
+  position: relative;
+  margin-inline: min(calc(var(--behind) * 3px), 14px); /* further back, a little smaller */
+}
+.cabCard:last-child {
+  padding-bottom: 8px;
+  background: var(--card);
+}
+.cabinet .cabPage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: var(--slip) 0px;
+  gap: 0 11px;
+  align-items: center;
+  width: 100%;
+  padding: 0 46px 0 14px;
+  overflow: hidden;
+  color: var(--card-ink);
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  transition: grid-template-rows 0.16s ease-out, background-color 0.12s;
+}
+.cabPage svg {
+  flex: none;
+  color: var(--mark);
+}
+.cabName {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cabAbout {
+  grid-column: 2 / -1;
+  align-self: start;
+  color: var(--card-soft);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 18px;
+  opacity: 0;
+  white-space: nowrap;
+}
+.cabDue {
+  min-width: 22px;
+  padding: 1px 6px;
+  color: var(--mark-ink);
+  background: var(--mark);
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+.cabCard:is(:hover, :focus-within, .taken) .cabPage {
+  grid-template-rows: var(--slip) 28px;
+  background: var(--card-on);
+}
+.cabCard:is(:hover, :focus-within, .taken) .cabAbout {
+  opacity: 1;
+}
+/* only one is up at a time: pointing wins over the keyboard */
+.cabCards:hover .cabCard:not(:hover, .taken) .cabPage {
+  grid-template-rows: var(--slip) 0px;
+  background: var(--card);
+}
+.cabCard.here .cabName {
+  font-weight: 700;
+}
+.cabCard.here .cabPage::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--mark);
+}
+.cabinet .cabKeep {
+  position: absolute;
+  top: calc(var(--slip) / 2 - 16px);
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--card-soft);
+  background: none;
+  border: 0;
+  opacity: 0;
+}
+.cabinet .cabKeep.on svg {
+  color: var(--mark);
+  fill: currentColor;
+}
+.cabinet .cabCard:hover .cabKeep,
+.cabinet .cabKeep:focus-visible,
+.cabinet .cabKeep.on {
+  opacity: 1;
+}
+@media (hover: none) {
+  .cabinet .cabKeep {
+    opacity: 0.75;
+  }
+}
+.cabinet :focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: -4px;
+}
+.cabNook {
+  display: none;
+}
+
+/* ---- Movement ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .cabinet:not(.still) .out .cabCard {
+    animation: cabRise 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+    animation-delay: calc(var(--behind) * 26ms);
+  }
+  .cabinet:not(.still) .cabCard.taken {
+    animation: cabTaken 0.19s ease-out forwards;
+  }
+  .cabinet:not(.still) .cabFront:hover .cabTag {
+    animation: cabSwing 0.6s ease-in-out;
+  }
+  .cabinet:not(.still) .cabFront:hover .cabRibbon {
+    animation: cabSwing 0.7s ease-in-out;
+  }
+}
+@keyframes cabRise {
+  from {
+    transform: translateY(280px);
+  }
+}
+@keyframes cabTaken {
+  to {
+    transform: translateY(-14px);
+  }
+}
+@keyframes cabSwing {
+  25% {
+    transform: rotate(9deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+}
+.cabinet.still :is(.cabFront, .cabPage) {
+  transition: none;
+}
+
+/* ---- The cat, walking along the top ---- */
+.cabinet .cabCat {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 0;
+  z-index: 1;
+  padding: 0;
+  background: none;
+  border: 0;
+  transition: transform 0s linear;
+}
+.cabinet .cabCat:hover {
+  background: none;
+}
+.cabinet .tutCat::before {
+  background-image: url('./cat.png'); /* another cat: the orange one lives on the pages */
+}
+.cabinet.still .tutCat::before {
+  animation: none;
+}
+/* during the tutorial the guide's cat does the walking */
+html[data-tutorial] .cabCat {
+  visibility: hidden;
+}
+
+/* ==== The pixel looks: wood, brass and paper ==== */
+html[data-skin] .cabinet {
+  --front-ink: #3a170d;
+  --card: #fff1d2;
+  --card-ink: #3a170d;
+  --card-soft: #6b3a22;
+  --card-edge: #6d3017;
+  --card-on: #fffaec;
+  --mark: #b32a3c;
+  --mark-ink: #fff3dc;
+  --dark: #1a0a07;
+  --high: 58px;
+  padding-bottom: 12px;
+  background: #4a2013 url('./wood.png') 0 12px / 192px 48px;
+  image-rendering: pixelated;
+}
+html[data-skin] .cabBoard {
+  height: 12px;
+  background: url('./board.png') 0 0 / 192px 12px repeat-x;
+  box-shadow: 0 -4px 0 rgb(30 8 2 / 0.3);
+}
+html[data-skin] .cabRow {
+  padding-top: 18px;
+}
+html[data-skin] .cabinet .cabFront {
+  gap: 0;
+  padding: 0;
+  background: none;
+  border: 10px solid transparent;
+  border-image: url('./front.png') 10 fill / 10px / 0 repeat;
+  image-rendering: pixelated;
+  box-shadow: 0 2px 0 rgb(26 10 7 / 0.55);
+  transition: transform 0.16s steps(3), filter 0.16s steps(3), width 0.16s steps(3), left 0.16s steps(3);
+}
+html[data-skin] .cabinet .cabFront:hover {
+  filter: brightness(1.12);
+}
+html[data-skin] .cabinet .out > .cabFront {
+  filter: brightness(1.2);
+  box-shadow: 0 6px 0 rgb(26 10 7 / 0.6);
+}
+/* the label: paper in a brass frame */
+html[data-skin] .cabLabel {
+  min-width: min(112px, 100%);
+  margin-top: -2px;
+  padding: 1px 9px;
+  background: #fff1d2;
+  border: 2px solid #e8a23c;
+  box-shadow: 0 0 0 2px #3a170d;
+  font-size: 13px;
+  line-height: 19px;
+}
+html[data-skin] .cabPull {
+  width: 36px;
+  height: 14px;
+  margin-bottom: -5px;
+  background: url('./pull.png') center / 36px 14px no-repeat;
+}
+html[data-skin] .cabSlot.here .cabPull {
+  background: url('./pull.png') center / 36px 14px no-repeat;
+}
+html[data-skin] .cabRibbon {
+  top: -10px;
+  left: 0;
+  width: 14px;
+  height: 34px;
+  background: url('./ribbon.png') 0 0 / 14px 34px no-repeat;
+  clip-path: none;
+}
+html[data-skin] .cabTag {
+  right: -2px;
+  bottom: -4px;
+  padding: 0 5px;
+  border: 2px solid #3a170d;
+  line-height: 15px;
+}
+html[data-skin] .cabSlot::before {
+  inset: -2px 4px auto;
+  height: 20px;
+  background: linear-gradient(#e9c894 0 2px, #1a0a07 2px 4px, #fff1d2 4px 6px, #1a0a07 6px 8px, #fff1d2 8px); /* the tops of its cards */
+}
+html[data-skin] .cabSlot.out::before {
+  background: #1a0a07;
+}
+html[data-skin] .cabinet .cabPage {
+  border: 2px solid #6d3017;
+  border-bottom: 0;
+  box-shadow: inset 0 2px 0 #fffaec;
+  transition: grid-template-rows 0.14s steps(4);
+}
+html[data-skin] .cabCard {
+  box-shadow: 4px 0 0 rgb(26 10 7 / 0.35);
+}
+/* the red line and the blue ones of a library card */
+html[data-skin] .cabCard .cabPage {
+  background-image: linear-gradient(#d9695a, #d9695a), linear-gradient(#a9c3cf, #a9c3cf);
+  background-repeat: no-repeat;
+  background-position: 0 calc(var(--slip) - 2px), 0 calc(var(--slip) + 22px);
+  background-size: 100% 2px;
+}
+html[data-skin] .cabDue {
+  padding: 0 5px;
+  border: 2px solid #7a1626;
+  line-height: 15px;
+}
+html[data-skin] .cabinet :focus-visible {
+  outline: 2px solid #3a170d;
+  outline-offset: -6px;
+}
+html[data-skin] .cabinet .cabFront:focus-visible {
+  outline: 2px solid var(--brass-hi);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin] .cabinet:not(.still) .out .cabCard {
+    animation-duration: 0.24s;
+    animation-timing-function: steps(6);
+  }
+  html[data-skin] .cabinet:not(.still) .cabCard.taken {
+    animation-timing-function: steps(3);
+  }
+}
+
+/* ==== Narrow windows ==== */
+@media (max-width: 1100px) {
+  .cabRow {
+    column-gap: 6px;
+  }
+  html[data-skin] .cabLabel {
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+/* Phones: two rows of drawers. The cards come out of the whole cabinet, as wide as the screen. */
+@media (max-width: 800px) {
+  .cabinet {
+    --high: 42px;
+    padding: 0 10px max(8px, env(safe-area-inset-bottom));
+  }
+  html[data-skin] .cabinet {
+    --high: 46px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .cabRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding-top: 10px;
+  }
+  html[data-skin] .cabRow {
+    padding-top: 16px;
+  }
+  .cabSlot,
+  .cabSlot.out {
+    position: static;
+  }
+  .cabinet .cabSlot.out > .cabFront {
+    transform: translateY(4px);
+  }
+  .cabSlot::before {
+    display: none;
+  }
+  .cabinet .cabFront {
+    padding: 5px 4px;
+  }
+  html[data-skin] .cabinet .cabFront {
+    padding: 0;
+  }
+  .cabLabel,
+  html[data-skin] .cabLabel {
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+  html[data-skin] .cabLabel {
+    max-width: calc(100% + 12px);
+    padding: 0 4px;
+    line-height: 16px;
+  }
+  html[data-skin] .cabPull {
+    transform: scale(0.75);
+    margin-bottom: -7px;
+  }
+  .cabTag {
+    top: -5px;
+    right: -3px;
+    bottom: auto;
+    z-index: 1;
+  }
+  html[data-skin] .cabTag {
+    top: -14px;
+    right: -12px;
+    bottom: auto;
+  }
+  .cabRibbon {
+    height: 14px;
+  }
+  html[data-skin] .cabRibbon {
+    top: -10px;
+    left: -6px;
+    height: 24px;
+    background-position: bottom;
+  }
+  .cabinet .cabSlot .cabCards {
+    --slip: 58px;
+  }
+  .cabSlot .cabCards,
+  .cabSlot:first-child .cabCards,
+  .cabSlot:nth-last-child(1 of .cabSlot) .cabCards {
+    right: 14px;
+    left: 14px;
+    width: auto;
+    margin-bottom: 0;
+    transform: none;
+  }
+  /* Nothing to point with: every card says what it's for from the start */
+  .cabinet .cabCard .cabPage,
+  .cabinet .cabCards:hover .cabCard:not(:hover, .taken) .cabPage {
+    grid-template-rows: 33px 25px;
+    background-image: none;
+  }
+  .cabinet .cabCard .cabAbout {
+    opacity: 1;
+  }
+  .cabPage > :is(svg, .cabDue) {
+    grid-row: 1 / 3;
+  }
+  .cabPage .cabDue {
+    grid-column: 3;
+  }
+  .cabPage .cabAbout {
+    grid-column: 2;
+  }
+  .cabName {
+    align-self: end;
+    font-size: 15px;
+  }
+  html[data-skin='cozy'] main > header {
+    margin-top: 18px; /* under the string of lights */
+  }
+  .cabinet .cabKeep {
+    opacity: 0.75;
+  }
+  .cabinet .cabCat {
+    display: none;
+  }
+  /* The eighth place has no drawer: the cat sleeps in it */
+  .cabNook {
+    display: grid;
+    place-items: end center;
+    height: var(--high);
+    background: var(--dark);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  html[data-skin] .cabNook {
+    box-shadow: inset 0 4px 0 rgb(0 0 0 / 0.5), 0 0 0 2px #2a100c;
+  }
+  .cabNook .tutCat {
+    --k: 1;
+    position: relative;
+  }
+  /* no room at the top of a phone: the timer floats over the cabinet */
+  html .headerRight > .focusPill {
+    bottom: calc(var(--cabinet) + 12px);
+  }
+}
+@media (max-width: 345px) {
+  html .cabinet .cabLabel {
+    padding: 0 2px;
+    font-size: 10px;
+    letter-spacing: -0.03em;
+  }
+}
+/* Low windows, such as a phone on its side: lower cards, and one row of drawers */
+@media (max-height: 480px) {
+  .cabinet .cabSlot .cabCards {
+    --slip: 36px;
+  }
+}
+@media (max-height: 480px) and (max-width: 800px) {
+  .cabRow {
+    grid-template-columns: repeat(var(--drawers), minmax(0, 1fr));
+  }
+  .cabNook {
+    display: none;
+  }
+  .cabinet .cabCard .cabPage,
+  .cabinet .cabCards:hover .cabCard:not(:hover, .taken) .cabPage {
+    grid-template-rows: var(--slip) 0;
+  }
+  .cabinet .cabCard .cabAbout {
+    opacity: 0;
+  }
+  .cabPage > :is(svg, .cabDue) {
+    grid-row: 1;
+  }
+  .cabName {
+    align-self: center;
+  }
+}
+@media print {
+  .cabinet {
+    display: none;
+  }
+}

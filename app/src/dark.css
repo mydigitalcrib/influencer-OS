@@ -106,8 +106,6 @@ html[data-mode='dark'] {
   color: var(--text-muted);
   border-bottom-color: var(--line);
 }
-:where(html[data-mode='dark']) aside,
-:where(html[data-mode='dark']) .profile,
 :where(html[data-mode='dark']) .history p,
 :where(html[data-mode='dark']) .callForm {
   border-color: var(--line);
@@ -134,9 +132,7 @@ html[data-mode='dark'][data-bg-text='light'] header {
 :where(html[data-mode='dark']) .howTo ol b {
   color: var(--text-2);
 }
-:where(html[data-mode='dark']) nav button,
 :where(html[data-mode='dark']) label,
-:where(html[data-mode='dark']) .sidecard p,
 :where(html[data-mode='dark']) .modebar button,
 :where(html[data-mode='dark']) .stats > button > span,
 :where(html[data-mode='dark']) .resultcount,
@@ -193,9 +189,7 @@ html[data-mode='dark'][data-bg-text='light'] header {
   color: #b8c7b0;
   background: #26322c;
 }
-:where(html[data-mode='dark']) .leaf {
-  background: #1b2621;
-}
+
 :where(html[data-mode='dark']) .green {
   color: #9fd19c;
   background: #1f3322;

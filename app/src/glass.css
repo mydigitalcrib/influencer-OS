@@ -284,23 +284,19 @@ html[data-look='glass'] .addInDay {
 :where(html[data-look='glass']) :is(.modebar b, .pricingNotes > b, .pricingNotes li b, .howTo ol b) {
   color: var(--text-2);
 }
-:where(html[data-look='glass']) :is(
-  nav button, label, .sidecard p, .modebar button, .stats > button > span, .resultcount, .panelHead button,
+:where(html[data-look='glass']) :is(label, .modebar button, .stats > button > span, .resultcount, .panelHead button,
   .completeness, .generated, .eligibility, .template p, .callGuide p, .callGuide ol, .workspaceGuide, .pricingNotes,
   .howTo ol, .bgTile > i, .heading p, .backupCard p, .backupCard small, .restorePreview p, .undoRow, .lockCard > p,
   .lockMore, .securityPoints, .securityStatus p, .importChoice small, .importPreview, .importNotes, .erHead small,
   .erResult small, .help, .rule > span, .weekProgress, .dayHead small, .chipBody small, .pipeline span, .upNext small,
-  .legend, .profile small
-) {
+  .legend) {
   color: var(--text-muted);
 }
-:where(html[data-look='glass']) :is(
-  .eyebrow, .workspaceLabel, header, .modebar, .empty, .history, .deckInfo p, .stats small, .stats footer,
-  .stats > button > span svg, .dayEmpty, .panelHead span
-) {
+:where(html[data-look='glass']) :is(.eyebrow, header, .modebar, .empty, .history, .deckInfo p, .stats small, .stats footer,
+  .stats > button > span svg, .dayEmpty, .panelHead span) {
   color: var(--text-subtle);
 }
-:where(html[data-look='glass']) :is(.greenText, .callForm h4, .empty button, .template .copy, .guideLink, .callGuide a, .workspaceGuide a, .socialLinks a, .rule button, .eligibility button, .workspaceGuide summary, .sidecard button, .leaf, .ruleIcon) {
+:where(html[data-look='glass']) :is(.greenText, .callForm h4, .empty button, .template .copy, .guideLink, .callGuide a, .workspaceGuide a, .socialLinks a, .rule button, .eligibility button, .workspaceGuide summary, .ruleIcon) {
   color: var(--accent-text);
 }
 :where(html[data-look='glass']) .rule b {
@@ -310,23 +306,6 @@ html[data-look='glass'] .addInDay {
   color: var(--accent-text) !important;
 }
 
-/* ---- Sidebar ---- */
-html[data-look='glass'] aside {
-  inset: 14px auto 14px 14px;
-  width: 236px;
-  padding: 26px 14px 16px;
-  overflow-y: auto;
-  background: var(--glass-side);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: var(--glass-edge), var(--glass-shadow);
-  -webkit-backdrop-filter: blur(26px) saturate(150%);
-  backdrop-filter: blur(26px) saturate(150%);
-  scrollbar-width: none;
-}
-html[data-look='glass'] main {
-  margin-left: 264px;
-}
 html[data-look='glass'] .brand {
   color: var(--brand);
   width: auto;
@@ -348,85 +327,13 @@ html[data-look='glass'] .brand i {
   right: auto;
   left: 128px;
 }
-html[data-look='glass'] .workspaceLabel {
-  margin: 0 12px 10px;
-  letter-spacing: 1.6px;
-}
-html[data-look='glass'] nav {
-  gap: 2px;
-}
-html[data-look='glass'] nav button,
-html[data-look='glass'] .sideTools button {
-  color: var(--text-muted);
-  background: transparent;
-  border: 0;
-  border-radius: 11px;
-  padding: 11px 12px;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-html[data-look='glass'] nav button:hover,
-html[data-look='glass'] .sideTools button:hover {
-  color: var(--ink);
-  background: transparent;
-}
-html[data-look='glass'] nav button.active {
-  color: var(--ink);
-  background: transparent;
-  font-weight: 600;
-}
-html[data-look='glass'] nav button b {
-  color: #fff;
-  background: var(--accent);
-  border-radius: 999px;
-  min-width: 18px;
-  padding: 2px 6px;
-  text-align: center;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-html[data-look='glass'] .navIndicator {
-  background: var(--highlight);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  box-shadow: var(--glass-edge);
-}
-html[data-look='glass'] .navIndicator::before {
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-}
-html[data-look='glass'] .sideTools {
-  border-top-color: var(--line);
-}
-html[data-look='glass'] .sidecard {
-  background: var(--raised);
-  border-color: var(--line);
-  border-radius: 14px;
-  margin-bottom: 14px;
-  padding: 14px;
-}
-html[data-look='glass'] .sidecard strong {
-  font-size: 13px;
-  line-height: 1.45;
-}
-html[data-look='glass'] .sidecard p {
-  margin: 6px 0 8px;
-  line-height: 1.6;
-}
-html[data-look='glass'] .leaf {
-  background: var(--raised);
-  width: 28px;
-  height: 28px;
-  margin-bottom: 10px;
-}
-html[data-look='glass'] .profile {
-  border-top-color: var(--line);
-}
+
 html[data-look='glass'] :is(.avatar, .miniAvatar, .ownerDot) {
   color: var(--ink);
   background: var(--highlight);
   box-shadow: inset 0 0 0 1px var(--line);
 }
-html[data-look='glass'] :is(.online, .private i, .liveDot:not(.sample)) {
+html[data-look='glass'] :is(.private i, .liveDot:not(.sample)) {
   background: var(--ink);
   box-shadow: 0 0 8px color-mix(in srgb, var(--ink) 60%, transparent);
 }
@@ -490,29 +397,8 @@ html[data-look='glass'] .lockScreen {
   background: transparent;
 }
 
-/* ---- Small screens: the sidebar becomes a frosted bar across the top ---- */
-@media (max-width: 1200px) {
-  html[data-look='glass'] aside {
-    width: 212px;
-  }
-  html[data-look='glass'] main {
-    margin-left: 238px;
-  }
-}
 @media (max-width: 800px) {
-  html[data-look='glass'] aside {
-    position: sticky;
-    top: 8px;
-    z-index: 5;
-    width: auto;
-    margin: 8px 8px 0;
-    padding: 12px 12px 10px;
-    border-radius: 18px;
-    overflow: visible;
-  }
-  html[data-look='glass'] main {
-    margin-left: 0;
-  }
+
   html[data-look='glass'] .brand {
     margin: 0 4px;
     font-size: 23px;

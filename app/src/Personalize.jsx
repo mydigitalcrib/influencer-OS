@@ -106,7 +106,7 @@ export default function Personalize({ value, mode, onChange, onReset, onClose, e
               ? 'Pixel café: striped wallpaper, wood, brass and paper. Dark is the café at night; light is paper and kraft card. Your own colour replaces the burgundy buttons and the brass.'
               : theme.glass
               ? 'Glass: frosted panels with a red accent. Your own colour replaces the red on the menu highlight, dots, progress bars and links.'
-              : 'Used for buttons, the current page, progress bars and links. The sidebar takes a soft tint of it.'}
+              : 'Used for buttons, the current page, progress bars and links. The menu takes a soft tint of it.'}
           </p>
 
           <h3>Background</h3>

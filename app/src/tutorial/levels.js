@@ -242,9 +242,9 @@ export const LEVELS = [
       },
       {
         id: 'personalize',
-        look: 'aside [data-tool="Personalize"]',
-        say: 'You don’t have to live in a library. There are other worlds and colours, and this is also where you’ll find backups and the password.',
-        mission: { ask: 'Open “Personalize” and try another look.', do: 'aside [data-tool="Personalize"]', won: 'Make it yours. That’s what it’s for.' },
+        look: '.cabinet [data-tool="Personalize"]',
+        say: 'You don’t have to live in a library. There are other worlds and colours. This drawer also keeps the backups and the password.',
+        mission: { ask: 'Open the System drawer, take “Personalize” and try another look.', do: '.cabinet [data-tool="Personalize"]', won: 'Make it yours. That’s what it’s for.' },
       },
     ],
   },

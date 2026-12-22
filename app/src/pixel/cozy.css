@@ -179,21 +179,6 @@ html[data-skin='cozy'] .cozyShelf {
 }
 
 /* ---- Light mode: the menu is the wood of the desk, so its words are light ---- */
-html[data-skin='cozy'][data-mode='light'] aside {
-  --ring: #5a2612;
-  --ink: #fff0d4;
-  --text-muted: #ffdfb4;
-  --text-subtle: #f5cb98;
-  --accent-text: #ffd48a;
-  --line: #a4552a;
-  --line-strong: #d98a3a;
-  --raised: #8f4520;
-  --raised-hover: #a4552a;
-  --highlight: #8f4520;
-}
-html[data-skin='cozy'][data-mode='light'] aside :focus-visible {
-  outline-color: #ffc25a;
-}
 
 /* ---- Locked: the library is closed, the lamps are on ---- */
 html[data-skin='cozy'] .lockScreen {

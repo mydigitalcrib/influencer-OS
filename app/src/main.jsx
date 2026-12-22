@@ -24,6 +24,7 @@ import './pixel/cafe.css';
 import './pixel/cozy.css';
 import './alive/alive.css';
 import './alive/scenes.css';
+import './cabinet/cabinet.css';
 
 keepLinksInside(); // no link of the demonstration reaches the internet
 // Load the saved data first (the made-up workspace on the first visit), then start the app.

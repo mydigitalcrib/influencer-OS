@@ -38,6 +38,8 @@ The first visit offers a **tutorial that plays like a small game**: six short le
 | **Resources** | Email templates in English and Spanish, a prompt library with versions and details that fill themselves in, step-by-step workflows, a knowledge base, and documents and links |
 | **System** | Safe imports with a preview and undo, automations, backup and restore, password and encryption, and themes |
 
+The menu is a **library card cabinet** along the bottom: open a drawer and take the card of the page you want. A red tag says something is waiting, a ribbon marks the drawer you’re in, and the star on a card keeps it in a Favorites drawer.
+
 `Ctrl+K` searches everything. **Personalize** changes the look: this demonstration opens in *Cozy library*, a pixel-art desk where the cat, the lamp and the tea can be touched.
 
 ## What’s simulated
@@ -65,7 +67,8 @@ A content security policy in the page blocks connections to other servers and st
 ```
 app/
   src/
-    App.jsx, nav.js, Sidebar.jsx   pages, menu and connections between them
+    App.jsx, nav.js                pages and connections between them
+    cabinet/                       the menu: a library card cabinet, and its cat
     overview/ daily/ search/       overview, notices, My Day, tasks, search
     talent/ corporate/             roster, profiles, discovery, recruitment, checks
     crm/ finance/                  brands, outreach, deals, campaigns, money
@@ -83,7 +86,7 @@ app/
 ## Checks
 
 ```bash
-npm test        # 26 files of automated checks
+npm test        # 27 files of automated checks
 npm run build   # production build in app/dist
 ```
 

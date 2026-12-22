@@ -95,18 +95,6 @@ h1,h2,h3,p {
   min-height: 100vh;
 }
 
-aside {
-  background: #f0f3eb;
-  border-right: 1px solid #e0e5dc;
-  flex-direction: column;
-  width: 224px;
-  padding: 32px 19px 20px;
-  display: flex;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-}
-
 .brand {
   letter-spacing: -2px;
   color: #153b31;
@@ -135,115 +123,6 @@ aside {
   position: absolute;
   top: -7px;
   right: 14px;
-}
-
-.workspaceLabel {
-  letter-spacing: 1.8px;
-  color: #8b978a;
-  margin: 0 16px 17px;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-nav {
-  gap: 7px;
-  display: grid;
-}
-
-nav button {
-  color: #647269;
-  background: 0 0;
-  border: 0;
-  justify-content: flex-start;
-  gap: 12px;
-  padding: 13px 16px;
-  font-size: 13px;
-}
-
-nav button.active {
-  color: #1d513d;
-  background: #e0e8d9;
-  font-weight: 700;
-}
-
-nav button b {
-  background: #cbd9bd;
-  border-radius: 5px;
-  margin-left: auto;
-  padding: 3px 6px;
-  font-size: 10px;
-}
-
-.sidecard {
-  background: #e5ebdd;
-  border: 1px solid #d9e2d1;
-  border-radius: 10px;
-  margin-top: auto;
-  margin-bottom: 25px;
-  padding: 18px 16px;
-}
-
-.leaf {
-  color: #447447;
-  background: #f7f9ef;
-  border-radius: 50%;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 14px;
-  display: grid;
-}
-
-.sidecard strong {
-  letter-spacing: -.4px;
-  font-family: var(--font-display);
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.sidecard p {
-  color: #77846e;
-  margin: 9px 0 12px;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.sidecard button {
-  color: #335c38;
-  background: 0 0;
-  border: 0;
-  padding: 0;
-  font-size: 11px;
-}
-
-.profile {
-  border-top: 1px solid #dce4d6;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 6px 0;
-  display: flex;
-}
-
-.profile strong {
-  font-size: 12px;
-}
-
-.profile small {
-  color: #879280;
-  margin-top: 4px;
-  font-size: 10px;
-}
-
-.online {
-  background: #65875a;
-  border-radius: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: auto;
-}
-
-main {
-  margin-left: 224px;
 }
 
 header {
@@ -1322,13 +1201,7 @@ textarea {
 }
 
 @media (max-width:1200px) {
-  aside {
-    width: 195px;
-    padding-inline: 14px;
-  }
-  main {
-    margin-left: 195px;
-  }
+
   .content {
     padding: 28px 25px;
   }
@@ -1366,13 +1239,7 @@ textarea {
 }
 
 @media (max-width:800px) {
-  aside {
-    border-bottom: 1px solid var(--line);
-    width: 100%;
-    padding: 15px 18px;
-    display: block;
-    position: static;
-  }
+
   .brand {
     width: 135px;
     margin: 0;
@@ -1387,28 +1254,7 @@ textarea {
     font-size: 28px;
     right: 16px;
   }
-  .workspaceLabel,.sidecard,.profile {
-    display: none;
-  }
-  nav {
-    gap: 4px;
-    margin-top: 19px;
-    display: flex;
-  }
-  nav button {
-    gap: 7px;
-    padding: 9px 10px;
-    font-size: 11px;
-  }
-  nav button svg {
-    width: 15px;
-  }
-  nav button b {
-    font-size: 8px;
-  }
-  main {
-    margin-left: 0;
-  }
+
   header {
     height: 48px;
     padding: 0 20px;
@@ -1757,19 +1603,7 @@ textarea {
 @media (max-width: 800px) {
   /* Keep the page tabs on one line and let them scroll sideways
      instead of wrapping ("Follow-/ups") or getting cut off ("Templates"). */
-  nav {
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: -18px;
-    padding-inline: 18px;
-  }
-  nav::-webkit-scrollbar {
-    display: none;
-  }
-  nav button {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
+
   .importErrors {
     margin: 0 15px 15px;
   }
@@ -2092,28 +1926,11 @@ textarea {
 body {
   background: var(--page-bg);
 }
-aside {
-  background: var(--sidebar-bg);
-  border-right-color: color-mix(in srgb, var(--sidebar-bg), #000 6%);
-}
+
 .brand {
   color: var(--brand);
 }
-nav button.active {
-  color: var(--accent-text);
-  background: var(--accent-soft);
-}
-nav button b {
-  background: var(--accent-badge);
-}
-.sidecard {
-  background: var(--sidebar-card);
-  border-color: color-mix(in srgb, var(--sidebar-card), #000 4%);
-}
-.leaf,
-.sidecard button {
-  color: var(--accent-muted);
-}
+
 .primary,
 .deckActions a {
   color: var(--on-accent);
@@ -2126,8 +1943,7 @@ nav button b {
 }
 .progress i,
 .liveDot,
-.private i,
-.online {
+.private i{
   background: var(--accent);
 }
 .blueProgress i {
@@ -2259,9 +2075,7 @@ html[data-bg-text='light'] .content > .foot {
   background: var(--accent-softer);
 }
 /* Longer nav labels ("Weekly trend report") wrap neatly next to their icon. */
-nav button {
-  text-align: left;
-}
+
 /* Weekly trend report template text */
 .trendTemplate pre {
   color: var(--ink);
@@ -2931,109 +2745,7 @@ label.importChoice input {
   }
 }
 
-/* ==== Menu highlight, sidebar tools and page motion (every look) ==== */
-nav {
-  position: relative;
-}
-nav button {
-  position: relative;
-  z-index: 1;
-}
-nav button.active {
-  background: transparent;
-}
-/* One highlight that springs from page to page, with a coloured bar on its edge. */
-.navIndicator {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 0;
-  border-radius: 7px;
-  background: var(--accent-soft);
-  pointer-events: none;
-}
-.navIndicator::before {
-  content: '';
-  position: absolute;
-  left: -1px;
-  top: 24%;
-  bottom: 24%;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--accent);
-}
-.navIndicator.ready {
-  transition:
-    transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
-    width 0.3s ease,
-    height 0.3s ease;
-}
-/* Backup, Personalize and Password, under the menu */
-.sideTools {
-  display: grid;
-  gap: 2px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--sidebar-bg), #000 8%);
-}
-.sideTools button {
-  color: #647269;
-  background: none;
-  border: 0;
-  justify-content: flex-start;
-  gap: 12px;
-  padding: 10px 16px;
-  font-size: 12px;
-  text-align: left;
-}
-.sideTools button:hover {
-  color: var(--accent-text);
-  background: none;
-}
-html[data-mode='dark'] .sideTools button {
-  color: var(--text-muted);
-}
-@media (max-width: 800px) {
-  /* The menu scrolls sideways on a phone instead of running off the edge. */
-  nav {
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-  nav button {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  .navIndicator::before {
-    left: 24%;
-    right: 24%;
-    top: auto;
-    bottom: -1px;
-    width: auto;
-    height: 3px;
-  }
-  .sideTools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 8px;
-    padding-top: 8px;
-  }
-  .sideTools button {
-    gap: 6px;
-    padding: 7px 10px;
-    font-size: 11px;
-  }
-  .sideTools svg {
-    width: 15px;
-  }
-}
-/* On short laptop screens, leave room for the menu. */
-@media (max-height: 760px) and (min-width: 801px) {
-  .sidecard {
-    display: none;
-  }
-}
+/* ==== Page motion (every look) ==== */
 
 /* Page titles roll up into place and cards rise in, one after another, when you change page. */
 @media (prefers-reduced-motion: no-preference) {
@@ -3082,9 +2794,7 @@ html[data-mode='dark'] .sideTools button {
   .content .templates > :nth-child(n + 5),
   .content .day:nth-child(n + 5) { animation-delay: 0.36s; }
   .content .day:nth-child(1) { animation-delay: 0.2s; }
-  nav button.active svg {
-    animation: iconPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
+
 }
 @keyframes rollIn {
   from {

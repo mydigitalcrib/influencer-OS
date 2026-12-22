@@ -59,7 +59,7 @@ import {
 } from './data.js';
 import { deleteEvent, loadWorkspace, saveImport, saveRecord } from './storage.js';
 import { APPROVALS, AUTOMATIONS, BRANDS, CALENDAR, CAMPAIGNS, COMMISSIONS, CONTACTS, DEALS, DELIVERABLES, DISCOVERY, DOCUMENTS, FINANCE, IMPORTS, INBOX, INSIGHTS, KNOWLEDGE, MENU_PAGES, MY_DAY, ONBOARDING, OUTREACH, PAGES, PAYMENTS, PERFORMANCE, PIPELINE, PROMPTS, REVENUE, ROSTER, TASKS, TEMPLATES, TREND_REPORT, WAITING_FOR, WORKFLOWS, GROUPS, pageFromHash, pageLabel, slugFor } from './nav.js';
-import Sidebar from './Sidebar.jsx';
+import Cabinet from './cabinet/Cabinet.jsx';
 import Tutorial from './tutorial/Tutorial.jsx';
 import QuickActions from './QuickActions.jsx';
 import FocusRoom from './daily/FocusRoom.jsx';
@@ -1044,12 +1044,9 @@ export default function App() {
       <button
         type="button"
         className="skipLink"
-        onClick={() => {
-          heading.current?.focus();
-          heading.current?.scrollIntoView({ block: 'center' });
-        }}
+        onClick={() => document.querySelector('.cabinet .cabFront')?.focus()}
       >
-        Skip to the page
+        Go to the menu
       </button>
       <div
         className={`backdrop${appearance.background !== 'theme' ? '' : look.pixel ? ' pixelWall' : look.glass ? ' glassBackdrop' : ''}${look.motion ? ' moving' : ''}`}
@@ -1061,22 +1058,6 @@ export default function App() {
         {look.motion && look.pixel === 'cozy' && <CozyGlow />}
       </div>
       {look.motion && <PointerLight />}
-      <Sidebar
-        view={view}
-        goTo={(page) => {
-          if (page === WORKFLOWS) setWorkflowAsk({ tab: 'workflows' });
-          goTo(page);
-        }}
-        badges={badges}
-        prefs={prefs}
-        onPrefs={changePrefs}
-        lock={lock}
-        onBackup={() => setBackupOpen(true)}
-        onPersonalize={() => setPersonalizeOpen(true)}
-        onSecurity={() => setSecurityOpen(true)}
-        onReferrals={() => goTo('Creators', 'Crib Partners referral')}
-      />
-
       <main>
         <header>
           <span>
@@ -1643,6 +1624,23 @@ export default function App() {
           </footer>
         </div>
       </main>
+      <Cabinet
+        view={view}
+        goTo={(page) => {
+          if (page === WORKFLOWS) setWorkflowAsk({ tab: 'workflows' });
+          goTo(page);
+        }}
+        badges={badges}
+        prefs={prefs}
+        onPrefs={changePrefs}
+        lock={lock}
+        onBackup={() => setBackupOpen(true)}
+        onPersonalize={() => setPersonalizeOpen(true)}
+        onSecurity={() => setSecurityOpen(true)}
+        onReferrals={() => goTo('Creators', 'Crib Partners referral')}
+        withCat={look.pixel === 'cozy'}
+        moving={appearance.motion !== false}
+      />
 
       <PageGuard>
       <Suspense fallback={null}>

@@ -352,9 +352,7 @@ html[data-skin='cozy'] .stamp i svg {
   html[data-moving] .ifClosed b {
     animation: grew 0.35s ease-out;
   }
-  html[data-moving] nav button:not(.navHead, .navStar):hover > svg {
-    animation: hop 0.4s ease-out;
-  }
+
   /* Cards come in one after another. Only the first few: nobody waits for a card. */
   html[data-moving] .content :is(.noteGrid, .board) > .panel {
     animation-fill-mode: backwards;

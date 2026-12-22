@@ -1,7 +1,7 @@
 // The pages of the workspace and how the menu groups them.
 //
 // `id` is the page's permanent name: its address comes from it (#/prompt-library), so never rename one.
-// Change `label` instead. Only pages that work belong here: planned modules are in docs/DEVELOPMENT_ROADMAP.md.
+// Change `label` instead. `about` is what its card in the menu says. Only pages that work belong here: planned modules are in docs/DEVELOPMENT_ROADMAP.md.
 import { BadgeDollarSign, BadgePercent, BookOpen, ChartNoAxesColumnIncreasing, ChartNoAxesCombined, ChartSpline, Bot, Building2, Calculator, CalendarDays, CheckCheck, Clapperboard, ClipboardCheck, Clock3, Columns3, Contact, FileInput, FolderOpen, HeartHandshake, Hourglass, LayoutDashboard, ListChecks, ListTodo, Mail, Megaphone, MessageSquare, ReceiptText, ScanSearch, Send, Sparkles, Sun, TrendingUp, Users, Wallet } from 'lucide-react';
 
 export const MY_DAY = 'My Day';
@@ -36,40 +36,40 @@ export const DOCUMENTS = 'Documents & Links';
 export const TEMPLATES = 'Templates';
 
 export const PAGES = [
-  { id: 'Overview', group: 'workspace', icon: LayoutDashboard },
-  { id: MY_DAY, group: 'workspace', icon: Sun },
-  { id: CALENDAR, group: 'workspace', icon: CalendarDays },
+  { id: 'Overview', group: 'workspace', icon: LayoutDashboard, about: 'Where everything stands' },
+  { id: MY_DAY, group: 'workspace', icon: Sun, about: 'What’s for today' },
+  { id: CALENDAR, group: 'workspace', icon: CalendarDays, about: 'Your week' },
   { id: INBOX, group: 'workspace', icon: Mail, hidden: true }, // she answers in Gmail. It still opens at #/inbox; take `hidden` off to bring it back
-  { id: TASKS, group: 'workspace', icon: ListTodo },
+  { id: TASKS, group: 'workspace', icon: ListTodo, about: 'Things to do' },
   { id: APPROVALS, group: 'workspace', icon: CheckCheck, hidden: true }, // off the menu. It still opens at #/approvals
-  { id: WAITING_FOR, group: 'workspace', icon: Hourglass },
-  { id: ROSTER, group: 'talent', icon: HeartHandshake },
+  { id: WAITING_FOR, group: 'workspace', icon: Hourglass, about: 'What depends on others' },
+  { id: ROSTER, group: 'talent', icon: HeartHandshake, about: 'The creators you manage' },
   { id: 'Creators', group: 'talent', icon: Users, hidden: true, under: PIPELINE }, // a tab of the Recruitment Pipeline
-  { id: DISCOVERY, group: 'talent', icon: ScanSearch },
-  { id: PIPELINE, group: 'talent', icon: Columns3 },
+  { id: DISCOVERY, group: 'talent', icon: ScanSearch, about: 'Find new creators' },
+  { id: PIPELINE, group: 'talent', icon: Columns3, about: 'From found to signed' },
   { id: 'Follow-ups', group: 'talent', icon: Clock3, hidden: true, under: PIPELINE }, // a tab too
   { id: ONBOARDING, group: 'talent', icon: ClipboardCheck, label: 'On & offboarding', hidden: true }, // off the menu. It still opens at #/onboarding; take `hidden` off to bring it back
-  { id: BRANDS, group: 'business', icon: Building2 },
-  { id: CONTACTS, group: 'business', icon: Contact },
-  { id: OUTREACH, group: 'business', icon: Send },
-  { id: DEALS, group: 'business', icon: BadgeDollarSign },
+  { id: BRANDS, group: 'business', icon: Building2, about: 'Companies to work with' },
+  { id: CONTACTS, group: 'business', icon: Contact, about: 'The people at those brands' },
+  { id: OUTREACH, group: 'business', icon: Send, about: 'Pitches and follow-ups' },
+  { id: DEALS, group: 'business', icon: BadgeDollarSign, about: 'Offers, from first to signed' },
   { id: CAMPAIGNS, group: 'business', icon: Megaphone, hidden: true, under: DEALS }, // off the menu, like Deliverables: a deal opens its campaign. Still at #/campaigns
   { id: DELIVERABLES, group: 'business', icon: Clapperboard, hidden: true, under: DEALS },
-  { id: FINANCE, group: 'finance', icon: Wallet },
+  { id: FINANCE, group: 'finance', icon: Wallet, about: 'What’s due and what’s paid' },
   { id: REVENUE, group: 'finance', icon: ChartNoAxesCombined, hidden: true }, // the next three are off the menu: Crib HQ keeps that. Financial Overview links to them
   { id: COMMISSIONS, group: 'finance', icon: BadgePercent, hidden: true },
   { id: PAYMENTS, group: 'finance', icon: ReceiptText, hidden: true },
-  { id: TREND_REPORT, group: 'intelligence', icon: TrendingUp, label: 'Trend Report Center' },
-  { id: INSIGHTS, group: 'intelligence', icon: ChartSpline },
-  { id: PERFORMANCE, group: 'intelligence', icon: ChartNoAxesColumnIncreasing },
-  { id: 'Pricing', group: 'intelligence', icon: Calculator },
-  { id: TEMPLATES, group: 'resources', icon: MessageSquare, label: 'Email templates' },
-  { id: PROMPTS, group: 'resources', icon: Sparkles },
-  { id: WORKFLOWS, group: 'resources', icon: ListChecks },
-  { id: KNOWLEDGE, group: 'resources', icon: BookOpen },
-  { id: DOCUMENTS, group: 'resources', icon: FolderOpen },
-  { id: AUTOMATIONS, group: 'system', icon: Bot },
-  { id: IMPORTS, group: 'system', icon: FileInput },
+  { id: TREND_REPORT, group: 'intelligence', icon: TrendingUp, label: 'Trend Report Center', about: 'One report a week' },
+  { id: INSIGHTS, group: 'intelligence', icon: ChartSpline, about: 'What’s working' },
+  { id: PERFORMANCE, group: 'intelligence', icon: ChartNoAxesColumnIncreasing, about: 'How the content did' },
+  { id: 'Pricing', group: 'intelligence', icon: Calculator, about: 'What to charge' },
+  { id: TEMPLATES, group: 'resources', icon: MessageSquare, label: 'Email templates', about: 'Emails ready to copy' },
+  { id: PROMPTS, group: 'resources', icon: Sparkles, about: 'Instructions for AI tools' },
+  { id: WORKFLOWS, group: 'resources', icon: ListChecks, about: 'Long jobs, step by step' },
+  { id: KNOWLEDGE, group: 'resources', icon: BookOpen, about: 'How things are done here' },
+  { id: DOCUMENTS, group: 'resources', icon: FolderOpen, about: 'Every file and link' },
+  { id: AUTOMATIONS, group: 'system', icon: Bot, about: 'What runs on its own' },
+  { id: IMPORTS, group: 'system', icon: FileInput, about: 'Bring data in, safely' },
 ];
 /** The pages in the menu and the search. */
 export const MENU_PAGES = PAGES.filter((page) => !page.hidden);

@@ -4,20 +4,19 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import { ArrowRight, Check, PawPrint, Play, X } from 'lucide-react';
 import { prefersReducedMotion } from '../motion.jsx';
-import { pageLabel } from '../nav.js';
+import { GROUPS, MENU_PAGES, pageLabel } from '../nav.js';
 import { Window } from '../ui.jsx';
 import { LEVELS, levelOf, loadTutorial, nextLevel, pawId, pawsOf, rankOf, saveTutorial } from './levels.js';
 import './tutorial.css';
 
 const WINDOW = '[aria-modal="true"]';
 const visible = (el) => !!el && el.getClientRects().length > 0;
-/** The element, or the Menu button when it's inside a closed menu (phones). */
+/** The element, or its drawer when it's a card of the menu and the drawer is closed. */
 const reach = (selector) => {
   const all = [...document.querySelectorAll(selector)];
-  const el = all.find(visible);
-  return el || (all[0]?.closest('aside') ? document.querySelector('.menuButton') : null);
+  return all.find(visible) || all.at(-1)?.closest('.cabSlot')?.querySelector('.cabFront') || null;
 };
-const inMenu = (el) => !!el?.closest('aside');
+const inMenu = (el) => !!el?.closest('.cabinet');
 
 /** Closes whatever a mission opened, one window at a time, the way she would. */
 function closeWindows(times = 4) {
@@ -212,6 +211,7 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
   const phase = won ? 'won' : away ? 'go' : 'see';
   const asks = phase === 'see' && !!mission && can;
   const label = stop.page && pageLabel(stop.page);
+  const drawer = stop.page && GROUPS.find((group) => group.id === MENU_PAGES.find((page) => page.id === stop.page).group).label;
   const text = phase === 'go' ? (at ? `Next stop: ${label}.` : `Level ${LEVELS.indexOf(level) + 1}: ${level.name}. We start in ${label}.`) : phase === 'won' ? mission.won : stop.say;
   const { shown, rest, typing, finish } = useTyping(text, still);
 
@@ -225,13 +225,11 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
   useEffect(() => {
     const started = Date.now();
     let scrolled = false;
-    let before = null;
     let was = null; // where it was a moment ago
     let steady = 0;
     let again = 2; // tries left, if the page grew after scrolling and pushed it off the screen
-    if (phase === 'see' && !stop.look.startsWith('aside')) document.querySelector('.menuButton[aria-expanded="true"]')?.click(); // on a phone the menu would cover the page
     const look = () => {
-      const here = phase === 'go' ? `aside [data-page="${stop.page}"]` : stop.look;
+      const here = phase === 'go' ? `.cabinet [data-page="${stop.page}"]` : stop.look;
       const area = reach(here);
       const point = phase === 'go' ? area : phase === 'see' && mission && mission.on !== 'shows' ? (mission.point && reach(mission.point)) || reach(mission.do) : null;
       const busy = [...document.querySelectorAll(WINDOW)].some(visible);
@@ -241,15 +239,13 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
         setArrow(null);
         if (!area || busy) return;
       }
-      if (before && before !== area && inMenu(area)) scrolled = false; // the menu was opened: now it's one of its lines
-      before = area;
       const high = box.current?.offsetHeight || 200;
-      const room = window.innerHeight;
+      const room = window.innerHeight - (document.querySelector('.cabinet')?.offsetHeight || 0); // the menu is at the bottom
       if (!scrolled) {
         scrolled = true;
         const smooth = still || again < 2 ? 'auto' : 'smooth'; // the second time it goes straight there
-        if (inMenu(area) && area.closest('nav')) area.scrollIntoView({ block: visible(document.querySelector('.menuButton')) ? 'center' : 'nearest', behavior: 'auto' });
-        else if (phase === 'see') {
+        if (phase === 'see' && !inMenu(area)) {
+          setTop(false); // it may have gone up for the menu's cards; the page is centred over a box at the bottom
           const r = (area.offsetHeight > room - high - 160 && point ? point : area).getBoundingClientRect();
           const space = room - high - 60;
           window.scrollTo({ top: window.scrollY + r.top - Math.max(70, (space - r.height) / 2), behavior: smooth });
@@ -259,13 +255,14 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
       const p = (point || area).getBoundingClientRect();
       steady = was === Math.round(p.top) ? steady + 1 : 0;
       was = Math.round(p.top);
-      if (steady === 3) {
+      if (steady === 3 || inMenu(area)) {
         // It has come to rest: if the box is in the way, it goes to the other side.
         const b = box.current.getBoundingClientRect();
         const covers = (y1, y2) => p.left < b.right && p.right > b.left && p.top < y2 && p.bottom > y1;
         const [up, down] = [covers(0, high + 90), covers(room - high - 24, room)];
-        setTop((now) => (now ? !up || down : down && !up));
-        if (phase === 'see' && point && again && Date.now() - started < 6000 && (p.top < 0 || p.top + Math.min(p.height, 60) > room)) {
+        if (inMenu(area)) setTop((now) => now || down); // the cards come up quickly
+        else setTop((now) => (now ? !up || down : down && !up));
+        if (phase === 'see' && point && !inMenu(point) && again && Date.now() - started < 6000 && (p.top < 0 || p.top + Math.min(p.height, 60) > room)) {
           again--;
           scrolled = false;
         }
@@ -275,8 +272,8 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
       const next = { left: round(a.left - 6), top: round(a.top - 6), width: round(a.width + 12), height: round(a.height + 12) };
       setLight((old) => (old && Object.keys(next).every((k) => old[k] === next[k]) ? old : next));
       if (!point) return setArrow(null);
-      const side = inMenu(point) && p.right < window.innerWidth / 2 ? 'right' : p.top > 64 ? 'above' : 'below';
-      const spot = side === 'right' ? { x: round(p.right + 8), y: round(p.top + p.height / 2) } : { x: round(p.left + Math.min(p.width / 2, 220)), y: round(side === 'above' ? p.top - 6 : p.bottom + 6) };
+      const side = p.top > 64 ? 'above' : 'below';
+      const spot = { x: round(p.left + Math.min(p.width / 2, 220)), y: round(side === 'above' ? p.top - 6 : p.bottom + 6) };
       setArrow((old) => (old && old.side === side && old.x === spot.x && old.y === spot.y ? old : { ...spot, side }));
     };
     look();
@@ -392,7 +389,7 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
           )}
           {phase === 'go' && (
             <p className="tutMission">
-              <b>Your turn</b> Press {label} in the menu.
+              <b>Your turn</b> Open the {drawer} drawer and take the {label} card.
             </p>
           )}
         </div>
