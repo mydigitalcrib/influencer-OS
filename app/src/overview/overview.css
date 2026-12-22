@@ -450,6 +450,7 @@ html .paletteItem button.icon {
 }
 @media (max-width: 800px) {
   .headerRight .searchButton kbd,
+  .headerRight .tutorialButton span,
   .headerRight .searchButton span {
     display: none;
   }

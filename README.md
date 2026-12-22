@@ -22,6 +22,8 @@ npm run dev
 
 Open http://localhost:5210. The first visit fills the workspace with made-up records, dated around today so it always looks in use. Change anything you like.
 
+The first visit offers a **tutorial that plays like a small game**: six short levels, each about a minute. A guide shows what every page is for and asks you to try one thing on it. You can leave at any time and go back to it with the **Tutorial** button at the top.
+
 **To start over:** in the live demo, clear this site’s data in your browser and reload. On your computer, stop the app, delete the `workspace-data` folder next to `app`, clear this site’s data in your browser, and open it again.
 
 ## What it does
@@ -72,6 +74,7 @@ app/
     imports/ automations/          imports with undo, automations
     pixel/ alive/ appearance.js    themes, pictures and movement
     schema.js, storage.js, merge.js, fileSync.js, lock.js   saving, versions, encryption
+    tutorial/                      the levels, the guide and the cat
     demo/                          the fictional data and the simulated links
   server/                          saves to a file on this computer only
   tests/                           automated checks
@@ -80,7 +83,7 @@ app/
 ## Checks
 
 ```bash
-npm test        # 25 files of automated checks
+npm test        # 26 files of automated checks
 npm run build   # production build in app/dist
 ```
 

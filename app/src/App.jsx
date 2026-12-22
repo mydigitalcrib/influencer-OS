@@ -6,6 +6,7 @@ import {
   ChevronRight,
   CircleCheck,
   Download,
+  Gamepad2,
   Moon,
   Plus,
   Search,
@@ -59,6 +60,7 @@ import {
 import { deleteEvent, loadWorkspace, saveImport, saveRecord } from './storage.js';
 import { APPROVALS, AUTOMATIONS, BRANDS, CALENDAR, CAMPAIGNS, COMMISSIONS, CONTACTS, DEALS, DELIVERABLES, DISCOVERY, DOCUMENTS, FINANCE, IMPORTS, INBOX, INSIGHTS, KNOWLEDGE, MENU_PAGES, MY_DAY, ONBOARDING, OUTREACH, PAGES, PAYMENTS, PERFORMANCE, PIPELINE, PROMPTS, REVENUE, ROSTER, TASKS, TEMPLATES, TREND_REPORT, WAITING_FOR, WORKFLOWS, GROUPS, pageFromHash, pageLabel, slugFor } from './nav.js';
 import Sidebar from './Sidebar.jsx';
+import Tutorial from './tutorial/Tutorial.jsx';
 import QuickActions from './QuickActions.jsx';
 import FocusRoom from './daily/FocusRoom.jsx';
 import { QuestionHost, Segmented, ask, download } from './ui.jsx';
@@ -259,6 +261,7 @@ export default function App() {
   const [securityOpen, setSecurityOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false); // Ctrl+K
   const [noticesOpen, setNoticesOpen] = useState(null); // { rule }
+  const [tutorial, setTutorial] = useState(''); // see tutorial/Tutorial.jsx
   const lock = useLock();
   const [fileStatus, setFileStatus] = useState(getFileStatus);
   useEffect(() => onFileStatus(setFileStatus), []);
@@ -1024,6 +1027,7 @@ export default function App() {
     { id: 'backup', title: 'Backup & restore', say: 'save copy download', run: () => setBackupOpen(true) },
     { id: 'notebook', title: 'Open my notebook', say: 'today day week note write', run: () => setNotebookOpen(true) },
     { id: 'focus', title: focus ? 'Stop the focus time' : 'Focus for 25 minutes', say: 'timer pomodoro coffee', run: toggleFocus },
+    { id: 'tutorial', title: 'Play the tutorial', say: 'help learn how guide game levels', run: () => setTutorial('levels') },
     { id: 'look', title: 'Change the look', say: 'personalize theme color background', run: () => setPersonalizeOpen(true) },
     { id: 'mode', title: mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', say: 'theme', run: () => setAppearance((a) => ({ ...a, mode: mode === 'dark' ? 'light' : 'dark' })) },
     lock.enabled ? { id: 'lock', title: 'Lock now', say: 'password', run: lock.lockNow } : { id: 'lock', title: 'Set a password', say: 'lock security', run: () => setSecurityOpen(true) },
@@ -1094,6 +1098,10 @@ export default function App() {
               <Search size={15} />
               <span>Search</span>
               <kbd>Ctrl K</kbd>
+            </button>
+            <button className="tutorialButton" onClick={() => setTutorial('levels')} aria-label="Tutorial" title="Learn what everything does">
+              <Gamepad2 size={15} />
+              <span>Tutorial</span>
             </button>
             <button onClick={() => setNoticesOpen({ rule: '' })} aria-label={notices.length ? `Notices: ${notices.length}` : 'Notices: nothing new'} title="What needs your attention">
               <Bell size={15} />
@@ -1888,6 +1896,7 @@ export default function App() {
       </Suspense>
       </PageGuard>
       <QuestionHost />
+      {!loading && !loadError && <Tutorial open={tutorial} onOpen={setTutorial} view={view} goTo={goTo} moving={appearance.motion !== false} />}
 
       {toast && (
         <div className="toast" role="status">

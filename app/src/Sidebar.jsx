@@ -62,7 +62,7 @@ export default function Sidebar({ view, goTo, badges, prefs, onPrefs, lock, onBa
     return (
       <div className="navRow" key={page.id}>
         {/* A favorite page is listed twice; only the first one gets the highlight. */}
-        <button className={current ? (favorite && !inFavorites ? 'current' : 'active') : ''} aria-current={current ? 'page' : undefined} onClick={() => go(page.id)}>
+        <button className={current ? (favorite && !inFavorites ? 'current' : 'active') : ''} aria-current={current ? 'page' : undefined} data-page={page.id} onClick={() => go(page.id)}>
           <Icon size={17} />
           <span>{label}</span>
           {badge?.count > 0 && <b title={badge.title}>{badge.count}</b>}
@@ -124,7 +124,7 @@ export default function Sidebar({ view, goTo, badges, prefs, onPrefs, lock, onBa
             item.id === 'system' &&
             tools.map(({ label, icon: Icon, action, title }) => (
               <div className="navRow" key={label}>
-                <button onClick={run(action)} title={title}>
+                <button onClick={run(action)} title={title} data-tool={label}>
                   <Icon size={17} />
                   <span>{label}</span>
                 </button>
@@ -151,7 +151,7 @@ export default function Sidebar({ view, goTo, badges, prefs, onPrefs, lock, onBa
         </button>
       </div>
       <div className="profile">
-        <span className="avatar">MS</span>
+        <span className="avatar">IM</span>
         <div>
           <strong>Isabelle</strong>
           <small>Talent manager</small>
