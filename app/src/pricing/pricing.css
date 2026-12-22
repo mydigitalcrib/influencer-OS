@@ -1,0 +1,115 @@
+/* Choosing who an estimate is for, on the Pricing page */
+.priceSearch {
+  margin-bottom: 16px;
+}
+.priceSearch .search {
+  width: 100%;
+  max-width: none;
+}
+.priceSearch .search input {
+  width: 100%;
+}
+.priceResults {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+html .priceResults > .result {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+}
+.priceResults .result > span:last-child,
+.priceWho > .whoName {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.priceResults small,
+.priceWho small,
+.priceResults p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.newAccount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px;
+  font-size: 13px;
+}
+.priceWho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.priceWho > .whoName {
+  flex: 1 1 160px;
+}
+.priceCard > label,
+.priceAccount {
+  width: 100%;
+}
+.priceAccount {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 4px;
+  text-align: left;
+}
+.priceAccount input {
+  width: 100%;
+}
+.accountLink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  font-size: 12px;
+}
+.accountLink a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+/* Icon, name and price on one line, so the rate stays in sight */
+.pricingPanel .priceCard {
+  align-content: start;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 18px;
+}
+.pricingPanel .priceCard > .platformIcon {
+  grid-row: span 2;
+}
+.pricingPanel .priceCard > b {
+  margin: 0;
+  align-self: end;
+}
+.pricingPanel .priceCard > small {
+  align-self: start;
+}
+.pricingPanel .priceCard > :is(label, .priceAccount, .rateBox) {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.pricingPanel .priceCard > label {
+  margin-top: 0;
+}
+.viewShare {
+  min-height: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+}

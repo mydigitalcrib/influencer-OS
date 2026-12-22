@@ -1,0 +1,82 @@
+/* Everything about the company's Orvane OS: the check, the queue, the updates and the details to copy. */
+.gate { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px; margin: 0 0 14px; }
+.gate.ok { border-left-color: #2f9e63; }
+.gate.check { border-left-color: #d98324; }
+.gate.stop { border-left-color: var(--accent); }
+.gate > svg { flex: none; margin-top: 2px; }
+.gate p { margin: 4px 0 0; }
+.gate small { display: block; margin-top: 4px; }
+.gateActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.copyChips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.copyChips button { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.copyChips small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+.checkList, .stateList { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
+.checkList legend, .stateList legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.checkList legend span { font-weight: 400; opacity: 0.75; }
+.checkList .checkRow { margin: 0 0 6px; }
+.checkRow > span small { display: block; opacity: 0.75; }
+.stateList label { display: inline-flex; flex-direction: row; font-size: 13px; align-items: center; gap: 6px; padding: 7px 12px; margin: 0 6px 6px 0; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-weight: 500; }
+.stateList label.chosen { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+fieldset.stateList label input { width: 16px; height: 16px; min-height: 0; flex: none; padding: 0; margin: 0; }
+fieldset.checkList label.checkRow { margin: 0 0 8px; }
+.moreDetails { margin: 0 0 14px; }
+.moreDetails summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
+.moreDetails summary small { font-weight: 400; }
+
+.queueTop { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 18px; margin-bottom: 14px; }
+.queueTop > div { flex: 1; min-width: 0; }
+.queueTop small { display: block; margin: 2px 0 8px; }
+.queue { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.queueList { padding: 8px; max-height: 720px; overflow: auto; }
+.queueList ul { list-style: none; margin: 0; padding: 0; }
+.queueList li button { display: flex; justify-content: flex-start; gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 8px; border-radius: 10px; box-shadow: none; }
+.queueList li button[aria-current='true'] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.queueList li span { min-width: 0; }
+.queueList li b, .queueList li small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.queueCard { padding: 18px; min-width: 0; }
+.queueCard .deskActions { margin: 0 0 18px; }
+.queueWho { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.queueWho h2 { margin: 0 0 4px; }
+.factRow { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 14px; margin: 12px 0; }
+.factRow dt { font-size: 12px; opacity: 0.7; }
+.factRow dd { margin: 0; overflow-wrap: anywhere; }
+
+.updateBar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.recordList .rowActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.sectionTitle { margin: 26px 0 6px; }
+.prepSection h3 { margin: 18px 0 6px; }
+.prepList { list-style: none; margin: 0; padding: 0; }
+.prepList li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.prepList li > div { min-width: 0; }
+.prepList li b { display: block; overflow-wrap: anywhere; white-space: pre-wrap; }
+.prepList li small { display: block; }
+.prepList li.missing { border-left: 3px solid #d98324; }
+.prepList li.copied { opacity: 0.6; }
+.mapping .moreDetails { border-bottom: 1px solid var(--line); margin: 0; padding: 4px 0; }
+
+.corporateStrip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 18px; margin-bottom: 18px; }
+.corporateStrip h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; }
+.corporateStrip > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.corporateStrip button.urgent { border-color: var(--accent); }
+
+.guidancePicker { display: grid; gap: 10px; margin: 8px 0 14px; }
+.guidancePicker .pickList { max-height: 220px; }
+.guidancePicker p { margin: 0; }
+.guidanceList { list-style: none; margin: 0 0 12px; padding: 0; }
+.guidanceList li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.guidanceList p { margin: 4px 0 8px; }
+.topicPick { display: block; margin-bottom: 12px; }
+
+@media (max-width: 860px) {
+  .queue { grid-template-columns: minmax(0, 1fr); }
+  .queueList { max-height: 190px; }
+  .queueTop { flex-wrap: wrap; }
+}
+.guidanceList .asWritten { white-space: pre-line; line-height: 1.6; }
+/* In light mode the states have to be easy to read */
+html[data-mode='light']:not([data-skin]) .badge.green { color: #3f6b3c; }
+html[data-mode='light']:not([data-skin]) .badge.blue { color: #3b678a; }
+html[data-mode='light']:not([data-skin]) .badge.gray { color: #5f6457; }
+html[data-mode='light']:not([data-skin]) .badge.orange { color: #865a1b; }
+/* A heading that sits on the wallpaper */
+html[data-skin] .content h2.sectionTitle:not(.panel *) { color: var(--wall-ink); }

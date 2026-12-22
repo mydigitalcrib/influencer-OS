@@ -1,0 +1,361 @@
+/* ==== Pixel looks ====
+ * What the two pixel-art themes share: square corners, hard shadows, thick borders. Turned on by data-skin
+ * on <html>; each theme's colours and pictures are in its own file: cafe.css (Pixel café) and cozy.css
+ * (Cozy library). They sit on top of the Glass look, so layout rules stay in one place. Accent colours come from pixelVars()
+ * in src/appearance.js. Must be loaded last (see main.jsx). */
+
+/* The letter is Apple's. It comes with Apple's devices and can't be bundled, so everywhere else it's Inter, its closest match. */
+html[data-skin] {
+  --font-body: 'SF Pro Text', -apple-system, 'Inter Variable', Inter, 'Segoe UI', Arial, sans-serif;
+  --font-display: 'SF Pro Display', -apple-system, 'Inter Variable', Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+/* Words straight on the wall follow the background she chose, also over a photo or her own colour. */
+html[data-skin] {
+  --wall-ink: #f4ecdc;
+  --wall-soft: #d9c9a8;
+  --wall-link: var(--brass-hi);
+  --wall-shade: rgb(0 0 0 / 0.45);
+}
+html[data-skin][data-bg-text='dark'] {
+  --wall-ink: #3a170d;
+  --wall-soft: #57280f;
+  --wall-link: #57280f;
+  --wall-shade: rgb(255 240 205 / 0.55);
+}
+
+/* ---- Letters, corners, pointer ---- */
+html[data-skin] body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+html[data-skin] :is(button, input, textarea, select, code, pre, kbd, .promptBody, .mono) {
+  font-family: var(--font-body);
+}
+html[data-skin] :is(*, *::before, *::after) {
+  border-radius: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-skin] :is(h1, h2, h3, .brand, .stats strong) {
+  letter-spacing: -0.022em;
+}
+html[data-skin] :is(a, button, summary, select, label, [role='option'], [role='menuitem'], [role='button'], tbody tr) {
+  cursor: var(--cur-hand);
+}
+html[data-skin] :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), textarea) {
+  cursor: var(--cur-text);
+}
+html[data-skin] :is(button, input):disabled {
+  cursor: not-allowed;
+}
+html[data-skin] ::selection {
+  color: #f4ecdc;
+  background: #8c2c2f;
+}
+/* The line icons, drawn without smoothing: they come out as little pixel drawings. */
+html[data-skin] svg.lucide {
+  shape-rendering: crispEdges;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+html[data-skin] :focus-visible {
+  outline: 2px solid var(--brass-hi);
+  outline-offset: 2px;
+}
+html[data-skin][data-mode='light'] main :is(.panel, .templateModal, .drawer) :focus-visible,
+html[data-skin][data-mode='light'] :is(aside, .templateModal, .drawer, .panel) :focus-visible {
+  outline-color: #6e1f22;
+}
+
+/* ---- Things on the wall: each group of pages has its own ---- */
+html[data-skin] .pixelArt {
+  flex-shrink: 0;
+  align-self: flex-end;
+  width: 104px;
+  height: 104px;
+  margin: -14px 8px -6px auto;
+  background: center bottom / contain no-repeat;
+  image-rendering: pixelated;
+}
+/* ---- Moving: cards slide in solid (a see-through card lets the pictures behind it show) and without shrinking, which blurs the
+   drawn edges. The menu's marker goes straight to its place, so the words on it are never left in the dark ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin] .content :is(.panel, .stats > button, .rule, .day, .templateHint, .workspaceGuide) {
+    animation-name: pixelRise;
+    animation-duration: 0.28s;
+    animation-timing-function: steps(5);
+  }
+  html[data-skin] .navIndicator.ready {
+    transition: none;
+  }
+}
+@keyframes pixelRise {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* ---- Panels: chalkboard in a wooden frame (dark), paper with its corners cut (light) ---- */
+html[data-skin] :is(.panel, .stats > button, .rule, .workspaceGuide, .templateHint, .templateModal, .drawer, .lockCard, aside, .menu, .toast) {
+  box-shadow:
+    0 -4px 0 var(--ring),
+    0 4px 0 var(--ring),
+    -4px 0 0 var(--ring),
+    4px 0 0 var(--ring),
+    8px 10px 0 var(--drop);
+}
+html[data-skin] :is(.panel, .stats > button, .rule, .workspaceGuide, .templateHint, .templateModal, .drawer, .lockCard) {
+  background: var(--surface);
+  border: 2px solid var(--edge);
+}
+html[data-skin] .stats > button:hover {
+  background: var(--raised);
+  border-color: var(--brass-hi);
+  transform: translate(-2px, -2px);
+}
+html[data-skin][data-mode='light'] .stats > button:hover {
+  border-color: var(--wine);
+}
+html[data-skin] :is(.workflowSection, .backupCard, .securityStatus, .erCalc, .priceCard, .deckCard, .callGuide, .rateBox, .eligibility, .day, .chip) {
+  background: var(--raised);
+  border-color: var(--line-strong);
+}
+html[data-skin] .overlay {
+  background: rgb(20 11 6 / 0.66);
+}
+html[data-skin] .drawer {
+  margin: 8px 8px 8px 0;
+  height: calc(100% - 16px);
+}
+html[data-skin] .toast {
+  color: var(--cream);
+  border: 2px solid var(--brass);
+  --ring: #1a120d;
+}
+
+/* ---- Menu: wood (dark) or the kraft loyalty card (light) ---- */
+html[data-skin] aside {
+  color: var(--ink);
+  background: var(--glass-side);
+  border: 2px solid var(--brass);
+  --ring: var(--wood);
+}
+html[data-skin] .brand i {
+  color: var(--accent-text);
+  left: 80px;
+}
+html[data-skin] .navIndicator {
+  background: var(--nav-on);
+  border: 0;
+  box-shadow: 3px 3px 0 var(--drop);
+}
+html[data-skin] .navIndicator::before {
+  display: none;
+}
+html[data-skin] nav button.active {
+  color: var(--nav-on-ink);
+  font-weight: 600;
+}
+html[data-skin] nav button b,
+html[data-skin] .bellCount {
+  color: var(--cream);
+  font-weight: 600;
+  background: var(--wine);
+  box-shadow: 0 0 0 2px var(--brass);
+}
+html[data-skin] :is(.online, .private i, .liveDot:not(.sample)) {
+  background: #8fb573;
+  box-shadow: none;
+}
+
+/* ---- Buttons and boxes ---- */
+:where(html[data-skin]) :is(button, input, textarea, select) {
+  border-width: 2px;
+  border-color: var(--line-strong);
+}
+html[data-skin] :is(.primary, .deckActions a) {
+  color: var(--cream);
+  background: var(--wine);
+  border: 2px solid var(--brass);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--drop);
+}
+html[data-skin] :is(.primary, .deckActions a):hover {
+  background: var(--primary-hover);
+}
+html[data-skin] :is(.headerRight > button, .dayHead > button, .toolbar button) {
+  box-shadow: 3px 3px 0 var(--drop);
+}
+html[data-skin] .headerRight > button {
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+}
+html[data-skin] :is(.primary, .headerRight > button, .dayHead > button, .toolbar button, .deckActions a):active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+html[data-skin] :is(input, textarea, select):focus {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+html[data-skin] :is(input[type='checkbox'], input[type='radio']) {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  appearance: none;
+  padding: 0;
+  background: var(--raised);
+  border: 2px solid var(--line-strong);
+}
+html[data-skin] input[type='checkbox']:checked {
+  border-color: var(--wine);
+  /* a tick, one square at a time */
+  background: var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M6 1h1v2H6zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3zM2 4h1v1H2zM1 3h1v1H1z' fill='%23f4ecdc'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+html[data-skin] input[type='radio']:checked {
+  background: var(--wine);
+  box-shadow: inset 0 0 0 2px var(--raised);
+}
+html[data-skin] :is(.filters .chosen, .segmented button[aria-pressed='true'], .callList button.selected) {
+  color: #2e1e14;
+  background: var(--brass-hi);
+  border-color: var(--brass);
+}
+html[data-skin] :is(.progress, .nicheBar) {
+  height: 10px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+html[data-skin] .progress i {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 8px);
+  box-shadow: none;
+}
+html[data-skin] select option {
+  color: #2e1e14;
+  background: #f4e8cf;
+}
+
+/* ---- Words straight on the wallpaper ---- */
+html[data-skin] main {
+  padding-bottom: 44px;
+}
+html[data-skin][data-look] main > header {
+  background: transparent;
+  border-color: transparent;
+}
+html[data-skin] .content > .heading h1 {
+  color: var(--wall-ink);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 0 2px 0 var(--wall-shade);
+}
+html[data-skin] h1[tabindex='-1']:focus-visible {
+  outline: 0;
+}
+html[data-skin] :is(header, .content > .heading .eyebrow, .content > .heading p, .content > .modebar, .content > .modebar button, .content > .foot, .content > .templateHint p, .content > .scopeNote) {
+  color: var(--wall-soft);
+  text-shadow: none;
+}
+html[data-skin] header > span b,
+html[data-skin] .content > .modebar b,
+html[data-skin] .content > .foot b,
+html[data-skin] .financeHead h2 {
+  color: var(--wall-ink);
+  text-shadow: none;
+}
+html[data-skin] .content > .modebar button {
+  color: var(--wall-link);
+}
+html[data-skin] .eyebrow {
+  letter-spacing: 1px;
+}
+
+/* ---- Small coloured words: dark enough to read on paper ---- */
+html[data-skin] .badge {
+  border: 1px solid currentcolor;
+  font-weight: 600;
+}
+html[data-skin][data-mode='light'] {
+  --good: #35532b;
+  --warn: #74450b;
+  --stop: #96231a;
+}
+html[data-skin][data-mode='light'] .content :is(small, .resultcount, .resultcount span, .muted, .person small, .tablewrap small, .moneyTable small, .contentProgress small, .priceCard small, .rateBox small, .rule > span, .badge.gray) {
+  color: var(--text-muted);
+}
+html[data-skin][data-mode='light'] :is(.due, .due small, .needs, .warnText, .under, .content .under small, .content small.under, .warn, .badge.orange) {
+  color: var(--warn) !important; /* some of these are !important in styles.css */
+}
+html[data-skin][data-mode='light'] :is(.late, .content .late small, .stopText, .content small.stopText, .dayFlag, .badge.red) {
+  color: var(--stop);
+}
+html[data-skin][data-mode='light'] .badge.green {
+  color: var(--good);
+}
+html[data-skin][data-mode='light'] .badge.blue {
+  color: #2b4c69;
+}
+html[data-skin][data-mode='light'] :is(.instagram, .youtube) {
+  color: #8a2547;
+}
+html[data-skin] .chip {
+  border-left-color: var(--type);
+}
+html[data-skin] :is(.miniAvatar, .ownerDot) {
+  font-size: 12px;
+}
+html[data-skin][data-mode='light'] .chip.done {
+  opacity: 0.9;
+}
+html[data-skin] .chip .chipTime {
+  color: color-mix(in srgb, var(--type) 45%, var(--ink));
+}
+html[data-skin] .chip.done .chipBody :is(b, small) {
+  color: var(--text-muted);
+}
+/* Notes that sit on the wallpaper, not on a panel */
+html[data-skin] .content :is(.help, .autoNote):not(:is(.panel, .day, .drawer, .templateModal, .backupCard, .workflowSection, .empty) *) {
+  color: var(--wall-soft);
+}
+
+/* ---- Empty lists get a cup of coffee ---- */
+html[data-skin] .empty > svg:first-child {
+  display: none;
+}
+html[data-skin] .empty::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 40px;
+  margin: 0 auto 10px;
+  /* a cup with steam, drawn as squares */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1H3zM4 1h1v1H4zM6 0h1v1H6zM5 2h1v1H5z' fill='%23b8925a'/%3E%3Cpath d='M1 4h7v4H1zM2 8h5v1H2zM8 4h2v1H8zM9 5h1v1H9zM8 6h2v1H8z' fill='%238c2c2f'/%3E%3Cpath d='M1 4h7v1H1z' fill='%236e1f22'/%3E%3Cpath d='M2 5h1v2H2z' fill='%23c8686a'/%3E%3Cpath d='M0 9h9v1H0z' fill='%23b8925a'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 1080px) {
+  html[data-skin] .pixelArt {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  html[data-skin] .content > .heading h1 {
+    font-size: 28px;
+  }
+  html[data-skin] .brand i {
+    left: 70px;
+  }
+  html[data-skin] .drawer {
+    margin: 0;
+    height: 100%;
+  }
+}
+@media (forced-colors: active) {
+  html[data-skin] .pixelWall {
+    background-image: none;
+  }
+}

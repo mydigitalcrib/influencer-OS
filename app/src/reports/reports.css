@@ -1,0 +1,225 @@
+/* Trend Report Center, Performance Reports, Knowledge Base, Documents & Links and email templates.
+   Builds on library.css, crm.css, daily.css and imports.css. */
+.pageTabs {
+  margin-bottom: 16px;
+}
+.clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sourceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+}
+
+/* A list to tick: research used by a report, and what every issue needs. */
+.tickList {
+  display: grid;
+  gap: 2px;
+  max-height: 300px;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.tickList.plainTicks {
+  max-height: none;
+}
+.window .tickList .checkRow {
+  align-items: flex-start;
+  margin: 0;
+  padding: 6px 2px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.tickList b {
+  display: block;
+  font-weight: 550;
+}
+.tickList small {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+/* Cards with text: knowledge entries and email templates. */
+.noteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.noteCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px;
+}
+.noteCard.official {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.noteTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.noteTop span,
+.noteFacts {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.noteCard .noteMain {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+}
+.noteCard h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.noteCard .noteMain:hover h2 {
+  color: var(--accent);
+}
+.noteCard p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.noteCard .noteMain small {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.noteFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.noteFoot small {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.windowBody .noteFoot {
+  margin-bottom: 14px;
+}
+.tagButton {
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11.5px;
+}
+.savedText {
+  max-height: 340px;
+}
+
+/* An email's subject, copied on its own. */
+.mailSubject {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.mailSubject span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mailSubject small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.mailSubject button {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+/* ---- Performance Reports ---- */
+.panel.requests.perfTools {
+  padding-bottom: 20px;
+}
+.boxLabel {
+  display: block;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.panel.requests.perfReport {
+  padding-bottom: 22px;
+}
+.perfReport h3 {
+  margin: 22px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.perfHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.perfHead .deskActions {
+  margin: 0;
+}
+.perfNumbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin: 12px 0 0;
+}
+.perfNumbers dt {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.perfNumbers dd {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.perfNumbers small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@media (max-width: 700px) {
+  .pageTabs .segmented {
+    width: 100%;
+  }
+  .mailSubject {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

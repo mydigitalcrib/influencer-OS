@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'" />
+    <title>Simulated link | Orvane Talent</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1d0e0c; color: #f7e6cf; font: 16px/1.6 system-ui, sans-serif; }
+      main { max-width: 440px; margin: 24px; padding: 32px; border: 1px solid #6b3f28; border-radius: 16px; background: #2b1712; }
+      small { letter-spacing: 0.08em; color: #e7a552; }
+      h1 { margin: 8px 0 12px; font-size: 24px; line-height: 1.25; }
+      p { margin: 0 0 12px; }
+      p:last-child { margin: 0; color: #cfae8c; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>SIMULATED LINK</small>
+      <h1 id="what">Another site would open here</h1>
+      <p id="site"></p>
+      <p>This is a demonstration with made-up data. Nothing was opened, sent or saved outside it. You can close this tab.</p>
+    </main>
+    <script>
+      const to = new URLSearchParams(location.search).get('to') || '';
+      const kinds = [
+        [/^mail\.google\.com$|^mailto$/, 'Gmail would open here'],
+        [/^calendar\.google\.com$/, 'Google Calendar would open here'],
+        [/(instagram|tiktok|youtube|linkedin)\.com$/, 'A social profile would open here'],
+        [/^os\.orvane\.example$/, 'The company’s own system would open here'],
+        [/^decks\.orvane\.example$/, 'A document would open here'],
+        [/(chatgpt|openai|claude|anthropic)\./, 'An AI tool would open here'],
+      ];
+      const kind = kinds.find(([site]) => site.test(to));
+      if (kind) document.getElementById('what').textContent = kind[1];
+      if (/^[a-z0-9.-]+$/i.test(to)) document.getElementById('site').textContent = 'Site: ' + to;
+    </script>
+  </body>
+</html>

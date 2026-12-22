@@ -1,0 +1,543 @@
+/* My Day, Tasks, Inbox, Approvals and Waiting For. Builds on talent.css and crm.css. */
+.dayTop {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.briefing,
+.startHere,
+.dayGroup {
+  min-width: 0;
+  padding: 18px 22px;
+}
+.dayHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 30px;
+}
+.dayHead h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.dayHead h2 span {
+  margin-left: 4px;
+  color: var(--text-muted);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+.dayHead button {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+.briefing ul {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.startHere ol {
+  display: grid;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.startHere li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+.startHere li:first-child {
+  border-top: 0;
+}
+.startHere li::before {
+  content: counter(step);
+  margin-top: 11px;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+html .startHere li > :is(button, a):not(.planSide),
+html :is(button, a).dayMain {
+  flex: 1;
+  display: grid;
+  justify-content: start;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* The creator's profile, or a deal's conversation in Gmail, at the end of a line */
+html .planSide {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+html .planSide:hover {
+  color: var(--accent-text);
+}
+html .recordList :is(button, a).dayMain {
+  padding: 0;
+}
+:is(.startHere li button, .startHere li a, .dayMain) b {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+:is(.startHere li button, .startHere li a, .dayMain):hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.startHere, .dayList) small {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.dayList small.late {
+  color: #b3382b;
+}
+html[data-mode='dark'] .dayList small.late {
+  color: #ff9d8f;
+}
+.dayTargets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 22px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+html .dayTargets button {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-content: stretch;
+  gap: 7px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+.dayTargets button > span:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dayTargets .progress {
+  width: 100%;
+  margin: 0;
+}
+
+/* ---- lists ---- */
+.dayGroup {
+  margin-bottom: 18px;
+}
+.dayGroup > .help {
+  margin: 6px 0 0;
+}
+.dayGroup .moreRows {
+  margin: 10px 0 0;
+}
+.dayList {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dayRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+.dayRow:first-child {
+  border-top: 0;
+}
+.dayRow.isDone b {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+html button.dayTick,
+.dayDot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+html button.dayTick:hover,
+html button.dayTick.on {
+  color: var(--accent-text);
+}
+.dayDot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+.dayFlag {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  color: #b3382b;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+html[data-mode='dark'] .dayFlag {
+  color: #ff9d8f;
+}
+.dayChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+html .dayChips button {
+  min-height: 0;
+  padding: 7px 13px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 99px;
+  font-size: 12px;
+}
+html .dayChips button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.dayChips button span {
+  margin-left: 6px;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+.quickAdd {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+}
+.quickAdd input:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.quickAdd input[type='date'],
+.quickAdd select {
+  width: auto;
+}
+.dayTabs {
+  display: flex;
+  margin-bottom: 18px;
+}
+.dayNote {
+  margin: 0 0 16px;
+}
+.noteRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.noteRow .help {
+  flex: 1 1 320px;
+  margin: 0;
+}
+.noteRow button {
+  font-size: 12px;
+}
+.threadTags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- windows ---- */
+.recordDesk {
+  margin-top: 22px;
+  padding: 4px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.recordDesk h3 {
+  margin: 12px 0 6px;
+}
+.deskActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.deskActions button {
+  font-size: 12px;
+}
+.stepRows {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.stepRows > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.stepRows input:not([type='checkbox']) {
+  flex: 1;
+  min-width: 0;
+}
+.stepRows > button {
+  font-size: 12px;
+}
+.crmWindow form > .checkRow {
+  margin-top: 14px;
+}
+
+@media (max-width: 1000px) {
+  .dayTop {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .briefing,
+  .startHere,
+  .dayGroup {
+    padding: 16px;
+  }
+  .quickAdd {
+    flex-wrap: wrap;
+  }
+  .quickAdd input:first-child {
+    flex-basis: 100%;
+  }
+  .quickAdd input[type='date'],
+  .quickAdd select {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+  .quickAdd button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .wrapList li {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .wrapList li > div {
+    flex-basis: 100%;
+  }
+  .dayChips {
+    flex-wrap: nowrap;
+    margin-right: -16px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dayChips button {
+    flex: none;
+  }
+  html button.dayTick {
+    height: 44px;
+  }
+}
+
+/* a line that has no day yet says so, instead of only showing three dots */
+html button.setDate {
+  flex: none;
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---- one card at a time ---- */
+html .plateDeck {
+  max-width: 560px;
+}
+.plateDeck .progress {
+  display: block;
+  margin-bottom: 18px;
+}
+.plateDeck .progress i {
+  transition: width 0.3s ease;
+}
+.deck {
+  position: relative;
+  margin-bottom: 18px;
+}
+.deck.hasMore::after {
+  content: '';
+  position: absolute;
+  inset: 8px 8px -7px;
+  z-index: 0;
+  border: 1px solid var(--line);
+  opacity: 0.7;
+}
+.deckCard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 108px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  animation: deckIn 0.26s ease-out;
+}
+html .deckCard .dayMain b {
+  font-size: 17px;
+  line-height: 1.35;
+}
+.deckDays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.deckDays kbd {
+  margin-left: 4px;
+  opacity: 0.65;
+  font: inherit;
+  font-size: 11px;
+}
+.deckEnd {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 0 10px;
+  text-align: center;
+}
+.deckEnd svg {
+  color: var(--accent-text);
+}
+@keyframes deckIn {
+  from {
+    opacity: 0;
+    transform: translateX(34px) rotate(1.5deg);
+  }
+}
+
+/* ---- the week, to drop things on ---- */
+.weekStrip {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px;
+}
+html .weekStrip button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 70px;
+  padding: 8px 2px;
+  transition: transform 0.15s ease;
+}
+.weekStrip b {
+  font-size: 18px;
+}
+.weekStrip :is(small, span) {
+  font-size: 11px;
+}
+html .weekStrip button.active {
+  border-color: var(--accent-text);
+  box-shadow: inset 0 0 0 2px var(--accent-text);
+}
+html .weekStrip.isOpen button {
+  border-style: dashed;
+}
+html .weekStrip button.over {
+  outline: 2px solid var(--accent-text);
+  transform: translateY(-3px);
+}
+.dayRow[draggable='true'] {
+  cursor: grab;
+}
+.dayRow[draggable='true']:active {
+  cursor: grabbing;
+}
+
+/* ---- sparks ---- */
+.burst {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+}
+.burst i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-text);
+  animation: spark 0.65s ease-out forwards;
+}
+.burst i:nth-child(3n) {
+  background: #ffcf6b;
+}
+@keyframes spark {
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.4);
+  }
+}
+@media (max-width: 640px) {
+  .weekStrip {
+    position: static;
+    gap: 4px;
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deckCard,
+  .burst i {
+    animation: none;
+  }
+  html .weekStrip button,
+  .plateDeck .progress i {
+    transition: none;
+  }
+}

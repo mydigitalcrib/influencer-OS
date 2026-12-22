@@ -1,0 +1,389 @@
+/* ==== Cozy library ====
+ * Pixel art in warm lamplight: a library at night (dark) and a desk by the window (light). The pictures were drawn for this app.
+ * What it shares with the Pixel café is in pixel.css. */
+
+html[data-skin='cozy'] {
+  --glass-blur: none;
+  --glass-edge: 0 0 #0000;
+  --wood: #5a2612;
+  --wood-hi: #b4602a;
+  --brass: #d98a3a;
+  --brass-hi: #ffc25a;
+  --cream: #fff3dc;
+  --wine: var(--pixel-button, #a63c19);
+  --drop: rgb(30 8 2 / 0.42);
+  --primary-bg: var(--wine);
+  --primary-ink: var(--cream);
+  --primary-hover: color-mix(in srgb, var(--wine) 80%, #ffb04a);
+  --nav-on: var(--brass-hi);
+  --nav-on-ink: #3a170d;
+  /* Drawn for this app, two screen pixels to one of the drawing: arrow, hand, text, and a cat's paw for what can be dragged. */
+  --cur: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAcCAMAAABbGh8VAAAAP1BMVEUAAAA6Fw3/89z/wloAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADzFJixAAAAEHRSTlMA////AAAAAAAAAAAAAAAAAByypgAAAEZJREFUeNqN0VEKACAIA1C1+985lJIyne1LHgwUiZliUnowJZGABQUs6UJAB0JybGgMw5YMAbGnonB6SjoqrhUK2nVEX/+crnMB0c3qkgEAAAAASUVORK5CYII=") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAA4CAMAAACiyqpKAAAAP1BMVEUAAAA6Fw3/89z/wloAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADzFJixAAAAEHRSTlMA////AAAAAAAAAAAAAAAAAByypgAAAFBJREFUeNrN1bEKACAIAFGt///nXBIq0/G8Ud4iEolaUgWgEgJoWCmEUApB9IUwCmED9MAmaFoOGyGHMNIgCqWPFEB7uOFxXAjdS9Co4f+3AAIeB0EW/9c9AAAAAElFTkSuQmCC") 2x) 1 1, auto;
+  --cur-hand: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAgCAMAAAA7dZg3AAAAP1BMVEUAAAD/89w6Fw2mPBn/wloAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACmaaVWAAAAEHRSTlMA/////wAAAAAAAAAAAAAANgXDwwAAAFBJREFUeNrN0UEOABAMRNGq3v/MCEEZ1ELibxp5FhVEJY4RbknMLgbxMwJPMBC4ACkPTWWlLbVjzk5jInsiiK9oxgoXJGKjhL5LfecD0h0oAMXEA4mg+yJpAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABACAMAAABiFaQOAAAAP1BMVEUAAAD/89w6Fw2mPBn/wloAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACmaaVWAAAAEHRSTlMA/////wAAAAAAAAAAAAAANgXDwwAAAGJJREFUeNrt1UEKwCAMRNFoc/8zVyGCTaumCzED+TvR5yaCRKos0Z8co3o4SWYYKNAGZHq8YMh0gUPUL2boMXQA9LXZh4xWcQkB6aEG8oss8AXAEUtoqMFr0PBzC3QEzQJBN+bWDiF1X9xAAAAAAElFTkSuQmCC") 2x) 9 1, pointer;
+  --cur-text: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAYCAMAAAD9GTxlAAAAP1BMVEU6Fw0AAAD/89z/wloAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFY1zvAAAAEHRSTlP/AP//AAAAAAAAAAAAAAAAET5i+wAAAC1JREFUeNpjYCAAmIAARmJyIUJoGqAMRiCAcMEsMrjMzORzybMXv4+ICQ0cAACkiADpx4EmnQAAAABJRU5ErkJggg==") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAwCAMAAAA1verrAAAAP1BMVEU6Fw0AAAD/89z/wloAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFY1zvAAAAEHRSTlP/AP//AAAAAAAAAAAAAAAAET5i+wAAADNJREFUeNpjYBggwAQF6GxaSiIrwuswKkkyQgGyJFxsmEoyA8FIkBzO8TkQeWWgywQ6AQDg9wOhcOcvIQAAAABJRU5ErkJggg==") 2x) 7 12, text;
+  --cur-grab: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAaCAMAAACTisy7AAAAP1BMVEXwlj46Fw0AAAB6Nh7/89wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWy51IAAAAEHRSTlP//wD//wAAAAAAAAAAAAAABPwSRQAAAFxJREFUeNq10kEOgDAIRFGw3v/MQqYIxATHhX8hqa+bNpVjp1adnhCoKpYDJoeq+TOnb5gxlh33l8boC6JltS0jxgWAku9zvuIqsQjuiKvnsPc/Op+lxxsasUfgBXvGA2lGVVg/AAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA0CAMAAADomgtXAAAAP1BMVEXwlj46Fw0AAAB6Nh7/89wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWy51IAAAAEHRSTlP//wD//wAAAAAAAAAAAAAABPwSRQAAAGhJREFUeNrt1kEOgCAMRNEC3v/MhKRNxkrHrUP8K4g8FyQ1Wk81r9pHJgrXAfMC4F4ZNohBvCglmB8yeFsfAHOnQGx45UuEYB5gRDv8mA5BOIrUIWIG8aOsDFk//D4MfBW9/nUIQZYonF1uDaGv5xKbAAAAAElFTkSuQmCC") 2x) 14 13, grab;
+  --cur-grabbing: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAUCAMAAACpgK3LAAAAP1BMVEXwlj46Fw0AAAB6Nh7/89wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWy51IAAAAEHRSTlP//wD//wAAAAAAAAAAAAAABPwSRQAAAEFJREFUeNpjYAICRiwAJM5AQJKRkQEIICSCBZKmtSQ6IEWSGQpIlWRGAsRKYnMSStjSRBIkzYIEIFLESmJGNQFJAGNiAoEE8stAAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAAoCAMAAACcjsm3AAAAP1BMVEXwlj46Fw0AAAB6Nh7/89wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWy51IAAAAEHRSTlP//wD//wAAAAAAAAAAAAAABPwSRQAAAExJREFUeNpjYIICRiIBTD3DENMIEmCAAmQ2NjGY5lGNg1sjITBcNDKjgeGmkRkHGOoaiU0EOEu5UY2DRiNMMwsOgKxpqGskplIdYhoBcxMKASeoNh8AAAAASUVORK5CYII=") 2x) 14 10, grabbing;
+  cursor: var(--cur);
+  scrollbar-color: var(--brass) var(--wood);
+}
+html[data-skin='cozy'][data-mode='dark'] {
+  --ink: #ffeed2;
+  --text-2: #f7ddb8;
+  --text-muted: #dcb78c;
+  --text-subtle: #cda57a;
+  --line: #4d2b1c;
+  --line-strong: #a4602c;
+  --surface: #24120e;
+  --raised: #341b14;
+  --raised-hover: #4a281a;
+  --glass-side: #2a130d;
+  --glass-solid: #24120e;
+  --highlight: #4a281a;
+  --ring: #5a2612;
+  --edge: #d98a3a;
+}
+html[data-skin='cozy'][data-mode='light'] {
+  --ink: #3a170d;
+  --text-2: #4c2213;
+  --text-muted: #6b3a22;
+  --text-subtle: #7a452a;
+  --line: #ecc48c;
+  --line-strong: #c57a3a;
+  --surface: #fdebc8;
+  --raised: #fff7e4;
+  --raised-hover: #ffffff;
+  --glass-side: #7c3618;
+  --glass-solid: #fdebc8;
+  --highlight: #ffdf9e;
+  --ring: #fdebc8;
+  --edge: #fdebc8;
+}
+html[data-skin='cozy'] :is([draggable='true'], .grip) {
+  cursor: var(--cur-grab);
+}
+html[data-skin='cozy'] :is([draggable='true'], .grip):active {
+  cursor: var(--cur-grabbing);
+}
+/* ---- The room ---- */
+html[data-skin='cozy'] .pixelWall {
+  image-rendering: pixelated;
+}
+html[data-skin='cozy'][data-mode='dark'] .pixelWall {
+  /* the library, with the lights low, so words on it stay easy to read */
+  background:
+    linear-gradient(rgb(20 8 6 / 0.8), rgb(20 8 6 / 0.62) 260px),
+    #1d0e0c url('./cozy/aisle.png') center bottom / cover no-repeat;
+}
+html[data-skin='cozy'][data-mode='light'] .pixelWall {
+  background: #f2b168 url('./cozy/wall.png') 0 0 / 192px;
+}
+html[data-skin='cozy'] .pixelWall::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 32px;
+  background: url('./cozy/lights.png') 0 -4px / 320px 32px repeat-x;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 6px rgb(255 176 66 / 0.75));
+}
+html[data-skin='cozy'][data-moving] .pixelWall::before {
+  background-image: url('./cozy/lights.webp');
+}
+html[data-skin='cozy'][data-mode='light'] .pixelWall::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 48px;
+  background: url('./cozy/table.png') 0 0 / 288px 48px repeat-x;
+  image-rendering: pixelated;
+}
+/* Lamplight that follows the pointer (CozyGlow in Cozy.jsx) */
+html[data-skin='cozy'] .cozyGlow {
+  --ring-mask: radial-gradient(circle 260px at var(--x, 50%) var(--y, 50%), #000 25%, rgb(0 0 0 / 0.6) 25% 50%, rgb(0 0 0 / 0.3) 50% 75%, rgb(0 0 0 / 0.12) 75% 100%, transparent 100%);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: url('./cozy/aisle-glow.png') center bottom / cover no-repeat;
+  image-rendering: pixelated;
+  -webkit-mask-image: var(--ring-mask);
+  mask-image: var(--ring-mask);
+  transition: opacity 0.4s;
+}
+html[data-skin='cozy'][data-mode='light'] .cozyGlow {
+  background: #ffe9b8;
+}
+html[data-skin='cozy'] .cozyGlow.lit {
+  opacity: 0.4;
+}
+
+/* ---- The desk on the Overview: drawn by Cozy.jsx, three screen pixels for each one of the drawing ---- */
+html[data-skin='cozy'] .pixelScene {
+  --px: 3px;
+  --shift: 0px;
+  position: relative;
+  box-sizing: content-box;
+  height: calc(72 * var(--px));
+  margin: 0 4px 26px;
+  overflow: hidden;
+  background: #7a3a1c;
+  border: 4px solid var(--wood-hi);
+  box-shadow:
+    0 -4px 0 var(--wood),
+    0 4px 0 var(--wood),
+    -4px 0 0 var(--wood),
+    4px 0 0 var(--wood),
+    8px 12px 0 var(--drop);
+}
+html[data-skin='cozy'] .cozyStage {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 320 * var(--px) + var(--shift));
+  width: calc(640 * var(--px));
+  height: 100%;
+}
+html[data-skin='cozy'] :is(.cozyStage, .cozyShelf) canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+html[data-skin='cozy'] .cozyStage button {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+html[data-skin='cozy'] .cozyStage button:hover,
+html[data-skin='cozy'] .cozyShelf:hover {
+  background: none;
+}
+html[data-skin='cozy'] .cozyStage button:focus-visible {
+  outline: 2px solid #fff3dc;
+  outline-offset: -2px;
+}
+
+/* ---- The shelf beside each title: every drawn pixel is 2 on screen ---- */
+html[data-skin='cozy'] .cozyShelf {
+  width: 168px;
+  height: 128px;
+  margin: -34px 8px -14px auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(5px 6px 0 var(--drop));
+}
+
+/* ---- Light mode: the menu is the wood of the desk, so its words are light ---- */
+html[data-skin='cozy'][data-mode='light'] aside {
+  --ring: #5a2612;
+  --ink: #fff0d4;
+  --text-muted: #ffdfb4;
+  --text-subtle: #f5cb98;
+  --accent-text: #ffd48a;
+  --line: #a4552a;
+  --line-strong: #d98a3a;
+  --raised: #8f4520;
+  --raised-hover: #a4552a;
+  --highlight: #8f4520;
+}
+html[data-skin='cozy'][data-mode='light'] aside :focus-visible {
+  outline-color: #ffc25a;
+}
+
+/* ---- Locked: the library is closed, the lamps are on ---- */
+html[data-skin='cozy'] .lockScreen {
+  background: #1d0e0c url('./cozy/aisle-lit.png') center bottom / cover no-repeat;
+  image-rendering: pixelated;
+}
+html[data-skin='cozy'][data-moving] .lockScreen {
+  background-image: url('./cozy/aisle-lit.webp');
+}
+
+/* ---- Small comforts ---- */
+/* The buttons at the top hang below the string lights, not over them. */
+@media (min-width: 801px) {
+  html[data-skin='cozy'] main > header {
+    height: 88px;
+    padding-top: 22px;
+  }
+}
+html[data-skin='cozy'] :is(.stats > button, .deckCard, .priceCard):hover {
+  border-color: var(--brass-hi);
+  box-shadow:
+    0 -4px 0 var(--ring),
+    0 4px 0 var(--ring),
+    -4px 0 0 var(--ring),
+    4px 0 0 var(--ring),
+    0 0 26px 6px rgb(255 168 62 / 0.38);
+}
+html[data-skin='cozy'] .empty::before {
+  width: 56px;
+  height: 72px;
+  margin-bottom: 14px;
+  background: url('./cozy/empty.png') center / contain no-repeat;
+  image-rendering: pixelated;
+}
+html[data-skin='cozy'][data-moving] .empty::before {
+  background-image: url('./cozy/empty.webp');
+}
+/* Words at the foot of the page stand on a small plaque, not straight on the books. */
+html[data-skin='cozy'] .content > .foot > * {
+  padding: 5px 10px;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='cozy'] input[type='checkbox']:checked {
+    animation: cozyTick 0.32s steps(4);
+  }
+}
+@keyframes cozyTick {
+  50% {
+    box-shadow: 0 0 0 4px rgb(255 194 90 / 0.55);
+  }
+}
+
+/* ---- The desk says what each thing does ---- */
+html[data-skin='cozy'] .cozyStage button:is(:hover, :focus-visible) {
+  --c: #fff3dc;
+  outline: none;
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / 12px 3px, linear-gradient(var(--c) 0 0) 0 0 / 3px 12px,
+    linear-gradient(var(--c) 0 0) 100% 0 / 12px 3px, linear-gradient(var(--c) 0 0) 100% 0 / 3px 12px,
+    linear-gradient(var(--c) 0 0) 0 100% / 12px 3px, linear-gradient(var(--c) 0 0) 0 100% / 3px 12px,
+    linear-gradient(var(--c) 0 0) 100% 100% / 12px 3px, linear-gradient(var(--c) 0 0) 100% 100% / 3px 12px;
+  background-repeat: no-repeat;
+}
+html[data-skin='cozy'] .deskTip {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  color: #ffeed2;
+  font-size: 12px;
+  background: rgb(36 18 14 / 0.86);
+  border: 2px solid #a4602c;
+  pointer-events: none;
+  opacity: 0.75;
+}
+html[data-skin='cozy'] .deskTip.on {
+  color: #3a170d;
+  background: #fff3d8;
+  border-color: #d98a3a;
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  html[data-skin='cozy'] .deskTip {
+    display: none;
+  }
+}
+
+/* ---- Someone sits on each card ---- */
+html[data-skin='cozy'] .stats {
+  margin-top: 66px;
+  row-gap: 64px; /* room for what sits on the second row, on narrow screens */
+}
+html[data-skin='cozy'] .stats > button {
+  --s: 2px;
+  overflow: visible;
+}
+html[data-skin='cozy'] .stats > button::before {
+  content: '';
+  position: absolute;
+  right: 16px;
+  bottom: calc(100% + 4px);
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+  background: url('./cozy/things.png') calc(var(--x) * var(--s) * -1) calc(var(--y) * var(--s) * -1) / calc(300 * var(--s)) calc(279 * var(--s)) no-repeat;
+  image-rendering: pixelated;
+  transform-origin: bottom;
+}
+html[data-skin='cozy'] .stats > button:nth-child(1) { --x: 209; --y: 215; --w: 28; --h: 24; }
+html[data-skin='cozy'] .stats > button:nth-child(2) { --x: 68; --y: 215; --w: 46; --h: 24; }
+html[data-skin='cozy'] .stats > button:nth-child(2):is(:hover, :focus-visible) { --x: 162; }
+html[data-skin='cozy'] .stats > button:nth-child(3) { --x: 94; --y: 242; --w: 48; --h: 23; }
+html[data-skin='cozy'] .stats > button:nth-child(4) { --x: 237; --y: 178; --w: 36; --h: 27; }
+html[data-skin] .stats .peek {
+  background: var(--raised);
+  border-top: 2px solid var(--line-strong);
+}
+/* the peek slides inside the card, though what sits on top sticks out of it */
+html[data-skin='cozy'] .stats .peek {
+  transform: none;
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0.22s steps(6), visibility 0.22s;
+}
+html[data-skin='cozy'] .stats > button:is(:hover, :focus-visible) .peek {
+  clip-path: inset(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='cozy'][data-moving] .stats > button:hover::before {
+    animation: cozyHop 0.5s steps(6);
+  }
+}
+@keyframes cozyHop {
+  30% { transform: translateY(-12px) scaleY(1.06); }
+  70% { transform: scaleY(0.9); }
+}
+
+/* ---- Books and notebook, in pixels ---- */
+/* The cat sleeps where the books end */
+html[data-skin='cozy'] .shelfBooks::after {
+  content: '';
+  grid-column: span 8;
+  align-self: start;
+  width: 92px;
+  height: 48px;
+  margin: 14px 0 10px 12px;
+  background: url('./cozy/things.png') -136px -430px / 600px 558px no-repeat;
+  image-rendering: pixelated;
+}
+html[data-skin] .creatorShelf {
+  --book-0: #b5432a;
+  --book-1: #3f7d86;
+  --book-2: #d99a35;
+  --book-3: #7c8a45;
+  --book-4: #94506a;
+  --book-5: #9a7350;
+  --board: #8a4420;
+}
+html[data-skin] .shelfBooks {
+  background: repeating-linear-gradient(transparent 0 62px, #b4602a 62px 64px, var(--board) 64px 68px, rgb(0 0 0 / 0.28) 68px 70px, transparent 70px 72px);
+}
+html[data-skin] .book > span,
+html[data-skin] .shelfLegend i {
+  border-radius: 0;
+}
+html[data-skin] .book > span {
+  transition-timing-function: steps(3);
+}
+html[data-skin] .notebookPages {
+  border: 2px solid #8a4420;
+  box-shadow: 0 4px 0 #f3dfb6, 0 6px 0 #8a4420, 0 10px 0 #f3dfb6, 0 12px 0 #8a4420;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin='cozy'][data-moving] .lockScreen {
+    background-image: url('./cozy/aisle-lit.png');
+  }
+  html[data-skin='cozy'][data-moving] .empty::before {
+    background-image: url('./cozy/empty.png');
+  }
+  html[data-skin='cozy'][data-moving] .pixelWall::before {
+    background-image: url('./cozy/lights.png');
+  }
+}
+@media (max-width: 800px) {
+  /* Looking at the notebook, the mug and the lamp, two screen pixels for each one of the drawing */
+  html[data-skin='cozy'] .pixelScene {
+    --px: 2px;
+    --shift: -50px;
+    margin-bottom: 20px;
+  }
+}

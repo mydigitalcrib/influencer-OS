@@ -1,0 +1,185 @@
+/* ==== Pixel café ====
+ * A small café as a look: green striped wallpaper, wood, brass, burgundy, paper and chalkboard.
+ * The pictures were drawn by her for that site. One pixel of the art is always 3, 4 or 5 pixels on screen.
+ * What it shares with the Cozy library is in pixel.css. */
+
+html[data-skin='cafe'] {
+  --glass-blur: none;
+  --glass-edge: 0 0 #0000;
+  --wood: #4a2e1c;
+  --wood-hi: #7a5230;
+  --brass: #b8925a;
+  --brass-hi: #d9b77c;
+  --cream: #f4ecdc;
+  --wine: var(--pixel-button, #8c2c2f);
+  --drop: rgb(12 6 2 / 0.38);
+  --primary-bg: var(--wine);
+  --primary-ink: var(--cream);
+  --primary-hover: color-mix(in srgb, var(--wine) 82%, #ffb4a0);
+  --cur: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAcCAYAAABsxO8nAAABIUlEQVR4AaySMQrCQBBF12BnoYVYaGlnYSMIHsN72OkxtPMeHkMQbCzsLLUQCy3sBOWBfwm7hHFNAo9JdmdefsJmg277Da7klZWc9+NeRCrwO4k3XpQ4F7V70e6wdUAqiDqNBS8y+sztSEQqIBWYhm9DJPquJ5dCEamAVGCZC0XWYLhvikgFpIJQoGdTpEar/iwiFZAKQvHPonAwfE4WkQpIBRImizQYVlN0Pu0djIcTl0eidqM+B1OkAatGIr2VFNDrjxxIdH3cF3m0Hom0kVq9SEn0tul05kDCzWbtoNNsLeH2fK3yeJEG/q3Z8XKrgZJIxBooKf8JSAWcIVB/dYlkzH8v91onFSgZ/w30BZwhqD6REhRVUoGSqI/0UFmiDwAAAP//YkJKcQAAAAZJREFUAwBirbaRw3owOQAAAABJRU5ErkJggg==") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAA4CAYAAACVFFp4AAABjklEQVR4AeyWsUoDQRiE12BnoUWw0NLOwkYQfIy8h50+hna+Rx5DEGws7Cy1kBRa2AUSphtmYYdlc3d7lw0M/H/+ze7sl+G42eXZfMMKA39mA58fHd8MRUjki4gQ5wm1rO+8jQx1fqI5oBkygEJE6PX9JbCQI5bbsHQeGSrdsPT3zZAjaAlxnlBznlC7A3Ln1lDuhqXrmyFHMJsQcsRCjljuQDfPNuQ2LJ03Q45gMSHOE2rOE2pnQOfFhnTD0r4ZcgR3Tgg5YiFHrN4NuQPdfOeE3IFuPkpD7lLJOecJNecJtf54/wgpAddPj9DX51tg3VzdhpSU0Pzo8J41PUJ649J+fIQ0D5wX1OcX14GlhH7+fh9S0vXjI6Q36Lqvn5BmRv//xeIusJTYcvkcWKfHJ4+s1f/6KaX6CemN++7rI/TxvTpgaWaUEK9FrZnjZxJqzhNqvAOxdP/6CKnDofv6CaWeEZgpQeSIpZniZxZqzSi/C6Gun5AS6LufPiHOE2rNjBJHLlnTJ6QEcvvqCG0BAAD//4XMHtAAAAAGSURBVAMABONtMGQut4YAAAAASUVORK5CYII=") 2x) 0 0, auto;
+  --cur-hand: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAgCAYAAAAMq2gFAAABHklEQVR4AeyUMQrCMBiFf8XNQQdx8AgOjoKbVyiIp3DTyTPoKDh5EndBcHFwc6yDFFHBSUF50FdKIKSNknRQ+Pjb/Enee21jWQy/dqvxTmOYrm0bhbQrcza0Qkyx3W8kDcdz6ohWKO9GpvnWQo1qZQxMAuxbC3GDrPUvlDypZq0+A1m/wuI/uvTZwjWTsSbR4wv3ieiENTaSuyAdUPdxl4jKcJFGF4Vz1D7Hw+NOAPv49wDuElFZrXSojtveu0t0OEUl0O30BNg6Nq1zl4hOkAogFeD4r6r7RN86x9kBQTAScL5dJ4D7+kuE9wTwngAd2dbo8ZoDf4lU58v+QLKwGE4FqOt5X5xEq0soWVg/7wKYQK3+E+HLAzgLNnhL9AEAAP//jpk0RQAAAAZJREFUAwAIrt2hNXcbxwAAAABJRU5ErkJggg==") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABACAYAAABVy1Q8AAAB1klEQVR4AexYvUoDQRBeDzsLLYKFj2BhKdj5CgHxKey08hm0FKx8EntBsLGws4yFBFHBSsGwEI6PueTm5uZ2dhMm8JFZdufnm2+W3KUKys/+3ui/DcrwYnc1IXHGxA5OKHGD1eHFCtH78vj8ENpAz6srZgKICTHxsm87oewSMAWYKzTa2jxHMPWJt80JiSsUOjghYcPMj7tC5i0XJnSFhA0zP26u0O72zhVi6Gc9c0KpJXNCQ3Y4RSxzhdreneIevVN0zTXBnBBXkHbfCWk7mNq/oRCdWbpOXRCNH+8VgqunQYgGXLW1EypdsYrOJM7rIltKiMbg/On5yetTQFB//H8i2j5ytEOlrV0hOuOuUOIO+MglbrA6fPXyNt1AHB4cBYQ6g3EAHznjhovTdVZIHDmTQ4MQ3qdo432KdqY6O6dtEOrsWehBJ1SoMHVZxSmE7z7RHo/PAuL96/MCUTOZG8URmtfV+8sJ9W6dkSOrUPwtQsTfIoRRnUvTTH/+rhEsoaWRCt1wQoUKU5elVuj2+CQMiZvTy4CoK+1oqAl1zGN2zAmZtbpnIrVCdx+TMCTuf78DQspLTUiaMPX51SAk6IITwue6aOO7iYXNieUKcR3Kvb92Cs0AAAD//0xNWZEAAAAGSURBVAMAfj+7UH7vOOsAAAAASUVORK5CYII=") 2x) 9 1, pointer;
+  --cur-text: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAWCAYAAADwza0nAAAAiUlEQVR4AexTwQmAMBCrfft0BSdwCHdyAHdyCCdwBZ/+lTxyhEK1XB9+WggNoUmOwsXrPG4PYnAeMy7THBTMUw2cuhkplN5mXPctKJAOqAbOYDNSKL1jP4ydImfUN+D+xlzDl94aX37oh89JdzE3XfquflRsggKbAKgGzonqG5GuYLJq4NTdjQ8AAAD//y9ZQl8AAAAGSURBVAMAaIWKWXzV9HgAAAAASUVORK5CYII=") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAsCAYAAAB2d9g5AAAAyklEQVR4AeyXsQ3DQAhFL65TZoVMkCGyUwbIThkiE3gFl+5t0aHPCWSBuOKwhGTg3x08KpZ9W49MW1ryN+GDn9e7aYYT0LSUQ/2ESBFBtC+Qfv+/phnNhZumpRwWLB5EQbQ/wYP3x/Om2VWk2l2UmwDpVWRefSH1EhTnC6lA4g0UUi9Bcb6QCiTeQCH1EhTn85Fau6Eo0QhY9+V3aBQcnh7fIdsbunsi7QvcLD0iGt8hVhTtj++Qz6f3jx33NDyG+vEdYkXRfnqHJwAAAP//dJG+jgAAAAZJREFUAwB+EhTAl+reOgAAAABJRU5ErkJggg==") 2x) 7 11, text;
+  cursor: var(--cur);
+  scrollbar-color: var(--brass) var(--wood);
+}
+html[data-skin='cafe'][data-mode='dark'] {
+  --ink: #f4ecdc;
+  --text-2: #e8dcc4;
+  --text-muted: #cdbd9c;
+  --text-subtle: #bda985;
+  --line: #3a4a38;
+  --line-strong: #8a6a3a;
+  --surface: #151e17;
+  --raised: #202c22;
+  --raised-hover: #2f3f30;
+  --glass-side: #2e1c11;
+  --glass-solid: #151e17;
+  --highlight: #3b2a18;
+  --ring: var(--wood);
+  --edge: var(--brass);
+  --nav-on: var(--brass-hi);
+  --nav-on-ink: #2e1e14;
+}
+html[data-skin='cafe'][data-mode='light'] {
+  --ink: #2e1e14;
+  --text-2: #3d2a1d;
+  --text-muted: #54402f;
+  --text-subtle: #5f4a38;
+  --line: #cdb48a;
+  --line-strong: #9a7443;
+  --surface: #ead9b8;
+  --raised: #f4e8cf;
+  --raised-hover: #fff6e2;
+  --glass-side: #cdb084;
+  --glass-solid: #ead9b8;
+  --highlight: #fff6e2;
+  --ring: #ead9b8;
+  --edge: #ead9b8;
+  --nav-on: var(--wine);
+  --nav-on-ink: var(--cream);
+}
+
+/* ---- The room ---- */
+html[data-skin='cafe'] .pixelWall {
+  background-image: repeating-linear-gradient(90deg, transparent 0 28px, #25341f 28px 32px);
+}
+html[data-skin='cafe'] .pixelWall::before,
+html[data-skin='cafe'] .pixelWall::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  image-rendering: pixelated;
+}
+html[data-skin='cafe'] .pixelWall::before {
+  top: 0;
+  height: 32px;
+  background: url('./cafe/lights.png') 280px 0 / 612px 32px repeat-x;
+}
+/* The wooden skirting, with its floorboards */
+html[data-skin='cafe'] .pixelWall::after {
+  bottom: 0;
+  height: 44px;
+  background:
+    linear-gradient(#7a5230 0 4px, #4a2e1c 4px 8px, transparent 8px),
+    repeating-linear-gradient(90deg, #2e1c11 0 4px, #3a2416 4px 104px);
+}
+
+/* ---- Things on the wall: each group of pages has its own ---- */
+html[data-skin='cafe'] .pixelArt[data-group='workspace'] {
+  width: 104px;
+  height: 112px;
+  background-image: url('./cafe/shelf.png');
+}
+html[data-skin='cafe'] .pixelArt[data-group='talent'] {
+  width: 104px;
+  height: 112px;
+  background-image: url('./cafe/frames.png');
+}
+html[data-skin='cafe'] .pixelArt[data-group='business'] {
+  width: 104px;
+  height: 64px;
+  align-self: center;
+  background-image: url('./cafe/coffee.png');
+}
+html[data-skin='cafe'] .pixelArt[data-group='finance'] {
+  width: 92px;
+  height: 68px;
+  align-self: center;
+  background-image: url('./cafe/candles.png');
+}
+html[data-skin='cafe'] .pixelArt[data-group='intelligence'] {
+  width: 72px;
+  height: 108px;
+  background-image: url('./cafe/cat.png');
+}
+html[data-skin='cafe'] .pixelArt[data-group='resources'] {
+  width: 108px;
+  height: 44px;
+  align-self: center;
+  background-image: url('./cafe/photos.png');
+}
+html[data-skin='cafe'] .pixelArt[data-group='system'] {
+  width: 84px;
+  height: 116px;
+  background-image: url('./cafe/plant.png');
+}
+
+/* The café itself, on the Overview. The wall goes on at both sides when the page is wider than the picture. */
+html[data-skin='cafe'] .pixelScene {
+  height: 188px;
+  margin: 0 4px 26px;
+  background:
+    url('./cafe/cafe.png') center -148px / 876px auto no-repeat,
+    url('./cafe/wall.png') calc(50% - 386px) -148px / 104px auto repeat-x;
+  border: 4px solid var(--wood-hi);
+  box-shadow:
+    inset 0 0 0 4px #22140c,
+    0 -4px 0 var(--wood),
+    0 4px 0 var(--wood),
+    -4px 0 0 var(--wood),
+    4px 0 0 var(--wood),
+    8px 12px 0 var(--drop);
+  image-rendering: pixelated;
+}
+html[data-skin='cafe'][data-moving] .pixelScene {
+  background-image: url('./cafe/cafe.webp'), url('./cafe/wall.png');
+}
+
+/* ---- Menu: the kraft loyalty card (light) ---- */
+html[data-skin='cafe'][data-mode='light'] aside {
+  --ring: #cdb084;
+  --text-muted: #432f20;
+  --text-subtle: #4a3626;
+  --line: #a98a5c;
+  border-color: #b3946a;
+}
+/* ---- Locked: her table, and the door still says open ---- */
+html[data-skin='cafe'] .lockScreen {
+  background: #3a2416 url('./cafe/cafe.png') center / cover no-repeat;
+  image-rendering: pixelated;
+}
+html[data-skin='cafe'][data-moving] .lockScreen {
+  background-image: url('./cafe/cafe.webp');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin='cafe'][data-moving] .pixelScene {
+    background-image: url('./cafe/cafe.png'), url('./cafe/wall.png');
+  }
+  html[data-skin='cafe'][data-moving] .lockScreen {
+    background-image: url('./cafe/cafe.png');
+  }
+}
+@media (max-width: 800px) {
+  /* Three screen pixels for each one of the drawing, looking at her table */
+  html[data-skin='cafe'] .pixelScene {
+    height: 146px;
+    margin-bottom: 20px;
+    background-position:
+      calc(50% - 42px) -108px,
+      0 -108px;
+    background-size:
+      657px auto,
+      78px auto;
+  }
+}

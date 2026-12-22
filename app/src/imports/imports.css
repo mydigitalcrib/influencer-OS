@@ -1,0 +1,187 @@
+/* Import Center and Automation Center. Builds on library.css, crm.css and daily.css. */
+.importDrop {
+  margin-bottom: 18px;
+  padding: 18px;
+}
+.importDrop .dropFiles {
+  padding: 34px 24px;
+}
+.dropFiles.over {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.importFolderAsk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.importFolderAsk .help {
+  max-width: 620px;
+  margin: 8px 0;
+}
+.importFolderAsk button {
+  flex-shrink: 0;
+}
+.folderPath {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+}
+.folderPath span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.window .importAsk {
+  margin-bottom: 10px;
+}
+.contactImport .warnText {
+  color: #96601a;
+  font-size: 12.5px;
+}
+html[data-mode='dark'] .contactImport .warnText {
+  color: #efc07c;
+}
+
+/* One line per detail: what it was, and what it would be. */
+.importGroup ul.importFields {
+  gap: 0;
+  max-height: none;
+  margin: 4px 0 2px 26px;
+  overflow: visible;
+}
+.importGroup .importFields li {
+  padding: 3px 0;
+  border: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.importGroup .importFields li span b {
+  display: inline;
+  margin-right: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 450;
+}
+.importGroup .importFields s {
+  color: var(--text-muted);
+}
+.importFields .checkRow {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ---- Automation Center ---- */
+.autoNote {
+  max-width: 720px;
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.autoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 18px;
+}
+.autoCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px 22px;
+}
+.autoCard .autoTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+.autoCard h2 {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.autoCard .autoTop small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.autoCard p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.autoCard p.stopText svg {
+  vertical-align: -2px;
+}
+.autoCard dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.autoCard dl div {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.autoCard dt {
+  color: var(--text-muted);
+}
+.autoCard dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.autoCard footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.autoCard footer button:not(.icon) {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+.weekDays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 8px;
+}
+.weekDays button {
+  min-width: 52px;
+  justify-content: center;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.weekDays button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+@media (max-width: 700px) {
+  .importFolderAsk {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .autoCard {
+    padding: 18px;
+  }
+  .autoCard dl div {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+  .importGroup ul.importFields {
+    margin-left: 4px;
+  }
+}

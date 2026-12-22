@@ -1,0 +1,415 @@
+/* ==== What moves, shines and answers back ====
+ * Shared by every look; each one brings its own colours. Loaded last (main.jsx). Everything stays still for people who ask for less motion
+ * and when Motion is off in Personalize (no data-moving on <html>). */
+
+html {
+  --cover-0: #b5432a;
+  --cover-1: #2f6f78;
+  --cover-2: #a8660f;
+  --cover-3: #5f6d30;
+  --cover-4: #8c4562;
+  --cover-5: #7d5a3a;
+}
+.t0 { --cover: var(--cover-0); }
+.t1 { --cover: var(--cover-1); }
+.t2 { --cover: var(--cover-2); }
+.t3 { --cover: var(--cover-3); }
+.t4 { --cover: var(--cover-4); }
+.t5 { --cover: var(--cover-5); }
+
+/* ---- A light under the pointer ---- */
+html [data-lit] {
+  background-image: radial-gradient(circle 190px at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent) !important;
+}
+html[data-skin] [data-lit] {
+  --glow: color-mix(in srgb, var(--brass-hi) 15%, transparent);
+  --glow-2: color-mix(in srgb, var(--brass-hi) 8%, transparent);
+  /* in rings, like the lamps */
+  background-image: radial-gradient(circle 200px at var(--mx) var(--my), var(--glow) 0 33%, var(--glow-2) 33% 66%, color-mix(in srgb, var(--brass-hi) 4%, transparent) 66% 100%, transparent 100%) !important;
+}
+
+/* ---- A brand's little book ---- */
+.tile {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  padding-left: 4px;
+  overflow: hidden;
+  color: #fff6e6;
+  font-size: 11.5px;
+  font-weight: 650;
+  background: var(--cover);
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.24), inset 0 -3px 0 rgb(255 244 220 / 0.55);
+}
+
+/* ---- The path of stages ---- */
+.stageTrail {
+  margin: 0 0 18px;
+  padding: 0 16px;
+}
+.trailWalk {
+  position: relative;
+  padding-top: 46px;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+.trailBooks {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 100%;
+  width: max-content;
+  border-bottom: 5px solid var(--line-strong, var(--line));
+}
+html .trailBook {
+  flex: 1 1 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-width: 22px;
+  min-height: 0;
+  height: 46px;
+  padding: 0;
+  overflow: hidden;
+  color: #fff6e6;
+  background: color-mix(in srgb, var(--cover) 30%, transparent);
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  box-shadow: none;
+  transform-origin: bottom;
+}
+html .trailBook.full {
+  flex: 4 0 104px;
+  max-width: 260px;
+  padding: 0 10px 0 14px;
+  background: var(--cover);
+  box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.24);
+}
+.trailBook b {
+  font-size: 15px;
+  line-height: 1.1;
+}
+.trailBook span {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html .trailBook.here {
+  background: var(--cover);
+  filter: brightness(1.14);
+}
+html .trailBook:focus-visible {
+  outline-offset: -3px;
+}
+.dropping .trailBook:not(.here) {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cover) 80%, #fff);
+}
+.trailCat {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 46px;
+  pointer-events: none;
+  transform: translateX(var(--at));
+}
+.trailCat > i {
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--accent);
+  border-bottom: 0;
+}
+.trailSay {
+  position: absolute;
+  bottom: 11px;
+  left: 12px;
+  padding: 4px 9px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+  background: var(--raised, var(--soft));
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 8px;
+}
+.trailSay b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.trailCat.turned .trailSay {
+  right: 12px;
+  left: auto;
+}
+html[data-skin='cozy'] .trailCat > i {
+  left: -35px;
+  width: 69px;
+  height: 36px;
+  background: url('../pixel/cozy/things.png') -102px -322.5px / 450px 418.5px no-repeat;
+  border: 0;
+  image-rendering: pixelated;
+}
+html[data-skin='cozy'] .trailCat.turned > i {
+  transform: scaleX(-1);
+}
+html[data-skin='cozy'] .dropping .trailCat > i {
+  background-position-x: -243px; /* awake, looking */
+}
+html[data-skin='cozy'] .trailSay {
+  bottom: 12px;
+  left: 42px;
+}
+html[data-skin='cozy'] .trailCat.turned .trailSay {
+  right: 42px;
+  left: auto;
+}
+html[data-skin] .trailSay {
+  background: var(--raised);
+  border-width: 2px;
+}
+
+/* ---- Cards on a board ---- */
+.boardCards article {
+  position: relative;
+}
+html .boardCards article:hover {
+  border-color: var(--accent);
+}
+.boardCards .offerTag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 99px;
+}
+.boardCards article.lifted {
+  opacity: 0.45;
+}
+.boardColumn.over {
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 14%, transparent) 0 100%);
+}
+
+/* ---- Letters ---- */
+.letter {
+  --stripe: var(--cover-0);
+  position: relative;
+  padding-top: 22px;
+}
+.letter[data-for='Brand'] {
+  --stripe: var(--cover-1);
+}
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: repeating-linear-gradient(115deg, var(--stripe) 0 14px, #f6e6c8 14px 24px, transparent 24px 34px) 0 0 / 37.5px 100%;
+  border-radius: inherit;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.letter .noteTop {
+  padding-right: 62px;
+}
+.letter .noteMain h2 {
+  padding-right: 62px;
+}
+.letter .letterSubject {
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.6;
+}
+.letter .noteMain p {
+  line-height: 1.7;
+}
+.stamp {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 50px;
+  padding: 6px 0 4px;
+  color: #4a2213;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: #fff8ea;
+  outline: 3px dotted #fff8ea; /* its little teeth */
+  outline-offset: -1px;
+  filter: drop-shadow(1px 2px 0 rgb(60 25 5 / 0.45));
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+.stamp i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 30px;
+  color: #fff6e6;
+  background: var(--stripe);
+}
+html[data-skin='cozy'] .stamp[data-for] i {
+  --x: 211px;
+  background: var(--stripe) url('../pixel/cozy/things.png') calc(5px - var(--x)) -212px / 300px 279px no-repeat;
+  image-rendering: pixelated;
+}
+html[data-skin='cozy'] .stamp[data-for='Creator'] i {
+  --x: 68px;
+  background-position-x: -67px;
+}
+html[data-skin='cozy'] .stamp[data-for='Anyone'] i {
+  background-position: 1px -63px;
+}
+html[data-skin='cozy'] .stamp i svg {
+  display: none;
+}
+.letter .star {
+  margin-right: 2px;
+}
+.blank {
+  padding: 1px 6px;
+  color: var(--ink);
+  font-size: 0.92em;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-radius: 5px;
+}
+
+/* ---- Which AI a prompt is for ---- */
+.toolBadge[data-tool] {
+  color: #fff6e6;
+  font-weight: 600;
+  background: var(--cover-5);
+  border-color: transparent;
+}
+.toolBadge[data-tool^='Claude'] {
+  background: var(--cover-0);
+}
+.toolBadge[data-tool='ChatGPT'] {
+  background: var(--cover-1);
+}
+.toolBadge[data-tool='Codex'] {
+  background: var(--cover-4);
+}
+
+/* ---- Moving ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-moving] :is(.noteCard, .promptCard, .boardCards article) {
+    transition: transform 0.16s ease-out, border-color 0.16s;
+  }
+  html[data-moving] :is(.noteCard, .promptCard):hover {
+    transform: translateY(-4px);
+  }
+  html[data-moving] .boardCards article:hover {
+    transform: translateY(-2px);
+  }
+  html[data-moving] .boardCards article.landed {
+    animation: land 0.5s ease-out;
+  }
+  html[data-moving] .boardCards article:hover .tile {
+    transform: rotate(-6deg);
+  }
+  html[data-moving] .tile {
+    transition: transform 0.16s ease-out;
+  }
+  html[data-moving] tbody tr:hover .tile {
+    transform: rotate(-6deg);
+  }
+  html[data-moving] .trailCat {
+    transition: transform 0.4s ease-out;
+  }
+  html[data-moving] .trailBook {
+    transition: transform 0.14s ease-out, background-color 0.14s;
+  }
+  html[data-moving] .trailBook:active {
+    transform: scaleY(0.9);
+  }
+  html[data-moving] .letter:hover::before {
+    animation: airmail 0.9s linear infinite;
+  }
+  html[data-moving] .stamp {
+    transition: transform 0.2s ease-out;
+  }
+  html[data-moving] .letter:hover .stamp {
+    transform: rotate(-5deg) scale(1.08);
+  }
+  html[data-moving] .ifClosed b {
+    animation: grew 0.35s ease-out;
+  }
+  html[data-moving] nav button:not(.navHead, .navStar):hover > svg {
+    animation: hop 0.4s ease-out;
+  }
+  /* Cards come in one after another. Only the first few: nobody waits for a card. */
+  html[data-moving] .content :is(.noteGrid, .board) > .panel {
+    animation-fill-mode: backwards;
+  }
+  html[data-moving] .content :is(.noteGrid, .board) > .panel:nth-child(2) { animation-delay: 0.04s; }
+  html[data-moving] .content :is(.noteGrid, .board) > .panel:nth-child(3) { animation-delay: 0.08s; }
+  html[data-moving] .content :is(.noteGrid, .board) > .panel:nth-child(n + 4) { animation-delay: 0.12s; }
+  html[data-skin][data-moving] .trailCat {
+    transition-timing-function: steps(9);
+  }
+  html[data-skin][data-moving] :is(.noteCard, .promptCard, .boardCards article, .tile, .stamp) {
+    transition-timing-function: steps(3);
+  }
+}
+@keyframes land {
+  0% { transform: translateY(-14px) rotate(-2deg); }
+  55% { transform: translateY(2px); }
+  100% { transform: none; }
+}
+@keyframes airmail {
+  to { background-position-x: 37.5px; }
+}
+@keyframes grew {
+  40% { transform: scale(1.06); }
+}
+@keyframes hop {
+  40% { transform: translateY(-3px); }
+}
+.ifClosed b {
+  transform-origin: left;
+}
+
+@media (max-width: 480px) {
+  html[data-look] .headerRight {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  /* A long page name is cut short instead of pushing the buttons off the screen. */
+  html main > header > span {
+    min-width: 0;
+    overflow: hidden;
+  }
+  html main > header > span b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ---- Creators without a picture get a cover colour too, so a list isn't all one brown ---- */
+html[data-skin] .avatar:is(.a0, .a1, .a2, .a3, .a4) {
+  color: #fff6e6;
+  background: var(--cover);
+}
+html[data-skin] .a0 { --cover: var(--cover-0); }
+html[data-skin] .a1 { --cover: var(--cover-1); }
+html[data-skin] .a2 { --cover: var(--cover-2); }
+html[data-skin] .a3 { --cover: var(--cover-3); }
+html[data-skin] .a4 { --cover: var(--cover-4); }

@@ -1,0 +1,57 @@
+# Source code only. Whatever the demonstration saves while it runs stays on the computer it runs on.
+
+# Saved workspace, its copies, and import/export folders
+workspace-data/
+workspace*.json
+browser-copy-*.json
+*backup*.json
+automation-inbox/
+processed/
+automation-logs/
+imports/
+exports/
+!app/src/imports/
+backups/
+*.bak
+*.bundle
+*.sqlite*
+*.db
+*.csv
+*.xls
+*.xlsx
+
+# Notes and documents
+private/
+notes/
+*.pdf
+!app/public/guides/*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.zip
+
+# Credentials and sessions
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+*credentials*.json
+*cookies*
+*.har
+.claude/settings.local.json
+.claude/worktrees/
+
+# Installed, built and temporary
+node_modules/
+dist/
+.vite/
+.test-output/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
