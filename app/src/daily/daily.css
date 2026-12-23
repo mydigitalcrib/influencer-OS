@@ -461,7 +461,7 @@ html .deckCard .dayMain b {
 /* ---- the week, to drop things on ---- */
 .weekStrip {
   position: sticky;
-  top: 8px;
+  top: calc(var(--cabinet) + 8px); /* under the menu */
   z-index: 5;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

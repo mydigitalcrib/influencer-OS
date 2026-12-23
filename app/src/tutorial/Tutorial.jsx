@@ -17,6 +17,8 @@ const reach = (selector) => {
   return all.find(visible) || all.at(-1)?.closest('.cabSlot')?.querySelector('.cabFront') || null;
 };
 const inMenu = (el) => !!el?.closest('.cabinet');
+/** Its drawer is still on its way out, so it isn't in its place yet. */
+const sliding = (el) => ['.cabTray', '.cabCard'].some((part) => el?.closest(part)?.getAnimations().some((a) => a.playState === 'running'));
 
 /** Closes whatever a mission opened, one window at a time, the way she would. */
 function closeWindows(times = 4) {
@@ -231,6 +233,7 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
     const look = () => {
       const here = phase === 'go' ? `.cabinet [data-page="${stop.page}"]` : stop.look;
       const area = reach(here);
+      if (sliding(area)) return;
       const point = phase === 'go' ? area : phase === 'see' && mission && mission.on !== 'shows' ? (mission.point && reach(mission.point)) || reach(mission.do) : null;
       const busy = [...document.querySelectorAll(WINDOW)].some(visible);
       if (phase === 'see' && mission) setCan(mission.on === 'shows' || !!point || Date.now() - started < 2500);
@@ -240,15 +243,16 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
         if (!area || busy) return;
       }
       const high = box.current?.offsetHeight || 200;
-      const room = window.innerHeight - (document.querySelector('.cabinet')?.offsetHeight || 0); // the menu is at the bottom
+      const room = window.innerHeight;
+      const menu = document.querySelector('.cabinet')?.offsetHeight || 0; // it stays at the top of the window
       if (!scrolled) {
         scrolled = true;
         const smooth = still || again < 2 ? 'auto' : 'smooth'; // the second time it goes straight there
         if (phase === 'see' && !inMenu(area)) {
-          setTop(false); // it may have gone up for the menu's cards; the page is centred over a box at the bottom
-          const r = (area.offsetHeight > room - high - 160 && point ? point : area).getBoundingClientRect();
-          const space = room - high - 60;
-          window.scrollTo({ top: window.scrollY + r.top - Math.max(70, (space - r.height) / 2), behavior: smooth });
+          setTop(false); // the page is centred between the menu and a box at the bottom
+          const r = (area.offsetHeight > room - menu - high - 130 && point ? point : area).getBoundingClientRect();
+          const space = room - menu - high - 60;
+          window.scrollTo({ top: window.scrollY + r.top - menu - Math.max(50, (space - r.height) / 2), behavior: smooth });
         }
       }
       const a = area.getBoundingClientRect();
@@ -259,10 +263,10 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
         // It has come to rest: if the box is in the way, it goes to the other side.
         const b = box.current.getBoundingClientRect();
         const covers = (y1, y2) => p.left < b.right && p.right > b.left && p.top < y2 && p.bottom > y1;
-        const [up, down] = [covers(0, high + 90), covers(room - high - 24, room)];
-        if (inMenu(area)) setTop((now) => now || down); // the cards come up quickly
+        const [up, down] = [covers(0, menu + high + 98), covers(room - high - 24, room)];
+        if (inMenu(area)) setTop(false); // the drawers open downwards from the top
         else setTop((now) => (now ? !up || down : down && !up));
-        if (phase === 'see' && point && !inMenu(point) && again && Date.now() - started < 6000 && (p.top < 0 || p.top + Math.min(p.height, 60) > room)) {
+        if (phase === 'see' && point && !inMenu(point) && again && Date.now() - started < 6000 && (p.top < menu || p.top + Math.min(p.height, 60) > room)) {
           again--;
           scrolled = false;
         }
@@ -272,7 +276,7 @@ function Stop({ level, at, progress, view, goTo, still, onPaw, onMove, onLeave }
       const next = { left: round(a.left - 6), top: round(a.top - 6), width: round(a.width + 12), height: round(a.height + 12) };
       setLight((old) => (old && Object.keys(next).every((k) => old[k] === next[k]) ? old : next));
       if (!point) return setArrow(null);
-      const side = p.top > 64 ? 'above' : 'below';
+      const side = p.top > (inMenu(point) ? 64 : menu + 44) ? 'above' : 'below';
       const spot = { x: round(p.left + Math.min(p.width / 2, 220)), y: round(side === 'above' ? p.top - 6 : p.bottom + 6) };
       setArrow((old) => (old && old.side === side && old.x === spot.x && old.y === spot.y ? old : { ...spot, side }));
     };

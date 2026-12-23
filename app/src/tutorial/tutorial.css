@@ -22,9 +22,9 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-/* Messages go up while the box is at the bottom. */
+/* Messages go up, under the menu, while the box is at the bottom. */
 html[data-tutorial] .toast {
-  top: 18px;
+  top: calc(var(--cabinet) + var(--ledge) + 14px);
   bottom: auto;
   z-index: 290;
 }
@@ -60,7 +60,7 @@ html[data-tutorial] .toast {
 /* ---- The box ---- */
 .tutBox {
   position: fixed;
-  bottom: calc(var(--cabinet) + 24px); /* over the menu */
+  bottom: 22px;
   left: 50%;
   display: grid;
   grid-template-columns: auto 1fr;
@@ -79,7 +79,7 @@ html[data-tutorial] .toast {
   pointer-events: auto;
 }
 .tutBox.top {
-  top: 92px;
+  top: calc(var(--cabinet) + 98px); /* under the menu, with room for the cat */
   bottom: auto;
 }
 .tutBox:focus {
@@ -468,7 +468,7 @@ html[data-tutorial] .toast {
 
 @media (max-width: 700px) {
   .tutBox {
-    bottom: calc(var(--cabinet) + 14px);
+    bottom: 12px;
     gap: 10px 12px;
     width: calc(100vw - 20px);
     padding: 14px 14px 12px;
@@ -486,7 +486,7 @@ html[data-tutorial] .toast {
     --k: 1.5;
   }
   .tutBox.top {
-    top: 74px;
+    top: calc(var(--cabinet) + 76px);
     bottom: auto;
   }
   .tutSay {

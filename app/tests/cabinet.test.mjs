@@ -24,14 +24,13 @@ check('other keys are left alone', [drawerSteps(ids, 'b', 'Tab'), drawerSteps(id
 
 check('up from the drawer takes the nearest card', cardSteps(4, -1, 'ArrowUp'), 3);
 check('up climbs, and stops at the top', [cardSteps(4, 3, 'ArrowUp'), cardSteps(4, 0, 'ArrowUp')], [2, 0]);
-check('down comes back, and ends on the drawer', [cardSteps(4, 2, 'ArrowDown'), cardSteps(4, 3, 'ArrowDown')], [3, -1]);
+check('down from the drawer starts at the back', cardSteps(4, -1, 'ArrowDown'), 0);
+check('down goes on, and ends on the drawer', [cardSteps(4, 2, 'ArrowDown'), cardSteps(4, 3, 'ArrowDown')], [3, -1]);
 check('a drawer with one card works too', [cardSteps(1, -1, 'ArrowUp'), cardSteps(1, 0, 'ArrowDown')], [0, -1]);
 
 const seat = { left: 400, width: 200, room: 1280, cat: 96 };
 check('the cat sits in the middle of its drawer', catSpot(seat), 452);
 check('and never outside the window', [catSpot({ ...seat, left: -60, width: 80 }), catSpot({ ...seat, left: 1240, width: 80 })], [0, 1184]);
-check('with the drawer open, it sits to the right of the cards', catSpot({ ...seat, cards: { left: 350, width: 300 } }), 652);
-check('or to their left when there’s no room', catSpot({ ...seat, cards: { left: 970, width: 300 } }), 872);
 
 const css = readFileSync(new URL('../src/cabinet/cabinet.css', import.meta.url), 'utf8');
 check('nothing in the menu comes from the internet', /https?:/.test(css), false);

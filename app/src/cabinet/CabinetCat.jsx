@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { catSpot } from './model.js';
 
-const SIZE = 96;
+const SIZE = 72; // as wide as in cabinet.css
 const SPEED = 300; // pixels a second
 const NAP = 30000; // it falls asleep when nothing happens
 
-/** The grey cat on top of the cabinet: it follows you to each drawer, watches the cards, naps, and likes to be petted. */
+/** The grey cat on top of the cabinet: it follows you to each drawer, watches it open, naps, and likes to be petted. */
 export default function CabinetCat({ drawer, open, still, cabinet }) {
   const [cat, setCat] = useState({ x: -SIZE - 10, turned: true, walking: false, time: 0 });
   const [mood, setMood] = useState(''); // '' | 'happy' | 'asleep'
@@ -20,18 +20,17 @@ export default function CabinetCat({ drawer, open, still, cabinet }) {
   }, []);
 
   useEffect(() => {
-    const slot = cabinet.current?.querySelector(`[data-drawer="${drawer}"]`);
+    const slot = cabinet.current?.querySelector(`[data-drawer="${drawer}"]`)?.closest('.cabSlot');
     if (!slot) return;
-    const cards = open ? cabinet.current.querySelector(`#drawer-${drawer}`)?.getBoundingClientRect() : null;
     const s = slot.getBoundingClientRect();
-    const x = catSpot({ left: s.left, width: s.width, room: document.documentElement.clientWidth, cat: SIZE, cards: cards?.width ? cards : null });
+    const x = catSpot({ left: s.left, width: s.width, room: document.documentElement.clientWidth, cat: SIZE });
     const far = Math.abs(x - at.current);
     if (far < 6) return;
     const time = still ? 0 : Math.min(2.6, far / SPEED);
     setMood('');
     setCat({ x, turned: x > at.current, walking: !still, time });
     at.current = x;
-  }, [drawer, open, still, width, cabinet]);
+  }, [drawer, still, width, cabinet]);
   useEffect(() => {
     if (!cat.walking) return undefined;
     const timer = setTimeout(() => setCat((c) => ({ ...c, walking: false })), cat.time * 1000);

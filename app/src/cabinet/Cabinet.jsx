@@ -1,5 +1,5 @@
-// The menu: a library's card cabinet along the bottom of the window. Each group of pages is a drawer; it opens towards you and
-// its cards come up, one for each page. A ribbon hangs from the drawer you're in, and in the Cozy library the cat walks on top.
+// The menu: a library's card cabinet along the top of the window. Each group of pages is a drawer; you pull it out towards you
+// and its cards are inside, one for each page. A ribbon hangs from the drawer you're in, and in the Cozy library the cat walks on top.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { DatabaseBackup, Leaf, Lock, Palette, Star } from 'lucide-react';
 import { prefersReducedMotion } from '../motion.jsx';
@@ -13,6 +13,7 @@ const FAVORITES = { id: 'favorites', label: 'Favorites' };
 /** badges: { pageId: { count, title } }. prefs.favorites: the pages kept in the first drawer. withCat: only the Cozy library has one. */
 export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBackup, onPersonalize, onSecurity, onReferrals, withCat, moving }) {
   const [open, setOpen] = useState(''); // the drawer that's out
+  const [shut, setShut] = useState(''); // the one that was out just before: it slides back in
   const [taken, setTaken] = useState(''); // the card just chosen: it's lifted for a moment, then the drawer closes
   const root = useRef(null);
   const closing = useRef(0);
@@ -37,6 +38,7 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
   const front = (id) => root.current?.querySelector(`[data-drawer="${id}"]`);
   const cardsOf = (id) => [...(root.current?.querySelectorAll(`#drawer-${id} .cabPage`) || [])];
   const close = useCallback(() => setOpen(''), []);
+  // The second click of a double click on a drawer lands on what is there by then, a card or the hole: that's why both look at e.detail.
   const choose = (id, action) => {
     clearTimeout(closing.current);
     setTaken(id);
@@ -51,6 +53,7 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
     );
   };
   useEffect(() => () => clearTimeout(closing.current), []);
+  useLayoutEffect(() => (open ? () => setShut(open) : undefined), [open]);
   // Another way of changing page (the search, a link) leaves it closed too.
   useEffect(() => {
     if (!closing.current) setOpen('');
@@ -64,7 +67,7 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
     return () => document.removeEventListener('pointerdown', onDown);
   }, [open, close]);
 
-  // Left and right go from drawer to drawer, up and down through the cards, Escape closes.
+  // Left and right go from drawer to drawer, down opens one, up and down go through its cards, Escape closes.
   const onKeyDown = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape' && open) {
@@ -84,9 +87,9 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
     if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
     e.preventDefault();
     if (!open) {
-      if (e.key === 'ArrowUp' && at) {
+      if (e.key === 'ArrowDown' && at) {
         setOpen(at);
-        requestAnimationFrame(() => cardsOf(at).at(-1)?.focus());
+        setTimeout(() => cardsOf(at)[0]?.focus());
       }
       return;
     }
@@ -109,7 +112,7 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
           className="cabPage"
           aria-current={current ? 'page' : undefined}
           {...(page ? { 'data-page': item.id } : { 'data-tool': item.id })}
-          onClick={() => choose(item.id, () => (page ? goTo(item.id) : item.action()))}
+          onClick={(e) => e.detail < 2 && choose(item.id, () => (page ? goTo(item.id) : item.action()))}
         >
           <Icon size={18} aria-hidden="true" />
           <span className="cabName">{label}</span>
@@ -140,7 +143,7 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
     );
   }
 
-  // The rest of the page leaves room for the cabinet, whatever its height (two rows on phones).
+  // What sticks or scrolls below the cabinet needs its height (two rows on phones).
   useLayoutEffect(() => {
     const set = () => document.documentElement.style.setProperty('--cabinet', `${root.current?.offsetHeight || 0}px`);
     set();
@@ -158,6 +161,7 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
       aria-label="Main menu"
       ref={root}
       onKeyDown={onKeyDown}
+      onMouseDown={(e) => e.detail > 1 && e.preventDefault()}
       onBlur={(e) => open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !e.relatedTarget.closest('.tutorial') && close()}
     >
       {withCat && <CabinetCat drawer={open || hereDrawer} open={!!open} still={still} cabinet={root} />}
@@ -169,29 +173,35 @@ export default function Cabinet({ view, goTo, badges, prefs, onPrefs, lock, onBa
           const due = drawer.pages.reduce((sum, page) => sum + (badges[page.id]?.count || 0), 0);
           const inside = hereDrawer === drawer.id;
           return (
-            <li key={drawer.id} className={`cabSlot${out ? ' out' : ''}${inside ? ' here' : ''}`}>
-              <ul className={`cabCards${items.length > 6 ? ' many' : ''}`} id={`drawer-${drawer.id}`} aria-label={drawer.label} hidden={!out} style={{ '--cards': items.length }}>
-                {items.map((item, n) => card(item, n, items.length, drawer.id))}
-              </ul>
-              <button
-                type="button"
-                className="cabFront"
-                data-drawer={drawer.id}
-                aria-expanded={out}
-                aria-controls={`drawer-${drawer.id}`}
-                aria-label={`${drawer.label}${due ? `, ${due} to look at` : ''}${inside ? `, you’re in ${pageLabel(here)}` : ''}`}
-                onClick={() => setOpen(out ? '' : drawer.id)}
-                onPointerEnter={(e) => e.pointerType === 'mouse' && open && !taken && setOpen(drawer.id)}
-              >
-                {inside && <i className="cabRibbon" aria-hidden="true" />}
-                <span className="cabLabel">{drawer.label}</span>
-                <i className="cabPull" aria-hidden="true" />
-                {due > 0 && (
-                  <b className="cabTag" title={`${due} to look at`}>
-                    {due > 99 ? '99+' : due}
-                  </b>
-                )}
-              </button>
+            <li
+              key={drawer.id}
+              className={`cabSlot${out ? ' out' : shut === drawer.id ? ' shut' : ''}${inside ? ' here' : ''}`}
+              onClick={(e) => out && e.target === e.currentTarget && e.detail < 2 && close()} // the hole it came out of
+            >
+              <div className="cabTray">
+                <ul className={`cabCards${items.length > 6 ? ' many' : ''}`} id={`drawer-${drawer.id}`} aria-label={drawer.label} hidden={!out} style={{ '--cards': items.length }}>
+                  {items.map((item, n) => card(item, n, items.length, drawer.id))}
+                </ul>
+                <button
+                  type="button"
+                  className="cabFront"
+                  data-drawer={drawer.id}
+                  aria-expanded={out}
+                  aria-controls={`drawer-${drawer.id}`}
+                  aria-label={`${drawer.label}${due ? `, ${due} to look at` : ''}${inside ? `, you’re in ${pageLabel(here)}` : ''}`}
+                  onClick={() => setOpen(out ? '' : drawer.id)}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && open && !taken && setOpen(drawer.id)}
+                >
+                  {inside && <i className="cabRibbon" aria-hidden="true" />}
+                  <span className="cabLabel">{drawer.label}</span>
+                  <i className="cabPull" aria-hidden="true" />
+                  {due > 0 && (
+                    <b className="cabTag" title={`${due} to look at`}>
+                      {due > 99 ? '99+' : due}
+                    </b>
+                  )}
+                </button>
+              </div>
             </li>
           );
         })}

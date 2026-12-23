@@ -190,13 +190,6 @@ html[data-skin='cozy'][data-moving] .lockScreen {
 }
 
 /* ---- Small comforts ---- */
-/* The buttons at the top hang below the string lights, not over them. */
-@media (min-width: 801px) {
-  html[data-skin='cozy'] main > header {
-    height: 88px;
-    padding-top: 22px;
-  }
-}
 html[data-skin='cozy'] :is(.stats > button, .deckCard, .priceCard):hover {
   border-color: var(--brass-hi);
   box-shadow:

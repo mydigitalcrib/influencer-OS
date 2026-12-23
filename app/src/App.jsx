@@ -1044,9 +1044,12 @@ export default function App() {
       <button
         type="button"
         className="skipLink"
-        onClick={() => document.querySelector('.cabinet .cabFront')?.focus()}
+        onClick={() => {
+          heading.current?.focus();
+          heading.current?.scrollIntoView({ block: 'center' });
+        }}
       >
-        Go to the menu
+        Skip to the page
       </button>
       <div
         className={`backdrop${appearance.background !== 'theme' ? '' : look.pixel ? ' pixelWall' : look.glass ? ' glassBackdrop' : ''}${look.motion ? ' moving' : ''}`}
@@ -1058,6 +1061,23 @@ export default function App() {
         {look.motion && look.pixel === 'cozy' && <CozyGlow />}
       </div>
       {look.motion && <PointerLight />}
+      <Cabinet
+        view={view}
+        goTo={(page) => {
+          if (page === WORKFLOWS) setWorkflowAsk({ tab: 'workflows' });
+          goTo(page);
+        }}
+        badges={badges}
+        prefs={prefs}
+        onPrefs={changePrefs}
+        lock={lock}
+        onBackup={() => setBackupOpen(true)}
+        onPersonalize={() => setPersonalizeOpen(true)}
+        onSecurity={() => setSecurityOpen(true)}
+        onReferrals={() => goTo('Creators', 'Crib Partners referral')}
+        withCat={look.pixel === 'cozy'}
+        moving={appearance.motion !== false}
+      />
       <main>
         <header>
           <span>
@@ -1624,23 +1644,6 @@ export default function App() {
           </footer>
         </div>
       </main>
-      <Cabinet
-        view={view}
-        goTo={(page) => {
-          if (page === WORKFLOWS) setWorkflowAsk({ tab: 'workflows' });
-          goTo(page);
-        }}
-        badges={badges}
-        prefs={prefs}
-        onPrefs={changePrefs}
-        lock={lock}
-        onBackup={() => setBackupOpen(true)}
-        onPersonalize={() => setPersonalizeOpen(true)}
-        onSecurity={() => setSecurityOpen(true)}
-        onReferrals={() => goTo('Creators', 'Crib Partners referral')}
-        withCat={look.pixel === 'cozy'}
-        moving={appearance.motion !== false}
-      />
 
       <PageGuard>
       <Suspense fallback={null}>

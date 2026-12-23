@@ -38,7 +38,7 @@ The first visit offers a **tutorial that plays like a small game**: six short le
 | **Resources** | Email templates in English and Spanish, a prompt library with versions and details that fill themselves in, step-by-step workflows, a knowledge base, and documents and links |
 | **System** | Safe imports with a preview and undo, automations, backup and restore, password and encryption, and themes |
 
-The menu is a **library card cabinet** along the bottom: open a drawer and take the card of the page you want. A red tag says something is waiting, a ribbon marks the drawer you’re in, and the star on a card keeps it in a Favorites drawer.
+The menu is a **library card cabinet** along the top: open a drawer and take the card of the page you want. A red tag says something is waiting, a ribbon marks the drawer you’re in, and the star on a card keeps it in a Favorites drawer.
 
 `Ctrl+K` searches everything. **Personalize** changes the look: this demonstration opens in *Cozy library*, a pixel-art desk where the cat, the lamp and the tea can be touched.
 

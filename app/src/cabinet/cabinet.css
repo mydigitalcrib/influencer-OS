@@ -1,13 +1,17 @@
-/* The menu: a card cabinet along the bottom of the window (Cabinet.jsx). First its shape, in the colours of the chosen look;
+/* The menu: a card cabinet along the top of the window (Cabinet.jsx). First its shape, in the colours of the chosen look;
  * then, for the pixel looks, the wood, the brass and the paper. */
 :root {
   --cabinet: 84px; /* its height. Cabinet.jsx keeps it exact */
+  --ledge: 0px; /* the wall above it, where the string lights hang and the cat walks. It scrolls away; the cabinet stays */
+}
+html[data-skin='cafe'] {
+  --ledge: 28px;
+}
+html[data-skin='cozy'] {
+  --ledge: 56px;
 }
 html {
-  scroll-padding-bottom: calc(var(--cabinet) + 24px);
-}
-main {
-  padding-bottom: calc(var(--cabinet) + 88px); /* and the cat on top of it */
+  scroll-padding-top: calc(var(--cabinet) + 24px);
 }
 /* With no menu beside it the page is in the middle, never too wide to read. */
 @media (min-width: 801px) {
@@ -17,9 +21,6 @@ main {
   main > header {
     padding-inline: max(38px, calc(50% - 627px));
   }
-}
-.toast {
-  bottom: calc(var(--cabinet) + 18px);
 }
 
 /* Glass panels let the page through; cards and drawers don't, or their names couldn't be read. */
@@ -45,14 +46,19 @@ html[data-look='glass'][data-mode='dark']:not([data-skin]) .cabinet {
   --card-on: var(--accent-soft);
   --mark: var(--accent);
   --mark-ink: var(--accent-ink, #fff);
-  --dark: rgb(0 0 0 / 0.28); /* inside a drawer */
+  --dark: color-mix(in srgb, var(--wood), #000 14%); /* inside a drawer */
+  --side: var(--front);
   --high: 52px;
-  --wide: 300px; /* a card, and the drawer once it's out */
-  position: fixed;
-  inset: auto 0 0;
+  --wide: 312px; /* a drawer once it's out: it's nearer, so it looks bigger */
+  position: sticky;
+  top: 0;
   z-index: 9; /* over the page, under windows */
+  margin-top: var(--ledge);
   padding: 0 max(16px, calc(50% - 760px)) 12px;
   background: var(--wood);
+}
+html[data-mode='dark'] .cabinet {
+  --dark: color-mix(in srgb, var(--wood), #000 50%);
 }
 html[data-look='glass'] .cabinet {
   --front: var(--glass-solid, var(--surface));
@@ -64,7 +70,7 @@ html[data-look='glass'] .cabinet {
 }
 .cabBoard {
   position: absolute;
-  inset: 0 0 auto;
+  inset: auto 0 0;
   height: 3px;
   background: var(--board);
 }
@@ -78,27 +84,65 @@ html[data-look='glass'] .cabinet {
   display: grid;
   grid-template-columns: repeat(var(--drawers), minmax(0, 1fr));
   gap: 0 10px;
-  padding-top: 16px;
+  padding-top: 12px;
 }
 .cabSlot {
   position: relative;
   z-index: 0;
   min-width: 0;
+  height: var(--high);
 }
 
 /* ---- A drawer ---- */
-/* What you see inside once it comes out */
+/* The hole it comes out of. Pressing it puts the drawer back. */
 .cabSlot::before {
   content: '';
   position: absolute;
   inset: 0 3px auto;
   height: 16px;
   background: var(--dark);
+  border-radius: 8px;
   opacity: 0;
 }
 .cabSlot:has(.cabFront:hover)::before,
 .cabSlot.out::before {
   opacity: 1;
+}
+.cabSlot.out {
+  z-index: 2; /* before its neighbours */
+  cursor: pointer;
+  clip-path: inset(0 -100vw -200vh); /* what is still inside can't be seen above the hole */
+}
+.cabSlot.out::before {
+  height: 100%;
+}
+/* The drawer itself: its cards, and the front last, because it's the nearest to you */
+.cabTray {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.out > .cabTray {
+  top: calc(100% - 4px);
+  left: 50%;
+  width: max(100%, var(--wide));
+  background: linear-gradient(var(--dark) 0 0) 6px 0 / calc(100% - 12px) 100% no-repeat, var(--side);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 0 0 1px var(--card-edge), 0 18px 34px rgb(0 0 0 / 0.24);
+  cursor: default;
+  translate: -50% 0;
+}
+.cabSlot:first-child.out > .cabTray {
+  left: 0;
+  transform-origin: left;
+  translate: none;
+}
+.cabSlot:nth-last-child(1 of .cabSlot).out > .cabTray {
+  right: 0;
+  left: auto;
+  transform-origin: right;
+  translate: none;
 }
 .cabinet .cabFront {
   position: relative;
@@ -108,7 +152,6 @@ html[data-look='glass'] .cabinet {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  left: 0;
   width: 100%;
   height: var(--high);
   padding: 7px 8px 8px;
@@ -116,32 +159,15 @@ html[data-look='glass'] .cabinet {
   background: var(--front);
   border: 1px solid var(--card-edge);
   border-radius: 8px;
-  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, filter 0.18s, width 0.18s ease-out, left 0.18s ease-out;
+  transition: transform 0.18s ease-out, filter 0.18s;
 }
 .cabinet .cabFront:hover {
   color: var(--front-ink);
   background: var(--front);
   transform: translateY(5px);
 }
-.cabinet .out > .cabFront {
-  transform: translateY(8px);
-  box-shadow: 0 8px 18px rgb(0 0 0 / 0.25);
-}
-/* out: it's nearer, so it looks bigger */
-@media (min-width: 801px) {
-  .cabinet .out > .cabFront {
-    left: min(0px, calc((100% - var(--wide) - 12px) / 2));
-    width: max(100%, calc(var(--wide) + 12px));
-  }
-  .cabinet .cabSlot:first-child.out > .cabFront {
-    left: 0;
-  }
-  .cabinet .cabSlot:nth-last-child(1 of .cabSlot).out > .cabFront {
-    left: min(0px, calc(100% - var(--wide) - 12px));
-  }
-}
-.cabSlot.out {
-  z-index: 2; /* before its neighbours and the cat */
+.cabinet .out .cabFront:hover {
+  transform: none;
 }
 .cabLabel {
   position: relative; /* before the ribbon */
@@ -193,38 +219,24 @@ html[data-look='glass'] .cabinet {
 /* ---- Its cards: one behind the other, and the one you point at comes up so you can read it ---- */
 .cabCards {
   --slip: 46px;
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  z-index: 2;
   display: flex;
   flex-direction: column;
-  width: max(100% - 12px, var(--wide));
-  margin-bottom: -10px; /* they stay inside the drawer */
-  padding: 12px 0 0;
-  transform: translateX(-50%);
-  clip-path: inset(-30px -30px 0);
+  padding: 10px 6px 0;
 }
 .cabCards[hidden] {
   display: none;
 }
 /* a very full Favorites drawer */
 .cabCards.many {
-  max-height: calc(100vh - var(--cabinet) - 12px);
+  max-height: calc(100vh - var(--ledge) - 2 * var(--high) - 40px);
   overflow: hidden auto;
-}
-.cabSlot:first-child .cabCards {
-  left: 6px;
-  transform: none;
-}
-.cabSlot:nth-last-child(1 of .cabSlot) .cabCards {
-  right: 6px;
-  left: auto;
-  transform: none;
 }
 .cabCard {
   position: relative;
-  margin-inline: min(calc(var(--behind) * 3px), 14px); /* further back, a little smaller */
+  margin-inline: min(calc(var(--behind) * 5px), 30px); /* further back, a little smaller */
+}
+.many > .cabCard {
+  margin-inline: 2px; /* beside the scroll bar, the names need the room */
 }
 .cabCard:last-child {
   padding-bottom: 8px;
@@ -339,9 +351,11 @@ html[data-look='glass'] .cabinet {
 
 /* ---- Movement ---- */
 @media (prefers-reduced-motion: no-preference) {
-  .cabinet:not(.still) .out .cabCard {
-    animation: cabRise 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
-    animation-delay: calc(var(--behind) * 26ms);
+  .cabinet:not(.still) .out > .cabTray {
+    animation: cabPullOut 0.26s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .cabinet:not(.still) .shut > .cabTray {
+    animation: cabPushIn 0.16s ease-in;
   }
   .cabinet:not(.still) .cabCard.taken {
     animation: cabTaken 0.19s ease-out forwards;
@@ -353,9 +367,14 @@ html[data-look='glass'] .cabinet {
     animation: cabSwing 0.7s ease-in-out;
   }
 }
-@keyframes cabRise {
+@keyframes cabPullOut {
   from {
-    transform: translateY(280px);
+    transform: translateY(-100%) scaleX(0.6); /* still as small as its hole */
+  }
+}
+@keyframes cabPushIn {
+  from {
+    transform: translateY(70px);
   }
 }
 @keyframes cabTaken {
@@ -377,8 +396,9 @@ html[data-look='glass'] .cabinet {
 
 /* ---- The cat, walking along the top ---- */
 .cabinet .cabCat {
+  --k: 1.5;
   position: absolute;
-  bottom: calc(100% - 2px);
+  bottom: calc(100% - 3px);
   left: 0;
   z-index: 1;
   padding: 0;
@@ -401,7 +421,7 @@ html[data-tutorial] .cabCat {
 }
 
 /* ==== The pixel looks: wood, brass and paper ==== */
-html[data-skin] .cabinet {
+html[data-skin][data-mode] .cabinet {
   --front-ink: #3a170d;
   --card: #fff1d2;
   --card-ink: #3a170d;
@@ -411,15 +431,17 @@ html[data-skin] .cabinet {
   --mark: #b32a3c;
   --mark-ink: #fff3dc;
   --dark: #1a0a07;
+  --side: #8a4420;
   --high: 58px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
   background: #4a2013 url('./wood.png') 0 12px / 192px 48px;
+  box-shadow: 0 4px 0 #2a100c, 0 8px 0 rgb(26 10 7 / 0.35);
   image-rendering: pixelated;
 }
 html[data-skin] .cabBoard {
+  inset: 0 0 auto;
   height: 12px;
   background: url('./board.png') 0 0 / 192px 12px repeat-x;
-  box-shadow: 0 -4px 0 rgb(30 8 2 / 0.3);
 }
 html[data-skin] .cabRow {
   padding-top: 18px;
@@ -432,14 +454,17 @@ html[data-skin] .cabinet .cabFront {
   border-image: url('./front.png') 10 fill / 10px / 0 repeat;
   image-rendering: pixelated;
   box-shadow: 0 2px 0 rgb(26 10 7 / 0.55);
-  transition: transform 0.16s steps(3), filter 0.16s steps(3), width 0.16s steps(3), left 0.16s steps(3);
+  transition: transform 0.16s steps(3), filter 0.16s steps(3);
 }
 html[data-skin] .cabinet .cabFront:hover {
   filter: brightness(1.12);
 }
-html[data-skin] .cabinet .out > .cabFront {
+html[data-skin] .cabinet .out .cabFront {
   filter: brightness(1.2);
-  box-shadow: 0 6px 0 rgb(26 10 7 / 0.6);
+}
+html[data-skin] .out > .cabTray {
+  border-radius: 0;
+  box-shadow: 0 0 0 2px #2a100c, 0 10px 0 rgb(26 10 7 / 0.45);
 }
 /* the label: paper in a brass frame */
 html[data-skin] .cabLabel {
@@ -479,10 +504,14 @@ html[data-skin] .cabTag {
 html[data-skin] .cabSlot::before {
   inset: -2px 4px auto;
   height: 20px;
+  border-radius: 0;
   background: linear-gradient(#e9c894 0 2px, #1a0a07 2px 4px, #fff1d2 4px 6px, #1a0a07 6px 8px, #fff1d2 8px); /* the tops of its cards */
 }
 html[data-skin] .cabSlot.out::before {
+  inset: 0;
+  height: 100%;
   background: #1a0a07;
+  box-shadow: inset 0 0 0 4px #3a170d, inset 0 12px 0 #0d0403;
 }
 html[data-skin] .cabinet .cabPage {
   border: 2px solid #6d3017;
@@ -514,9 +543,11 @@ html[data-skin] .cabinet .cabFront:focus-visible {
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-skin] .cabinet:not(.still) .out .cabCard {
-    animation-duration: 0.24s;
-    animation-timing-function: steps(6);
+  html[data-skin] .cabinet:not(.still) .out > .cabTray {
+    animation-timing-function: steps(7);
+  }
+  html[data-skin] .cabinet:not(.still) .shut > .cabTray {
+    animation-timing-function: steps(4);
   }
   html[data-skin] .cabinet:not(.still) .cabCard.taken {
     animation-timing-function: steps(3);
@@ -534,15 +565,18 @@ html[data-skin] .cabinet .cabFront:focus-visible {
     font-size: 12px;
   }
 }
-/* Phones: two rows of drawers. The cards come out of the whole cabinet, as wide as the screen. */
+/* Phones: two rows of drawers. The cards come out from under the whole cabinet, as wide as the screen. */
 @media (max-width: 800px) {
   .cabinet {
     --high: 42px;
-    padding: 0 10px max(8px, env(safe-area-inset-bottom));
+    padding: 0 10px 10px;
   }
-  html[data-skin] .cabinet {
+  html[data-skin][data-mode] .cabinet {
     --high: 46px;
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    padding-bottom: 10px;
+  }
+  html[data-skin='cozy'] {
+    --ledge: 28px; /* only the lights: the cat sleeps in the cabinet */
   }
   .cabRow {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -555,8 +589,12 @@ html[data-skin] .cabinet .cabFront:focus-visible {
   .cabSlot,
   .cabSlot.out {
     position: static;
+    clip-path: none;
   }
-  .cabinet .cabSlot.out > .cabFront {
+  .cabinet .cabTray {
+    display: contents;
+  }
+  .cabinet .cabSlot.out .cabFront {
     transform: translateY(4px);
   }
   .cabSlot::before {
@@ -605,14 +643,20 @@ html[data-skin] .cabinet .cabFront:focus-visible {
   .cabinet .cabSlot .cabCards {
     --slip: 58px;
   }
-  .cabSlot .cabCards,
-  .cabSlot:first-child .cabCards,
-  .cabSlot:nth-last-child(1 of .cabSlot) .cabCards {
+  .cabSlot .cabCards {
+    position: absolute;
+    top: 100%;
     right: 14px;
     left: 14px;
-    width: auto;
-    margin-bottom: 0;
-    transform: none;
+    padding: 0;
+    clip-path: inset(0 -30px -30px);
+  }
+  .cabCards.many {
+    max-height: calc(100vh - var(--ledge) - var(--cabinet) - 12px);
+  }
+  .cabinet .cabCard:last-child {
+    border-bottom: 2px solid var(--card-edge);
+    box-shadow: 0 10px 22px rgb(0 0 0 / 0.3);
   }
   /* Nothing to point with: every card says what it's for from the start */
   .cabinet .cabCard .cabPage,
@@ -636,9 +680,6 @@ html[data-skin] .cabinet .cabFront:focus-visible {
     align-self: end;
     font-size: 15px;
   }
-  html[data-skin='cozy'] main > header {
-    margin-top: 18px; /* under the string of lights */
-  }
   .cabinet .cabKeep {
     opacity: 0.75;
   }
@@ -661,9 +702,18 @@ html[data-skin] .cabinet .cabFront:focus-visible {
     --k: 1;
     position: relative;
   }
-  /* no room at the top of a phone: the timer floats over the cabinet */
-  html .headerRight > .focusPill {
-    bottom: calc(var(--cabinet) + 12px);
+}
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .cabinet:not(.still) .out .cabCard {
+    animation: cabDrop 0.24s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  html[data-skin] .cabinet:not(.still) .out .cabCard {
+    animation-timing-function: steps(6);
+  }
+}
+@keyframes cabDrop {
+  from {
+    transform: translateY(-350px);
   }
 }
 @media (max-width: 345px) {
@@ -677,6 +727,10 @@ html[data-skin] .cabinet .cabFront:focus-visible {
 @media (max-height: 480px) {
   .cabinet .cabSlot .cabCards {
     --slip: 36px;
+  }
+  .cabCards {
+    max-height: calc(100vh - var(--ledge) - 2 * var(--high) - 34px);
+    overflow: hidden auto;
   }
 }
 @media (max-height: 480px) and (max-width: 800px) {
